@@ -33,7 +33,9 @@ export default defineConfig({
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
         // Takes a screenshot automatically at the end of every test (pass or fail)
-        screenshot: "on"
+        screenshot: "on",
+        // Mode headless obligatoire en CI (Github Actions), visible en local
+        headless: !!process.env.CI,
     },
     // Arrête l'exécution proprement après 1 heure pour permettre aux reporters de générer le rapport
     globalTimeout: 60 * 60 * 1000,
