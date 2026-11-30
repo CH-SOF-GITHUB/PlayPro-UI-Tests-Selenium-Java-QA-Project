@@ -21,7 +21,7 @@ import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 @Suite
 @SuiteDisplayName("Cucumber Acceptance Tests (JUnit 5)")
 @IncludeEngines("cucumber")
-@SelectDirectories("src/test/java/com/qa/Cucumber_Acceptance_Tests/features/inventory.feature")
+@SelectDirectories("src/test/java/com/qa/Cucumber_Acceptance_Tests/features")
 @ConfigurationParameter(
         key = GLUE_PROPERTY_NAME,
         value = "com.qa.Cucumber_Acceptance_Tests.steps, com.qa.Cucumber_Acceptance_Tests.hooks"
