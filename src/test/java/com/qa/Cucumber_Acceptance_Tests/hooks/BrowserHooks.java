@@ -1,8 +1,13 @@
 package com.qa.Cucumber_Acceptance_Tests.hooks;
 
+import com.codeborne.selenide.commands.TakeScreenshot;
 import com.qa.Cucumber_Acceptance_Tests.context.BrowserSession;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+import io.cucumber.java.Status;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -31,9 +36,16 @@ public class BrowserHooks {
     }
 
     @After
-    public void stopBrowser() {
+    public void stopBrowser(Scenario scenario) {
         try {
             WebDriver driver = BrowserSession.getDriver();
+            if (scenario.getStatus() == Status.PASSED) {
+                System.out.println("Test Pass : " + scenario.getName());
+            } else if (scenario.getStatus() == Status.FAILED) {
+                System.out.println("Test Fails : " + scenario.getName());
+                byte[] shot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
+                scenario.attach(shot, "image/png", "failed screenshot");
+            }
             driver.quit();
         } catch (IllegalStateException ignored) {
             // Browser startup may have failed before a session was registered.
