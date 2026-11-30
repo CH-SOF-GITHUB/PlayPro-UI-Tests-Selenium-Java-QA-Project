@@ -35,7 +35,8 @@ export default defineConfig({
         // Takes a screenshot automatically at the end of every test (pass or fail)
         screenshot: "on"
     },
-
+    // Arrête l'exécution proprement après 1 heure pour permettre aux reporters de générer le rapport
+    globalTimeout: 60 * 60 * 1000,
     /* Configure projects for major browsers */
     projects: [
         {
