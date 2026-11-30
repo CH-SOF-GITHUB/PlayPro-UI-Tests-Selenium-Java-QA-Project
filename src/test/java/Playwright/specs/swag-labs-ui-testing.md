@@ -6,9 +6,9 @@
 
 **Seed :** `tests/seed.spec.ts`. Son unique action est `page.goto('https://www.saucedemo.com/')`. Chaque scénario ci-dessous démarre de cette navigation dans un contexte navigateur neuf : cookies, session, panier, tri et messages d’erreur sont réinitialisés, sauf lorsque les étapes décrivent explicitement une séquence.
 
-**Objectif :** couvrir l’interface utilisateur de SauceDemo de la connexion jusqu’à la confirmation de commande, y compris les états d’erreur, le menu, la persistance du panier et l’ergonomie de base. Ce plan porte sur le comportement fonctionnel et visuel ; les mesures de temps sont traitées dans `specs/swag-labs-performance.md`.
+**Objectif :** couvrir l'interface utilisateur de SauceDemo de la connexion jusqu'à la confirmation de commande, y compris les états d’erreur, le menu, la persistance du panier et l’ergonomie de base. Ce plan porte sur le comportement fonctionnel et visuel ; les mesures de temps sont traitées dans `specs/swag-labs-performance.md`.
 
-**Hypothèses à vérifier lors de la première exécution :** les libellés et messages exacts sont indiqués lorsqu’ils sont stables, sinon ils doivent être relevés et consignés plutôt qu’inventés. Les URL sont données à titre indicatif : confirmer la forme réelle (`/inventory.html`, `/item.html?id=…`, `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`) au moment de l’exécution.
+**Hypothèses à vérifier lors de la première exécution :** les libellés et messages exacts sont indiqués lorsqu’ils sont stables, sinon ils doivent être relevés et consignés plutôt qu’inventés. Les URL sont données à titre indicatif : confirmer la forme réelle (`/inventory.html`, `/item.html?id=…`, `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`) au moment de l'exécution.
 
 ### Comptes de démonstration
 
@@ -70,7 +70,7 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 2. Cliquer sur `Login`.
 3. Observer l’URL finale, l’en-tête et la grille de produits.
 
-**Résultat attendu :** L’utilisateur est redirigé vers le catalogue, l’URL correspond à la page d’inventaire, le logo `Swag Labs` est visible dans l’en-tête et la liste des produits est affichée. Aucun message d’erreur ne subsiste et le panier est vide. Échouer si la connexion échoue, si la page reste sur le formulaire ou si le catalogue est vide.
+**Résultat attendu :** L'utilisateur est redirigé vers le catalogue, l’URL correspond à la page d'inventaire, le logo `Swag Labs` est visible dans l'en-tête et la liste des produits est affichée. Aucun message d'erreur ne subsiste et le panier est vide. Échouer si la connexion échoue, si la page reste sur le formulaire ou si le catalogue est vide.
 
 ### SL-03 — Validation des champs obligatoires de la connexion
 
@@ -78,10 +78,10 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 
 1. Cliquer sur `Login` sans rien saisir et relever le message affiché.
 2. Saisir uniquement le mot de passe, puis soumettre à nouveau.
-3. Effacer, saisir uniquement l’identifiant, puis soumettre.
-4. Fermer le message d’erreur à l’aide de son bouton de fermeture, puis vérifier qu’il disparaît et qu’une connexion valide redevient possible.
+3. Effacer, saisir uniquement l'identifiant, puis soumettre.
+4. Fermer le message d’erreur à l'aide de son bouton de fermeture, puis vérifier qu’il disparaît et qu'une connexion valide redevient possible.
 
-**Résultat attendu :** Trois messages distincts sont affichés dans le conteneur d’erreur, chacun lié au champ manquant (référence connue : `Epic sadface: Username is required` et `Epic sadface: Password is required`). Aucune session n’est créée tant que la validation échoue, et le message peut être fermé sans bloquer le formulaire. Consigner le texte exact et le comportement des champs après erreur. Échouer si l’erreur est absente, identique pour tous les cas ou impossible à fermer.
+**Résultat attendu :** Trois messages distincts sont affichés dans le conteneur d’erreur, chacun lié au champ manquant (référence connue : `Epic sadface: Username is required` et `Epic sadface: Password is required`). Aucune session n'est créée tant que la validation échoue, et le message peut être fermé sans bloquer le formulaire. Consigner le texte exact et le comportement des champs après erreur. Échouer si l’erreur est absente, identique pour tous les cas ou impossible à fermer.
 
 ### SL-04 — Identifiants invalides et utilisateur bloqué
 
@@ -90,9 +90,9 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 1. Saisir un identifiant inconnu avec le bon mot de passe, puis soumettre.
 2. Saisir `standard_user` avec un mot de passe erroné, puis soumettre.
 3. Saisir `locked_out_user` avec le mot de passe de démonstration, puis soumettre.
-4. Après chaque échec, vérifier qu’aucune session n’est créée en tentant d’accéder directement au catalogue.
+4. Après chaque échec, vérifier qu’aucune session n'est créée en tentant d'accéder directement au catalogue.
 
-**Résultat attendu :** Les identifiants invalides produisent un message d’erreur générique, sans révéler quel champ est incorrect (référence connue : `Epic sadface: Username and password do not match any user in this service`). L’utilisateur bloqué produit un message spécifique (référence connue : `Epic sadface: Sorry, this user has been locked out.`). L’URL reste celle de la connexion et l’accès au catalogue est refusé. Échouer si une combinaison invalide connecte l’utilisateur ou si le message du compte bloqué est absent.
+**Résultat attendu :** Les identifiants invalides produisent un message d’erreur générique, sans révéler quel champ est incorrect (référence connue : `Epic sadface: Username and password do not match any user in this service`). L'utilisateur bloqué produit un message spécifique (référence connue : `Epic sadface: Sorry, this user has been locked out.`). L’URL reste celle de la connexion et l'accès au catalogue est refusé. Échouer si une combinaison invalide connecte l'utilisateur ou si le message du compte bloqué est absent.
 
 ### SL-05 — Profils de démonstration alternatifs et rendu associé
 

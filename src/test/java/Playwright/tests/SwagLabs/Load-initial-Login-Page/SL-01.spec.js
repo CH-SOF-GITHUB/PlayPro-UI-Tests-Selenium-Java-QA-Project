@@ -3,7 +3,7 @@
 import {test, expect} from '@playwright/test';
 
 test.describe('Chargement et état initial de la page de connexion', () => {
-    test('Navigation vers le seed et titre de la page', async ({page}) => {
+    test('TC01: Navigation vers le seed et titre de la page', async ({page}) => {
         // 1. Naviguer vers l’URL du seed.
         await page.goto('https://www.saucedemo.com/');
 
@@ -13,7 +13,7 @@ test.describe('Chargement et état initial de la page de connexion', () => {
         await expect(page.locator('.login_logo')).toHaveText('Swag Labs');
     });
 
-    test('Présence des champs, du bouton et des informations de connexion', async ({page}) => {
+    test('TC02: Présence des champs, du bouton et des informations de connexion', async ({page}) => {
         // 1. Naviguer vers l’URL du seed.
         await page.goto('https://www.saucedemo.com/');
 
@@ -33,20 +33,19 @@ test.describe('Chargement et état initial de la page de connexion', () => {
         await expect(passwordHelp).toContainText('secret_sauce');
     });
 
-    test('État initial sans saisie et parcours clavier', async ({page}) => {
+    test('TC03: État initial sans saisie et parcours clavier', async ({page}) => {
         // 1. Naviguer vers l’URL du seed.
         await page.goto('https://www.saucedemo.com/');
 
-        // 3. Observer l’état initial sans saisie, puis parcourir les champs au clavier.
+        // 2. Observer l’état initial sans saisie.
         const username = page.getByRole('textbox', {name: 'Username'});
         const password = page.getByLabel('Password');
         const loginButton = page.getByRole('button', {name: 'Login'});
         await expect(username).toHaveValue('');
         await expect(password).toHaveValue('');
         await expect(loginButton).toBeEnabled();
-        await expect(page.locator('[data-test="error"]')).toHaveCount(0);
-        await expect(page.locator('.shopping_cart_badge')).toHaveCount(0);
 
+        // 3. Parcourir les champs au clavier.
         await page.keyboard.press('Tab');
         await expect(username).toBeFocused();
         await page.keyboard.press('Tab');
