@@ -3,220 +3,469 @@
     <words>
       <w>ACTIVER</w>
       <w>Accepter</w>
+      <w>Accès</w>
+      <w>Acheter</w>
+      <w>Activer</w>
       <w>Appuie</w>
       <w>Appuyer</w>
+      <w>Arrête</w>
+      <w>Assurez</w>
       <w>Attemps</w>
+      <w>Audite</w>
       <w>Augmenté</w>
+      <w>Avoir</w>
       <w>Boni</w>
+      <w>Cmds</w>
       <w>Collecter</w>
+      <w>Conseil</w>
       <w>Contrairement</w>
       <w>Convertir</w>
       <w>Copie</w>
       <w>Couverture</w>
       <w>D'Souza</w>
+      <w>Demandez</w>
+      <w>Diagnostique</w>
       <w>Dropmenu</w>
+      <w>Déclencher</w>
+      <w>Décrire</w>
       <w>Définit</w>
       <w>Déplacer</w>
       <w>Emballe</w>
       <w>Enchaîne</w>
       <w>Envoie</w>
+      <w>Essayez</w>
       <w>Exécutez</w>
       <w>Fournit</w>
+      <w>Fusionner</w>
       <w>Génère</w>
+      <w>Hmmss</w>
       <w>Importe</w>
       <w>Installe</w>
       <w>Insère</w>
       <w>Interdits</w>
+      <w>Interroge</w>
       <w>L'identifiant</w>
       <w>L'instance</w>
       <w>L'écosystème</w>
+      <w>L’exécution</w>
+      <w>Mapdata</w>
       <w>Nettoyer</w>
       <w>Nommage</w>
+      <w>Nommer</w>
       <w>Obtenir</w>
+      <w>Ouvrez</w>
       <w>PRENDRE</w>
       <w>Pilote</w>
       <w>Pourquoi</w>
+      <w>Privilégier</w>
+      <w>Provoquer</w>
       <w>Puisque</w>
       <w>Quand</w>
+      <w>Regroupe</w>
+      <w>Relever</w>
       <w>Renvoie</w>
       <w>Récupère</w>
+      <w>Rédiger</w>
+      <w>Réouvrir</w>
       <w>Simplifie</w>
+      <w>Soumettre</w>
       <w>Stocke</w>
       <w>Ttem</w>
       <w>Unformated</w>
       <w>Unsucessful</w>
       <w>Utilité</w>
+      <w>Validez</w>
       <w>Voici</w>
       <w>XQDP</w>
       <w>ZEPPUW</w>
       <w>absente</w>
+      <w>absolus</w>
       <w>accepter</w>
+      <w>accès</w>
+      <w>accélérer</w>
+      <w>actifs</w>
+      <w>activer</w>
+      <w>activez</w>
+      <w>actuel</w>
       <w>actuellement</w>
       <w>adaptant</w>
       <w>addbutton</w>
+      <w>additionalneeds</w>
       <w>affichee</w>
+      <w>affichent</w>
+      <w>ajoutées</w>
       <w>ajustez</w>
+      <w>aléatoirement</w>
       <w>appels</w>
+      <w>appelés</w>
       <w>approche</w>
       <w>appropriée</w>
+      <w>approximatifs</w>
+      <w>appuyant</w>
+      <w>assez</w>
       <w>atteindre</w>
       <w>attemps</w>
       <w>attendus</w>
+      <w>attentes</w>
+      <w>attributs</w>
       <w>aucune</w>
       <w>automatique</w>
+      <w>autorisés</w>
       <w>autour</w>
+      <w>avez</w>
       <w>avons</w>
       <w>ayant</w>
       <w>bibliothèques</w>
       <w>bien</w>
+      <w>binaires</w>
       <w>blocages</w>
+      <w>bloque</w>
+      <w>bookingdates</w>
+      <w>bookingid</w>
       <w>booléen</w>
       <w>brut</w>
       <w>calcul</w>
+      <w>calculer</w>
+      <w>campagne</w>
       <w>caractére</w>
       <w>caractéres</w>
+      <w>cartographier</w>
       <w>cassee</w>
+      <w>cassent</w>
+      <w>celle</w>
+      <w>celles</w>
+      <w>centralisées</w>
+      <w>ceux</w>
       <w>chaine</w>
       <w>chaker</w>
       <w>chaînes</w>
+      <w>chemins</w>
+      <w>choix</w>
+      <w>ciblant</w>
+      <w>cibler</w>
+      <w>claire</w>
+      <w>clarifions</w>
       <w>classique</w>
+      <w>claude</w>
+      <w>cliquez</w>
+      <w>combinaison</w>
       <w>combinant</w>
+      <w>commandes</w>
       <w>commentaires</w>
+      <w>commun</w>
       <w>communiquer</w>
+      <w>comparaison</w>
       <w>compatibilité</w>
+      <w>comportement</w>
+      <w>compris</w>
+      <w>comptes</w>
       <w>concerné</w>
+      <w>concret</w>
       <w>conflits</w>
       <w>connu</w>
+      <w>connue</w>
       <w>consiste</w>
+      <w>consolidé</w>
       <w>contenaient</w>
+      <w>conteneur</w>
       <w>contexte</w>
+      <w>contiennent</w>
+      <w>continu</w>
       <w>contourner</w>
       <w>contrôler</w>
+      <w>contrôles</w>
+      <w>convertir</w>
+      <w>convertit</w>
       <w>conçu</w>
       <w>copie</w>
+      <w>correspondance</w>
+      <w>correspondants</w>
       <w>correspondre</w>
+      <w>corrige</w>
+      <w>corriger</w>
+      <w>couche</w>
+      <w>couvrir</w>
       <w>critère</w>
+      <w>créant</w>
       <w>crée</w>
       <w>créé</w>
       <w>créée</w>
       <w>créées</w>
+      <w>créés</w>
+      <w>d'IntelliJ</w>
       <w>d'abord</w>
       <w>d'abstraction</w>
       <w>d'accents</w>
       <w>d'acceptation</w>
       <w>d'achat</w>
+      <w>d'achats</w>
+      <w>d'action</w>
+      <w>d'agents</w>
+      <w>d'améliorer</w>
+      <w>d'article</w>
+      <w>d'articles</w>
+      <w>d'attentes</w>
       <w>d'auvergne</w>
       <w>d'avertissement</w>
       <w>d'avoir</w>
       <w>d'environnement</w>
+      <w>d'envoi</w>
       <w>d'envoyer</w>
+      <w>d'eux</w>
+      <w>d'exemples</w>
+      <w>d'explorer</w>
+      <w>d'identifiants</w>
       <w>d'image</w>
       <w>d'instanciation</w>
       <w>d'interaction</w>
+      <w>d'interface</w>
+      <w>d'inventaire</w>
       <w>d'occurences</w>
+      <w>d'ouverture</w>
+      <w>d'utilisateur</w>
+      <w>d'échantillon</w>
       <w>d'étape</w>
+      <w>d`erreur</w>
       <w>dans</w>
+      <w>datant</w>
       <w>decimales</w>
       <w>defaut</w>
+      <w>demandez</w>
+      <w>depositpaid</w>
       <w>destructifs</w>
+      <w>devient</w>
+      <w>devine</w>
       <w>devront</w>
       <w>dgmyzswxrzbb</w>
       <w>différer</w>
+      <w>directes</w>
+      <w>dirigée</w>
+      <w>disparaît</w>
+      <w>disparition</w>
       <w>disparu</w>
       <w>disponibilité</w>
+      <w>disponible</w>
+      <w>distincts</w>
       <w>diverses</w>
       <w>divise</w>
+      <w>donner</w>
+      <w>droite</w>
       <w>ducati</w>
+      <w>dynamique</w>
+      <w>dynamiquement</w>
+      <w>débogue</w>
+      <w>déconnecte</w>
+      <w>déconseillées</w>
+      <w>défectueux</w>
       <w>défini</w>
       <w>délai</w>
       <w>démarrage</w>
       <w>démarre</w>
       <w>dépassé</w>
+      <w>déplacer</w>
       <w>désormais</w>
+      <w>détaillé</w>
       <w>détaillés</w>
+      <w>développeur</w>
       <w>développée</w>
+      <w>d’abord</w>
+      <w>d’aide</w>
+      <w>d’erreur</w>
+      <w>d’information</w>
       <w>edgedriver</w>
       <w>encapsulée</w>
+      <w>enchaînez</w>
       <w>enfin</w>
+      <w>enregistre</w>
       <w>enregistré</w>
+      <w>enregistrés</w>
       <w>entourés</w>
+      <w>entraînés</w>
       <w>envoyer</w>
+      <w>envoyez</w>
+      <w>erroné</w>
       <w>exacte</w>
       <w>exactement</w>
       <w>exclu</w>
+      <w>exemples</w>
+      <w>explicites</w>
+      <w>explique</w>
+      <w>expliquer</w>
+      <w>exécutez</w>
       <w>faciliter</w>
+      <w>fausse</w>
+      <w>fautif</w>
+      <w>ferait</w>
+      <w>figurent</w>
+      <w>filtrer</w>
       <w>firefoxdriver</w>
       <w>focalisé</w>
       <w>fonctions</w>
       <w>formatage</w>
       <w>fourni</w>
       <w>fournisseur</w>
+      <w>fragiles</w>
+      <w>fusionné</w>
+      <w>gestionnaires</w>
       <w>getdata</w>
       <w>grandement</w>
+      <w>groupes</w>
+      <w>générique</w>
+      <w>génériques</w>
+      <w>générés</w>
+      <w>hasard</w>
+      <w>humain</w>
       <w>identifiant</w>
+      <w>identifie</w>
+      <w>identique</w>
+      <w>identiques</w>
+      <w>immuable</w>
       <w>immédiatement</w>
       <w>importante</w>
+      <w>incluant</w>
+      <w>indicateur</w>
       <w>indiquait</w>
       <w>individuels</w>
       <w>indépendant</w>
+      <w>indépendants</w>
+      <w>inexistant</w>
       <w>infinie</w>
       <w>informations</w>
+      <w>initiale</w>
+      <w>inspecte</w>
       <w>instancie</w>
       <w>integrite</w>
+      <w>interdictions</w>
       <w>intermédiaire</w>
+      <w>intervient</w>
       <w>inutile</w>
+      <w>inutiles</w>
       <w>jdbc</w>
       <w>jjxpwitiweykxbyjbvdoqvwslnextamniubepq</w>
       <w>jmnmmsvb</w>
       <w>journalisation</w>
       <w>l'API</w>
       <w>l'ActionDriver</w>
+      <w>l'DOM</w>
+      <w>l'IA</w>
+      <w>l'ID</w>
+      <w>l'URL</w>
+      <w>l'absence</w>
+      <w>l'accès</w>
+      <w>l'action</w>
+      <w>l'adopte</w>
+      <w>l'agent</w>
       <w>l'aide</w>
       <w>l'alerte</w>
       <w>l'annotation</w>
       <w>l'artefact</w>
+      <w>l'article</w>
       <w>l'attribut</w>
+      <w>l'autre</w>
+      <w>l'avez</w>
       <w>l'email</w>
+      <w>l'en</w>
+      <w>l'exactitude</w>
+      <w>l'export</w>
       <w>l'exécutable</w>
+      <w>l'icone</w>
+      <w>l'identifiant</w>
       <w>l'import</w>
+      <w>l'index</w>
       <w>l'intérieur</w>
+      <w>l'inventaire</w>
+      <w>l'inverse</w>
+      <w>l'objectif</w>
       <w>l'on</w>
+      <w>l'onglet</w>
+      <w>l'option</w>
       <w>l'ordre</w>
+      <w>l'original</w>
+      <w>l'un</w>
+      <w>l'ère</w>
+      <w>l'échec</w>
       <w>l'écriture</w>
+      <w>l'équivalent</w>
       <w>l'étape</w>
       <w>l'état</w>
+      <w>l`erreur</w>
+      <w>l`identifiant</w>
+      <w>lancement</w>
+      <w>lancerai</w>
       <w>langage</w>
+      <w>laquelle</w>
       <w>largeur</w>
       <w>lequel</w>
+      <w>lesquelles</w>
       <w>leurs</w>
+      <w>lier</w>
       <w>lisant</w>
       <w>localisable</w>
+      <w>localisateurs</w>
       <w>loggingout</w>
       <w>loggr</w>
+      <w>lohi</w>
+      <w>longtemps</w>
+      <w>lorsqu'on</w>
       <w>légère</w>
+      <w>l’URL</w>
+      <w>l’en</w>
+      <w>l’encapsulation</w>
+      <w>l’erreur</w>
+      <w>l’inclure</w>
+      <w>l’initialisation</w>
+      <w>l’intégralité</w>
+      <w>l’état</w>
+      <w>machinalement</w>
       <w>manipuler</w>
+      <w>manquant</w>
+      <w>manquantes</w>
       <w>manuellement</w>
       <w>maximale</w>
+      <w>meilleurs</w>
       <w>membres</w>
+      <w>mets</w>
+      <w>mettrai</w>
+      <w>mochawesome</w>
+      <w>modernes</w>
       <w>modifiant</w>
       <w>modifie</w>
+      <w>modifiée</w>
       <w>modulaires</w>
+      <w>modèles</w>
+      <w>moindre</w>
       <w>moins</w>
+      <w>moitié</w>
       <w>monetaire</w>
       <w>moteur</w>
       <w>msedgedriver</w>
       <w>mylist</w>
       <w>n'avons</w>
+      <w>nativement</w>
       <w>naturelle</w>
+      <w>nettement</w>
       <w>nettoyage</w>
       <w>nettoyé</w>
       <w>nettoyée</w>
+      <w>neuf</w>
       <w>nommées</w>
+      <w>notamment</w>
       <w>notre</w>
+      <w>nouvelles</w>
       <w>nullité</w>
       <w>nullpointer</w>
+      <w>numérotés</w>
+      <w>négatifs</w>
+      <w>n’utilisent</w>
+      <w>obtenir</w>
       <w>occurances</w>
+      <w>officiel</w>
+      <w>officielle</w>
+      <w>officielles</w>
+      <w>officiels</w>
+      <w>opencode</w>
       <w>operadriver</w>
+      <w>ordre</w>
       <w>outils</w>
       <w>ouvres</w>
       <w>pCloudy</w>
@@ -226,78 +475,194 @@
       <w>partir</w>
       <w>pcloudy</w>
       <w>perimes</w>
+      <w>permettre</w>
       <w>permis</w>
+      <w>persistance</w>
+      <w>personnalisées</w>
+      <w>petit</w>
+      <w>peux</w>
       <w>pilote</w>
+      <w>pioche</w>
+      <w>plaçant</w>
       <w>portée</w>
+      <w>poursuite</w>
       <w>pouvant</w>
+      <w>pouvez</w>
+      <w>pouvoir</w>
+      <w>pratiques</w>
+      <w>prendre</w>
       <w>principaux</w>
+      <w>principe</w>
       <w>problématique</w>
       <w>processeur</w>
       <w>prochains</w>
+      <w>produisent</w>
+      <w>progressivement</w>
+      <w>projets</w>
+      <w>proprement</w>
       <w>propriété</w>
       <w>propriétés</w>
+      <w>protocole</w>
+      <w>proviennent</w>
+      <w>préalable</w>
+      <w>précisant</w>
       <w>précédente</w>
+      <w>préférer</w>
+      <w>présentes</w>
+      <w>prêt</w>
+      <w>qu'aucun</w>
+      <w>qu'aucune</w>
+      <w>qu'en</w>
+      <w>qu'exactement</w>
+      <w>qu'on</w>
+      <w>qu'un</w>
+      <w>qu'une</w>
       <w>qualid</w>
       <w>quand</w>
+      <w>quantité</w>
+      <w>quel</w>
+      <w>quelle</w>
+      <w>qu’aucun</w>
+      <w>qu’aucune</w>
+      <w>qu’il</w>
+      <w>racine</w>
       <w>ranga</w>
+      <w>recadre</w>
       <w>receveur</w>
       <w>recevoir</w>
+      <w>recommande</w>
+      <w>reconnaisse</w>
+      <w>reconnecter</w>
+      <w>reconnexion</w>
+      <w>redevient</w>
       <w>reellement</w>
+      <w>regroupe</w>
       <w>relancer</w>
+      <w>relever</w>
       <w>relit</w>
       <w>remplace</w>
       <w>remplacer</w>
+      <w>remplis</w>
       <w>rencontré</w>
+      <w>rendre</w>
+      <w>rendu</w>
       <w>renseigne</w>
+      <w>reproduire</w>
+      <w>requête</w>
+      <w>respecte</w>
+      <w>retrait</w>
       <w>retrouvait</w>
+      <w>revenu</w>
       <w>reçu</w>
+      <w>rien</w>
+      <w>règle</w>
+      <w>règles</w>
+      <w>réelles</w>
+      <w>réparer</w>
+      <w>répartit</w>
       <w>résoudre</w>
       <w>réussie</w>
       <w>réussir</w>
+      <w>réutilisables</w>
       <w>réutilisé</w>
+      <w>s'adaptant</w>
       <w>s'agit</w>
+      <w>s'charge</w>
       <w>s'exécutent</w>
       <w>s'il</w>
+      <w>s'ouvre</w>
       <w>s'ouvrir</w>
+      <w>saisonnalité</w>
+      <w>sait</w>
       <w>sampletodotext</w>
       <w>saucedemo</w>
       <w>selon</w>
+      <w>seront</w>
       <w>serveur</w>
+      <w>seule</w>
+      <w>signale</w>
+      <w>signalé</w>
+      <w>significatif</w>
+      <w>simplement</w>
       <w>simplifiée</w>
+      <w>simultanés</w>
+      <w>soumettre</w>
+      <w>soumis</w>
+      <w>soumission</w>
+      <w>spécifique</w>
+      <w>statistiquement</w>
       <w>stepcontext</w>
       <w>stepdefs</w>
       <w>stricts</w>
+      <w>subsiste</w>
       <w>suffixe</w>
       <w>suivre</w>
       <w>supprimant</w>
       <w>survient</w>
       <w>swaglabs</w>
       <w>symbole</w>
+      <w>synthétique</w>
+      <w>synthétiques</w>
+      <w>sélecteur</w>
+      <w>sélecteurs</w>
       <w>séparément</w>
+      <w>séquentiellement</w>
+      <w>tandis</w>
       <w>temurin</w>
+      <w>tendance</w>
+      <w>tentant</w>
       <w>terminée</w>
+      <w>testdata</w>
+      <w>testmuai</w>
+      <w>textes</w>
       <w>tolérés</w>
       <w>totalement</w>
+      <w>totalprice</w>
       <w>toujours</w>
+      <w>tourner</w>
       <w>traitement</w>
       <w>transmettre</w>
       <w>transmis</w>
       <w>travailler</w>
+      <w>travaillez</w>
+      <w>ttfb</w>
+      <w>tutoriels</w>
+      <w>txbgdo</w>
+      <w>typage</w>
       <w>télécharge</w>
       <w>unitaires</w>
       <w>universelle</w>
+      <w>utile</w>
       <w>utiles</w>
+      <w>utilisateurs</w>
       <w>utilisée</w>
       <w>utilitaires</w>
+      <w>vais</w>
       <w>valeurs</w>
       <w>valider</w>
+      <w>variantes</w>
       <w>verte</w>
       <w>vient</w>
+      <w>vieux</w>
+      <w>visibilité</w>
+      <w>visiteurs</w>
+      <w>voir</w>
+      <w>voire</w>
+      <w>voit</w>
+      <w>vérifiant</w>
       <w>webdrivermanager</w>
+      <w>échecs</w>
+      <w>échouent</w>
       <w>échouer</w>
       <w>échouées</w>
       <w>écrasé</w>
+      <w>écrire</w>
+      <w>écris</w>
+      <w>écrit</w>
       <w>également</w>
+      <w>élevée</w>
+      <w>états</w>
+      <w>événement</w>
     </words>
   </dictionary>
 </component>

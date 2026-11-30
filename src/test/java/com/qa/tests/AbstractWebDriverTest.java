@@ -8,11 +8,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.time.Duration;
 
-public abstract class AbstractJunit4ChromeWebDriverTest {
+public abstract class AbstractWebDriverTest {
     // define your web driver
     protected WebDriver driver;
 
-    public AbstractJunit4ChromeWebDriverTest() {
+    public AbstractWebDriverTest() {
         super();
     }
 

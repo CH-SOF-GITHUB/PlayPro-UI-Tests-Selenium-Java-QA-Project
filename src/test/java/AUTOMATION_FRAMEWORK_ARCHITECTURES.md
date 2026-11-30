@@ -239,3 +239,33 @@ WebDriverManager.chromedriver().setup();
                      +--------------------------+
                      | WebDriver + Chrome       |
                      +--------------------------+
+
+
+### Cypress:
+Test code: Le code de test écrit en JavaScript/TypeScript est injectée et exécutée directement dans le navigateur.
+
+Browser (contenu global): Regroupe dans le même environnement d'exécution le Cypress Framework, la couche `universal`
+et `l'Application` testée, permettant une interaction directe et en temps réel avec le DOM.
+
+        +-----------------------+
+        |       Test Code       |
+        +-----------------------+ 
+                    |
+                    v
+   +-----------------------------------+
+   |  +-----------------------------+  |
+   |  |      Cypress Framework      |  |
+   |  +-----------------------------+  |
+   |                 |                 |
+   |                 v                 |
+   |  +-----------------------------+  |
+   |  |          universal          |  |
+   |  +-----------------------------+  |
+   |                 |                 |
+   |                 v                 |
+   |  +-----------------------------+  |
+   |  |         Application         |  |
+   |  +-----------------------------+  |
+   |                                   |
+   |              Browser              |
+   +-----------------------------------+

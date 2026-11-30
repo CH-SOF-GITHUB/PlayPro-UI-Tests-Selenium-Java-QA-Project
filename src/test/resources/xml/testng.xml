@@ -1,151 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-
-
-<suite name="TestNG Suite" thread-count="4">
-    <!--<listeners>
-        &lt;!&ndash;<listener class-name="com.qa.tests.TestNG.TestNGListener"/>&ndash;&gt;
-        <listener class-name="org.qa.listeners.TestListener"/>
-        &lt;!&ndash;<listener class-name="com.qa.tests.TestNG.MyAnnotationTransformer"/>&ndash;&gt;
-        <listener class-name="com.qa.tests.TestNG.CustomReporter"/>
-    </listeners>-->
-    <!-- Testing in Browser 1 Started -->
-    <test name="Cucumber+BDD Tests">
-        <!-- MODIFICATION : parameter doit être avant groups -->
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Swag Labs aiTesting Suite" verbose="2" preserve-order="true">
+    <listeners>
+        <listener class-name="com.qa.tests.TestNG.TestNGListener" />
+        <listener class-name="com.qa.tests.TestNG.CustomReporter" />
+        <listener class-name="com.qa.tests.TestNG.MyAnnotationTransformer" />
+    </listeners>
+    <test name="Swag Labs UI Tests">
         <classes>
-            <class name="com.qa.cucumber.runner.TestRunner"/>
+            <class name="com.qa.aiTesting.BurgerMenuTest" />
+            <class name="com.qa.aiTesting.CartManagementTest" />
+            <class name="com.qa.aiTesting.CartRemovalTest" />
+            <class name="com.qa.aiTesting.CheckoutCalculationTest" />
+            <class name="com.qa.aiTesting.CheckoutFlowTest" />
+            <class name="com.qa.aiTesting.CheckoutRequiredFieldsTest" />
+            <class name="com.qa.aiTesting.CheckoutStepOneNegativeTest" />
+            <class name="com.qa.aiTesting.FooterTest" />
+            <class name="com.qa.aiTesting.InventoryImagesTest" />
+            <class name="com.qa.aiTesting.LoginDataDrivenTest" />
+            <class name="com.qa.aiTesting.ProductDetailsTest" />
+            <class name="com.qa.aiTesting.ProductPriceSortTest" />
+            <class name="com.qa.aiTesting.ProductSortTest" />
+            <class name="com.qa.aiTesting.SideMenuTest" />
         </classes>
     </test>
-    <!-- Testing in Browser 2 Started -->
-    <!--<test name="Test EventHUB - firefox">-->
-    <!-- MODIFICATION : parameter doit être avant groups -->
-    <!--<parameter name="browser" value="firefox"/>
-    <classes>
-        <class name="com.qa.cucumber.runnerCucumberTest"/>
-    </classes>
-</test>-->
-    <!-- Testing in Browser 3 Started -->
-    <!--<test name="Test EventHUB - edge">
-        MODIFICATION : parameter doit être avant groups
-        <parameter name="browser" value="edge"/>
-        <classes>
-            <class name="com.qa.cucumber.runnerCucumberTest"/>
-        </classes>
-    </test>-->
 </suite>
-
-        <!--<suite name="TutorialsNINJA Test Suite">
-            <listeners>
-                <listener class-name="org.qa.listeners.TestListener"/>
-            </listeners>
-            <test name="TutorialsNINJA Test 1.0" parallel="classes" thread-count="7">
-                <parameter name="browser" value="chrome"/>
-                <classes>
-                    <class name="com.qa.tests.TestNG.NewTest"/>
-                </classes>
-            </test>
-            <test name="TutorialsNINJA Test 1.1" parallel="classes" thread-count="1">
-                <parameter name="browser" value="firefox"/>
-                <classes>
-                    <class name="com.qa.applications.tutorialsNINJA.TS_002.LoginTests9"/>
-                </classes>
-            </test>
-            <test name="TutorialsNINJA Test 1.2" parallel="classes" thread-count="1">
-                <parameter name="browser" value="edge"/>
-                <classes>
-                    <class name="com.qa.applications.tutorialsNINJA.TS_002.LoginTests9"/>
-                </classes>
-            </test>-->
-        <!--<test name="OrangeHRM_Test_1.0_FIREFOX">
-            <parameter name="browser" value="firefox"/>
-            <classes>
-                <class name="com.qa.applications.orangeHRM.DBVerificationTest"/>
-                <class name="com.qa.applications.orangeHRM.ApiTest"/>
-                <class name="com.qa.applications.orangeHRM.DataLoginTest"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass2"/>
-                <class name="com.qa.applications.orangeHRM.HomeTest"/>
-                <class name="com.qa.applications.orangeHRM.LoginTest"/>
-            </classes>
-        </test>
-        <test name="OrangeHRM_Test_1.1_CHROME">
-            <parameter name="browser" value="chrome"/>
-            <classes>
-                <class name="com.qa.applications.orangeHRM.DBVerificationTest"/>
-                <class name="com.qa.applications.orangeHRM.ApiTest"/>
-                <class name="com.qa.applications.orangeHRM.DataLoginTest"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass2"/>
-                <class name="com.qa.applications.orangeHRM.HomeTest"/>
-                <class name="com.qa.applications.orangeHRM.LoginTest"/>
-            </classes>
-        </test>
-        <test name="OrangeHRM_Test_1.2_EDGE">
-            <parameter name="browser" value="edge"/>
-            <classes>
-                <class name="com.qa.applications.orangeHRM.DBVerificationTest"/>
-                <class name="com.qa.applications.orangeHRM.ApiTest"/>
-                <class name="com.qa.applications.orangeHRM.DataLoginTest"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass"/>
-                <class name="com.qa.applications.orangeHRM.DummyClass2"/>
-                <class name="com.qa.applications.orangeHRM.HomeTest"/>
-                <class name="com.qa.applications.orangeHRM.LoginTest"/>
-            </classes>
-        </test>
-    </suite>-->
-        <!--
-        Chaque classe aura son propre thread et donc son propre navigateur :
-        Thread 1 → RegisterTests1 → Chrome 1
-        Thread 2 → RegisterTests2 → Chrome 2
-        Thread 3 → RegisterTests3 → Chrome 3
-        ...
-        Thread 7 → RegisterTests7 → Chrome 7
-        -->
-        <!--
-        <suite thread-count="1" parallel="tests" name="Suite">
-        <test thread-count="1" parallel="classes" name="Test">
-            <classes>
-                <class name="com.lambdatest.TestNGTodo2"/>
-            </classes>
-        </test>
-        </suite> -->
-        <!--<suite name="Test my website">
-            <test name="Test 1 authentication with login">
-                <parameter name="Email" value="chakerqa-client@yopmail.com"/>
-                <parameter name="Password" value="Admin1234!"/>
-                <classes>
-                    <class name="com.qa.tests.PlayPro.DEV.LambdaTest.Chrome.Login.TC002"/>
-                </classes>
-            </test>
-            <test name="Test 2 authentication with login">
-                <parameter name="Email" value="chakerqa-client@yopmail.com"/>
-                <parameter name="Password" value="Admin1234!"/>
-                <classes>
-                    <class name="com.qa.tests.PlayPro.DEV.LambdaTest.Chrome.Login.TC002"/>
-                </classes>
-            </test>
-            <test name="Test 3 authentication with login">
-                <parameter name="Email" value="chakerqa-client@yopmail.com"/>
-                <parameter name="Password" value="Admin1234!"/>
-                <classes>
-                    <class name="com.qa.tests.PlayPro.DEV.LambdaTest.Chrome.Login.TC002"/>
-                </classes>
-            </test>
-        </suite>-->
-
-
-        <!--TestNG XML Configuration File
-        <?xml version="1.0" encoding="UTF-8"?>
-            <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-              <suite name="Test Suite 1" verbose="2" parallel="classes" thread-count="4">
-                    <test name="Tests" preserve-order="true">
-                        <packages>
-                            <package name="tests.PlayPro.DEV.LambdaTest.Chrome.Reservations"/>
-                        </packages>
-                    </test>
-                    <test name="Cucumber Tests" preserve-order="true">
-                        <classes>
-                            <class name="Runners.TestRunner"/>
-                        </classes>
-                    </test>
-        </suite>-->

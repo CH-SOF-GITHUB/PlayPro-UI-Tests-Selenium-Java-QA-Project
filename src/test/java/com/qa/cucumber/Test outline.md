@@ -57,59 +57,23 @@ BDD is a process (talk before you code). Cucumber is just a tool that supports B
 
 Popular BDD tools: Cucumber (Java,JS), SpecFlow (.NET), Behave (Python).
 A feature file can also be a requirement document for the team.
-
-/*
-package com.qa.cucumber.runner;
-import com.qa.cucumber.hooks.Hooks;
-import io.cucumber.testng.AbstractTestNGCucumberTests;
-import io.cucumber.testng.CucumberOptions;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
-import org.testng.annotations.Test;
-
-@Test
-@CucumberOptions(
-features = "src/test/resources/features/Rahulshettyacademy/book_new_event.feature",
-glue = "com.qa.cucumber.stepdefs",
-plugin = {
-"json:target/cucumber-report.json",
-"html:target/cucumber-report.html"
-}
-)
-public class CucumberTest extends AbstractTestNGCucumberTests {
-// AJOUT : récupérer le paramètre browser défini dans testng.xml
-@BeforeClass
-@Parameters("browser")
-public void configureBrowser(String browser) {
-// AJOUT : afficher le navigateur reçu pour faciliter le debugging
-System.out.println("Browser received from TestNG: " + browser);
-// AJOUT : transmettre le browser au Hook Cucumber
-Hooks.setBrowser(browser);
-}
-}
-*/
 ------------------------------------------------------------------------------------------------------------------------
-7) Driver helper (1 tiny class)
+### Strengths:
+- Scenarios in plain language that product owners can read and challenge, so acceptance criteria and tests stay the same artefact.
+  سيناريوهات بلغة بسيطة يمكن لمالكي المنتجات قراءتها والطعن فيها، بحيث تظل معايير القبول والاختبارات كما هي.
+- Cucumber expressions such as {int} and {string} turn step next into typed arguments without hand-written regular expressions.
+- On the JVM it runs as JUnit Platform engine, so Maven, Gradle and IDEs discover scenarios natively.
+- Tag expressions select suites at run time, for example @smoke and not @wip, without separate runner classes.
+- Free under MIT, community owned since December 2024, with no paid tier holding features back.
 
-Thread-safe holder so pages and steps can access the current WebDriver.
-
-src/main/java/com/tsb/framework/driver/Driver.java
-
-package com.tsb.framework.driver;
-import org.openqa.selenium.WebDriver;
-public final class Driver {
-private static final ThreadLocal<WebDriver> TL = new ThreadLocal<>();
-private Driver() {}
-public static void set(WebDriver driver) { TL.set(driver); }
-public static WebDriver get() { return TL.get(); }
-public static void quit() {
-WebDriver d = TL.get();
-if (d != null) {
-try { d.quit(); } catch (Exception ignored) {}
-TL.remove();
-}
-}
-}
+### Weaknesses:
+- Every scenario needs glue code, so automating tests nobody outside QA reads costs double for no benefit.
+- Step libraries drift into ambiguity and hidden shared state unless someone actively curates them.
+  تتجه مكتبات الخطوات نحو الغموض والحالة المشتركة المخفية ما لم يقم شخص ما بتنظيمها بشكل فعال
+- Cucumber-JVM 8 requires Java 17 and deprecates the JUnit 4 and TestNG runners many tutorials still use.
+  يتطلب Cucumber-JVM 8 الإصدار Java 17 ويتخلى عن JUnit 4 و TestNG runners التي لا تزال العديد من البرامج التعليمية تستخدمها.
+- The built-in HTML report is a single page; living documentation and trends need Serenity BDD or a test management tool
+  يتكون تقرير HTML المدمج من صفحة واحدة؛ أما التوثيق الحي والاتجاهات فتتطلب Serenity BDD أو أداة لإدارة الاختبارات.
 ------------------------------------------------------------------------------------------------------------------------
 mvn test "-Dcucumber.filter.tags=@smoke"
 mvn test "-Dcucumber.filter.tags=@negative"

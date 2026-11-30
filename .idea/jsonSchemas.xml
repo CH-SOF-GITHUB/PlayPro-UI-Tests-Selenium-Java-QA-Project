@@ -14,6 +14,15 @@
                   <Item>
                     <option name="path" value="src/test/java/js/package.json" />
                   </Item>
+                  <Item>
+                    <option name="path" value="src/test/java/Playwright/package.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="src/test/java/Cypress/package.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="src/test/java/cypressFramework/package.json" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>

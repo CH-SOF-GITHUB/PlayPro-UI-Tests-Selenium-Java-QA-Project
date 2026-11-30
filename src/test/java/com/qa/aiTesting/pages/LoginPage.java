@@ -21,7 +21,9 @@ public class LoginPage {
     public void open() { driver.get(URL); }
 
     public void login(String username, String password) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name"))).sendKeys(username);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("user-name"))).clear();
+        driver.findElement(By.id("password")).clear();
+        driver.findElement(By.id("user-name")).sendKeys(username);
         driver.findElement(By.id("password")).sendKeys(password);
         driver.findElement(By.id("login-button")).click();
     }

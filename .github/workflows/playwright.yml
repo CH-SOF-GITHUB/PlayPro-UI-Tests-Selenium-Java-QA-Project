@@ -19,8 +19,8 @@ jobs:
         run: npm ci
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
-      - name: Run Playwright tests SL-01 of Specs
-        run: npx playwright test tests/SwagLabs/Load-initial-Login-Page --project="Google Chrome" --headed
+      - name: Run Playwright tests SL-01 of Specs Swag Labs
+        run: npx playwright test tests/SwagLabs/Load-initial-Login-Page --project="Google Chrome"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:

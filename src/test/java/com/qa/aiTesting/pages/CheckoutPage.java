@@ -36,6 +36,17 @@ public class CheckoutPage {
         wait.until(ExpectedConditions.elementToBeClickable(By.id("continue"))).click();
     }
 
+    public void cancelInformationStep() {
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("cancel"))).click();
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+    }
+
+    public void cancelOverview() {
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("cancel"))).click();
+        wait.until(ExpectedConditions.urlContains("inventory.html"));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inventory_container")));
+    }
+
     public String getErrorMessage() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("h3[data-test='error']")))
                 .getText();

@@ -1,5 +1,5 @@
 package com.qa.tests.JUnit4;
-import com.qa.tests.AbstractJunit4ChromeWebDriverTest;
+import com.qa.tests.AbstractWebDriverTest;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 import static org.junit.Assert.assertTrue;
 import io.testomat.core.annotation.TestId;
 
-public class Junit4Inventory1Tests extends AbstractJunit4ChromeWebDriverTest {
+public class Junit4Inventory1Tests extends AbstractWebDriverTest {
     // base URL
     private static final String URL_LOGIN = "https://www.saucedemo.com/";
     //  Login Locators

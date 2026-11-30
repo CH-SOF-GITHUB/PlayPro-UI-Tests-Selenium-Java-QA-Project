@@ -1,4 +1,4 @@
-package com.qa;
+package com.qa.tests;
 
 import org.qa.pages.PlayProV3.Activites.WebEXP1Page;
 import org.qa.pages.PlayProV3.Activites.WebEXP2Page;

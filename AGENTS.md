@@ -12,6 +12,7 @@ This project uses **Selenium 4** and **Cucumber 7** with Java 17.
 - **Selenium Manager** (built-in with Selenium 4) handles driver binaries automatically.
 - Do **not** add third-party driver-manager dependencies (like WebDriverManager), do **not** download drivers manually, and do **not** set paths to driver binaries in code.
 - Browser configuration must use native Options classes (e.g., `ChromeOptions`). Do not use `DesiredCapabilities`.
+- Always start the browser maximized
 
 ### ⏱️ Waiting Strategies
 - **Never use `Thread.sleep()` in a test.**
@@ -22,6 +23,12 @@ This project uses **Selenium 4** and **Cucumber 7** with Java 17.
 - Prefer `id`, `name`, or stable attributes like `data-test` (as used in Swag Labs).
 - Do not write absolute XPath or rely on fragile generated class names.
 - Keep page elements encapsulated inside Page Object Model (POM) classes.
+
+### 🧱 Strict Page Object Model (POM)
+- Store all Selenium locators, `WebElement` access, and browser interactions in page objects or reusable page components under `com.qa.aiTesting.pages`.
+- Test classes must not declare `By` locators or call `findElement`, `findElements`, or Selenium interaction methods directly. They must use page object methods and make assertions on returned values or state.
+- Factor shared behavior into domain page objects and components (for example `LoginPage`, `InventoryPage`, `ProductDetailsPage`, `CartPage`, `CheckoutPage`, and `MenuComponent`) instead of duplicating locators or workflows across tests.
+- Keep browser creation, maximization, and teardown in shared test setup; create a fresh maximized browser per test and always call `driver.quit()`.
 
 ### 🧩 Java & Binding Rules
 - Timeouts and waits take a `java.time.Duration`, not a `(long, TimeUnit)` pair.

@@ -4,7 +4,7 @@ import org.qa.pages.PlayProV3.WebLoginPage;
 import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import com.qa.BaseTest;
+import com.qa.tests.BaseTest;
 
 public class TC001 extends BaseTest {
     // define Login object page

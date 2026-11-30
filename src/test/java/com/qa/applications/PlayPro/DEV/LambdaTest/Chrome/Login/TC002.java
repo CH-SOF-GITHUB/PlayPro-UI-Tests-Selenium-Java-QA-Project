@@ -1,7 +1,7 @@
 package com.qa.applications.PlayPro.DEV.LambdaTest.Chrome.Login;
 
 import org.qa.pages.PlayProV3.WebLoginPage;
-import com.qa.BaseTest;
+import com.qa.tests.BaseTest;
 import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Parameters;

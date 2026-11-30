@@ -2,7 +2,7 @@ package com.qa.applications.PlayPro.DEV.LambdaTest.Chrome.Reservations;
 import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import com.qa.LoggedBaseTest;
+import com.qa.tests.LoggedBaseTest;
 
 public class TC001 extends LoggedBaseTest {
 

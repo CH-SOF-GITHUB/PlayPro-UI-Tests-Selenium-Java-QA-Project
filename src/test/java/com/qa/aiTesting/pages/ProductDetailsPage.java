@@ -30,8 +30,11 @@ public class ProductDetailsPage {
 
     public boolean isDetailedImageLoaded() {
         WebElement image = visible(By.className("inventory_details_img"));
-        return Boolean.TRUE.equals(((JavascriptExecutor) driver).executeScript(
-                "return arguments[0].complete && arguments[0].naturalWidth > 0", image));
+        return Boolean.TRUE.equals(((JavascriptExecutor) driver).executeScript("return arguments[0].complete && arguments[0].naturalWidth > 0", image));
+    }
+
+    public String getDetailedImageSource() {
+        return visible(By.className("inventory_details_img")).getAttribute("src");
     }
 
     public void addToCart() {

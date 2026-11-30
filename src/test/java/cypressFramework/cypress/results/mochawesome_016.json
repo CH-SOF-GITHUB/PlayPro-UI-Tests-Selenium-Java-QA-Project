@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-11-26T18:09:49.141Z",
+    "end": "2026-11-26T18:09:53.232Z",
+    "duration": 4091,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "c9b888b2-0a3a-4eca-8110-8c85528ed357",
+      "title": "",
+      "fullFile": "cypress\\e2e\\SwagLabs\\Cart\\logout_menu_visibility_performance.cy.js",
+      "file": "cypress\\e2e\\SwagLabs\\Cart\\logout_menu_visibility_performance.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2e37fd08-292e-4b33-8c48-9b57659b3416",
+          "title": "Swag Labs logout menu performance",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "affiche le lien Logout en moins de 4 secondes après ouverture du menu",
+              "fullTitle": "Swag Labs logout menu performance affiche le lien Logout en moins de 4 secondes après ouverture du menu",
+              "timedOut": null,
+              "duration": 3955,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Ouvrir le menu burger comme dans le scénario en échec.\ncy.get('#react-burger-menu-btn').should('be.visible').click({\n  force: true\n});\n// Démarrer le chronométrage immédiatement avant la recherche du lien.\ncy.then(() => {\n  // Mémoriser l'heure de début de la vérification de visibilité.\n  const startedAt = Date.now();\n  // Reproduire la limite Cypress de 4 secondes signalée dans la capture.\n  cy.get('#logout_sidebar_link', {\n    timeout: 4000\n  }).should('be.visible').then(() => {\n    // Calculer le temps écoulé jusqu'à l'apparition du lien.\n    const elapsedMs = Date.now() - startedAt;\n    // Exiger que le lien soit visible avant l'expiration des 4 secondes.\n    expect(elapsedMs).to.be.lessThan(4000);\n    // Afficher la durée mesurée dans la sortie du test CLI.\n    cy.task('log', `Logout link became visible in ${elapsedMs} ms`);\n  });\n});",
+              "err": {},
+              "uuid": "f87fb3dd-f4d0-4ff6-a0c0-f0396a6a01d1",
+              "parentUUID": "2e37fd08-292e-4b33-8c48-9b57659b3416",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f87fb3dd-f4d0-4ff6-a0c0-f0396a6a01d1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3955,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/results",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

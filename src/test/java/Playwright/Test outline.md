@@ -32,3 +32,4 @@ avec un seul worker (Running 3 tests using 1 worker) et les 3 ont réussi (3 pas
    - La mention Executed in Worker #0 indique que le test a été exécuté par le premier processus parallèle (ou processus de travail) lancé par Playwright.
    - Pour accélérer les tests, Playwright exécute plusieurs fichiers de test en même temps en créant des processus Node.js,
           indépendants appelés `workers` (numérotés à partir de #0 : Worker #0, Worker #1, Worker #2, etc.).
+10. 

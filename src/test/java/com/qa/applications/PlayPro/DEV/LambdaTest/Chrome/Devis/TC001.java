@@ -1,5 +1,5 @@
 package com.qa.applications.PlayPro.DEV.LambdaTest.Chrome.Devis;
-import com.qa.LoggedBaseTest;
+import com.qa.tests.LoggedBaseTest;
 import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;

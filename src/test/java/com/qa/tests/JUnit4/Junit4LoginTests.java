@@ -1,6 +1,6 @@
 package com.qa.tests.JUnit4;
 
-import com.qa.tests.AbstractJunit4ChromeWebDriverTest;
+import com.qa.tests.AbstractWebDriverTest;
 import org.junit.*;
 import org.junit.rules.TestName;
 import org.openqa.selenium.*;
@@ -8,7 +8,7 @@ import org.qa.pages.SwagLabs.SwagLabsActionPage;
 import io.testomat.core.annotation.TestId;
 
 
-public class Junit4LoginTests extends AbstractJunit4ChromeWebDriverTest {
+public class Junit4LoginTests extends AbstractWebDriverTest {
     // base URL
     private static final String URL_LOGIN = "https://www.saucedemo.com/";
     // Locators

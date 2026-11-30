@@ -4,17 +4,21 @@ import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-/** Page object for the Swag Labs inventory. */
+/**
+ * Page object for the Swag Labs inventory.
+ */
 public class InventoryPage {
     private static final By CONTAINER = By.id("inventory_container");
     private static final By PRODUCT_NAME = By.className("inventory_item_name");
     private static final By PRODUCT_PRICE = By.className("inventory_item_price");
+    private static final By PRODUCT_IMAGES = By.cssSelector(".inventory_item_img img");
     private static final By SORT = By.className("product_sort_container");
     private static final By CART_BADGE = By.className("shopping_cart_badge");
     private final WebDriver driver;
@@ -25,21 +29,55 @@ public class InventoryPage {
         this.wait = new WebDriverWait(driver, timeout);
     }
 
-    public void waitUntilLoaded() { wait.until(ExpectedConditions.visibilityOfElementLocated(CONTAINER)); }
+    public void waitUntilLoaded() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(CONTAINER));
+    }
 
-    public boolean isLoaded() { return wait.until(ExpectedConditions.visibilityOfElementLocated(CONTAINER)).isDisplayed(); }
+    public boolean isLoaded() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(CONTAINER)).isDisplayed();
+    }
 
-    public boolean isInventoryUrl() { return driver.getCurrentUrl().contains("inventory.html"); }
+    public boolean isInventoryUrl() {
+        return driver.getCurrentUrl().contains("inventory.html");
+    }
+
+    public void refreshPage() {
+        driver.navigate().refresh();
+        waitUntilLoaded();
+    }
 
     public List<String> getProductNames() {
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(PRODUCT_NAME));
         return driver.findElements(PRODUCT_NAME).stream().map(WebElement::getText).toList();
     }
 
+    public List<String> getInvalidProductImageSources() {
+        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(PRODUCT_IMAGES));
+        JavascriptExecutor javascript = (JavascriptExecutor) driver;
+        return driver.findElements(PRODUCT_IMAGES).stream()
+                .filter(image -> !image.isDisplayed()
+                        || !Boolean.TRUE.equals(javascript.executeScript(
+                        "return arguments[0].complete && arguments[0].naturalWidth > 0", image)))
+                .map(image -> image.getAttribute("src"))
+                .toList();
+    }
+
     public List<Double> getProductPrices() {
         wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(PRODUCT_PRICE));
-        return driver.findElements(PRODUCT_PRICE).stream().map(WebElement::getText)
-                .map(value -> Double.valueOf(value.replace("$", "").trim())).toList();
+        return driver.findElements(PRODUCT_PRICE).stream().map(WebElement::getText).map(value -> Double.valueOf(value.replace("$", "").trim())).toList();
+    }
+
+    public List<String> getProductImageSources() {
+        By productImages = By.cssSelector(".inventory_item_img img");
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(productImages));
+        return driver.findElements(productImages).stream()
+                .map(image -> image.getAttribute("src")).toList();
+    }
+
+    public String getProductImageSource(String productId) {
+        By productImage = By.xpath("//div[contains(@class, 'inventory_item')][.//button[@id='add-to-cart-" + productId
+                + "']]//div[contains(@class, 'inventory_item_img')]//img");
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(productImage)).getAttribute("src");
     }
 
     public double getProductPrice(String productId) {

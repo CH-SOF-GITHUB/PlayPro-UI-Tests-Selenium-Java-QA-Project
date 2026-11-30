@@ -1,6 +1,7 @@
 package com.qa.aiTesting.pages;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -12,6 +13,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class CartPage {
     private static final By CART_BADGE = By.className("shopping_cart_badge");
     private static final By CART_ITEMS = By.className("cart_item");
+    private static final By ITEM_NAMES = By.className("inventory_item_name");
     private final WebDriver driver;
     private final WebDriverWait wait;
 
@@ -27,6 +29,15 @@ public class CartPage {
 
     public int getItemCount() {
         return wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(CART_ITEMS)).size();
+    }
+
+    public List<String> getItemNames() {
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(ITEM_NAMES));
+        return driver.findElements(ITEM_NAMES).stream().map(WebElement::getText).toList();
+    }
+
+    public boolean isCartUrl() {
+        return driver.getCurrentUrl().contains("cart.html");
     }
 
     public String getBadgeText() {

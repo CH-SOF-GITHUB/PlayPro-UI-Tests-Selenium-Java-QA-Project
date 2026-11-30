@@ -230,3 +230,4 @@ Or use Allure Report 3:
 6) npx cypress run --spec "cypress/e2e/example_test_spec.cy.js"
 7) npx cypress run --record --key 97487063-2e65-4977-bce4-3f0364edbae6 --spec "cypress/e2e/AI/logout_prompt_spec.cy.js"
 8) npx cypress run --headed --browser firefox --spec "cypress/e2e/SwagLabs/Cart/**/*.cy.js"
+9) npx cypress run --headed --browser webkit --spec "cypress/e2e/SwagLabs/Cart/cart_persistence_after_relogin.cy.js"
