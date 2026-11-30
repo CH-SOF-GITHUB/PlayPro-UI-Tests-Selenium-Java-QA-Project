@@ -18,7 +18,8 @@ et exécutez : npx playwright init-agents --loop=codex
 Bash : npx playwright agent plan --url "https://www.saucedemo.com/"
 OU Ouvrir Chat, choisir Planner, envoyer request: generate a test plan for ...
 
-Vérifier le fichier tests/seed.spec.tsAssurez-vous que votre fichier tests/seed.spec.ts contient bien l'URL 
+Vérifier le fichier tests/seed.spec.ts 
+Assurez-vous que votre fichier tests/seed.spec.ts contient bien l'URL 
 de votre page de test :   TypeScript
 import { test, expect } from '@playwright/test';
 test.describe('Test group', () => {
@@ -33,7 +34,7 @@ envoyez votre demande pour lancer la première étape (le Planner) et vérifier 
 si votre compte dispose de crédits actifs :   
 Utilise l'agent playwright-test-planner. 
 Explore [https://sqatools.in/automation-practice-page/](https://sqatools.in/automation-practice-page/) 
-en utilisant tests/seed.spec.ts comme seed, et enregistre un plan de test complet dans specs/automation-practice.md.
+`en utilisant tests/seed.spec.ts comme seed, et enregistre un plan de test complet dans specs/automation-practice.md`.
 
 Bash : npx playwright agent generate specs/checkout.md --output tests/SwagLabs/generated-checkout.spec.ts
 Ce qu'il fait : Il écrit le code de test en utilisant les bonnes pratiques de Playwright (getByRole, getByText, typage strict TypeScript).
@@ -44,7 +45,7 @@ Open chat, choisir Generator, envoyer request: generate tests from test plan ...
 Validez le prompt pré-rempli dans Codex (cliquez sur la flèche d'envoi ↑ en bas à droite de la zone de texte).   
 Conseil : Si le fichier contient beaucoup de scénarios, vous pouvez aussi préciser un sous-dossier cible, 
 par exemple : "... et enregistre les fichiers de test dans tests/AutomationPractice/."
-          ou: "Utilise l'agent playwright-test-generator pour créer les tests à partir de specs/automation-practice.md."
+          ou: `Utilise l'agent playwright-test-generator pour créer les tests à partir de specs/automation-practice.md.`
 Laissez l'agent travailler : Le generator va lire chaque scénario (AP-01, AP-02, etc.) 
 de specs/automation-practice.md, vérifier les sélecteurs réels sur la page via le navigateur MCP 
 et générer les fichiers .spec.ts correspondants dans tests/.
