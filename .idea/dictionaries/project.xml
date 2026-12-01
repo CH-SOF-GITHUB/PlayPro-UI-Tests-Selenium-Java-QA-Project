@@ -40,6 +40,7 @@
       <w>Génère</w>
       <w>Hmmss</w>
       <w>Importe</w>
+      <w>Inspecter</w>
       <w>Installe</w>
       <w>Insère</w>
       <w>Interdits</w>
@@ -58,9 +59,11 @@
       <w>Pilote</w>
       <w>Pourquoi</w>
       <w>Privilégier</w>
+      <w>Profils</w>
       <w>Provoquer</w>
       <w>Puisque</w>
       <w>Quand</w>
+      <w>Refus</w>
       <w>Regroupe</w>
       <w>Relever</w>
       <w>Renvoie</w>
@@ -78,6 +81,7 @@
       <w>Voici</w>
       <w>XQDP</w>
       <w>ZEPPUW</w>
+      <w>aboutit</w>
       <w>absente</w>
       <w>absolus</w>
       <w>accepter</w>
@@ -95,7 +99,10 @@
       <w>affichent</w>
       <w>ajoutées</w>
       <w>ajustez</w>
+      <w>alternatifs</w>
       <w>aléatoirement</w>
+      <w>aléatoires</w>
+      <w>apparaissant</w>
       <w>appels</w>
       <w>appelés</w>
       <w>approche</w>
@@ -105,6 +112,7 @@
       <w>assez</w>
       <w>atteindre</w>
       <w>attemps</w>
+      <w>attendues</w>
       <w>attendus</w>
       <w>attentes</w>
       <w>attributs</w>
@@ -136,6 +144,7 @@
       <w>celles</w>
       <w>centralisées</w>
       <w>ceux</w>
+      <w>chacune</w>
       <w>chaine</w>
       <w>chaker</w>
       <w>chaînes</w>
@@ -157,6 +166,7 @@
       <w>comparaison</w>
       <w>compatibilité</w>
       <w>comportement</w>
+      <w>comportements</w>
       <w>compris</w>
       <w>comptes</w>
       <w>concerné</w>
@@ -197,6 +207,7 @@
       <w>d'abstraction</w>
       <w>d'accents</w>
       <w>d'acceptation</w>
+      <w>d'accès</w>
       <w>d'achat</w>
       <w>d'achats</w>
       <w>d'action</w>
@@ -216,6 +227,8 @@
       <w>d'explorer</w>
       <w>d'identifiants</w>
       <w>d'image</w>
+      <w>d'images</w>
+      <w>d'informations</w>
       <w>d'instanciation</w>
       <w>d'interaction</w>
       <w>d'interface</w>
@@ -225,6 +238,7 @@
       <w>d'utilisateur</w>
       <w>d'échantillon</w>
       <w>d'étape</w>
+      <w>d`accès</w>
       <w>d`erreur</w>
       <w>dans</w>
       <w>datant</w>
@@ -248,6 +262,8 @@
       <w>distincts</w>
       <w>diverses</w>
       <w>divise</w>
+      <w>documentés</w>
+      <w>doivent</w>
       <w>donner</w>
       <w>droite</w>
       <w>ducati</w>
@@ -256,8 +272,10 @@
       <w>débogue</w>
       <w>déconnecte</w>
       <w>déconseillées</w>
+      <w>défauts</w>
       <w>défectueux</w>
       <w>défini</w>
+      <w>dégradées</w>
       <w>délai</w>
       <w>démarrage</w>
       <w>démarre</w>
@@ -273,6 +291,7 @@
       <w>d’erreur</w>
       <w>d’information</w>
       <w>edgedriver</w>
+      <w>empêchant</w>
       <w>encapsulée</w>
       <w>enchaînez</w>
       <w>enfin</w>
@@ -300,6 +319,9 @@
       <w>filtrer</w>
       <w>firefoxdriver</w>
       <w>focalisé</w>
+      <w>fonctionnelle</w>
+      <w>fonctionnelles</w>
+      <w>fonctionnels</w>
       <w>fonctions</w>
       <w>formatage</w>
       <w>fourni</w>
@@ -319,10 +341,13 @@
       <w>identifie</w>
       <w>identique</w>
       <w>identiques</w>
+      <w>illisible</w>
       <w>immuable</w>
+      <w>immédiat</w>
       <w>immédiatement</w>
       <w>importante</w>
       <w>incluant</w>
+      <w>incohérentes</w>
       <w>indicateur</w>
       <w>indiquait</w>
       <w>individuels</w>
@@ -340,6 +365,7 @@
       <w>intervient</w>
       <w>inutile</w>
       <w>inutiles</w>
+      <w>invalidée</w>
       <w>jdbc</w>
       <w>jjxpwitiweykxbyjbvdoqvwslnextamniubepq</w>
       <w>jmnmmsvb</w>
@@ -372,6 +398,7 @@
       <w>l'identifiant</w>
       <w>l'import</w>
       <w>l'index</w>
+      <w>l'interaction</w>
       <w>l'intérieur</w>
       <w>l'inventaire</w>
       <w>l'inverse</w>
@@ -382,7 +409,9 @@
       <w>l'ordre</w>
       <w>l'original</w>
       <w>l'un</w>
+      <w>l'usage</w>
       <w>l'ère</w>
+      <w>l'écart</w>
       <w>l'échec</w>
       <w>l'écriture</w>
       <w>l'équivalent</w>
@@ -390,16 +419,21 @@
       <w>l'état</w>
       <w>l`erreur</w>
       <w>l`identifiant</w>
+      <w>l`inventaire</w>
+      <w>l`étape</w>
       <w>lancement</w>
       <w>lancerai</w>
       <w>langage</w>
       <w>laquelle</w>
       <w>largeur</w>
+      <w>latences</w>
+      <w>latente</w>
       <w>lequel</w>
       <w>lesquelles</w>
       <w>leurs</w>
       <w>lier</w>
       <w>lisant</w>
+      <w>lisibilité</w>
       <w>localisable</w>
       <w>localisateurs</w>
       <w>loggingout</w>
@@ -417,6 +451,7 @@
       <w>l’intégralité</w>
       <w>l’état</w>
       <w>machinalement</w>
+      <w>malgré</w>
       <w>manipuler</w>
       <w>manquant</w>
       <w>manquantes</w>
@@ -437,6 +472,7 @@
       <w>moins</w>
       <w>moitié</w>
       <w>monetaire</w>
+      <w>montrent</w>
       <w>moteur</w>
       <w>msedgedriver</w>
       <w>mylist</w>
@@ -448,7 +484,10 @@
       <w>nettoyé</w>
       <w>nettoyée</w>
       <w>neuf</w>
+      <w>nominale</w>
+      <w>nominaux</w>
       <w>nommées</w>
+      <w>normalement</w>
       <w>notamment</w>
       <w>notre</w>
       <w>nouvelles</w>
@@ -486,6 +525,7 @@
       <w>plaçant</w>
       <w>portée</w>
       <w>poursuite</w>
+      <w>poursuivre</w>
       <w>pouvant</w>
       <w>pouvez</w>
       <w>pouvoir</w>
@@ -497,6 +537,7 @@
       <w>processeur</w>
       <w>prochains</w>
       <w>produisent</w>
+      <w>profils</w>
       <w>progressivement</w>
       <w>projets</w>
       <w>proprement</w>
@@ -526,6 +567,8 @@
       <w>qu’aucune</w>
       <w>qu’il</w>
       <w>racine</w>
+      <w>ralentissements</w>
+      <w>ramène</w>
       <w>ranga</w>
       <w>recadre</w>
       <w>receveur</w>
@@ -536,9 +579,12 @@
       <w>reconnexion</w>
       <w>redevient</w>
       <w>reellement</w>
+      <w>refermé</w>
+      <w>refus</w>
       <w>regroupe</w>
       <w>relancer</w>
       <w>relever</w>
+      <w>relevé</w>
       <w>relit</w>
       <w>remplace</w>
       <w>remplacer</w>
@@ -550,6 +596,8 @@
       <w>reproduire</w>
       <w>requête</w>
       <w>respecte</w>
+      <w>restaure</w>
+      <w>restaurée</w>
       <w>retrait</w>
       <w>retrouvait</w>
       <w>revenu</w>
@@ -557,13 +605,16 @@
       <w>rien</w>
       <w>règle</w>
       <w>règles</w>
+      <w>récapitulatif</w>
       <w>réelles</w>
       <w>réparer</w>
       <w>répartit</w>
+      <w>résiduel</w>
       <w>résoudre</w>
       <w>réussie</w>
       <w>réussir</w>
       <w>réutilisables</w>
+      <w>réutiliser</w>
       <w>réutilisé</w>
       <w>s'adaptant</w>
       <w>s'agit</w>
@@ -579,6 +630,7 @@
       <w>selon</w>
       <w>seront</w>
       <w>serveur</w>
+      <w>seuil</w>
       <w>seule</w>
       <w>signale</w>
       <w>signalé</w>
@@ -595,6 +647,7 @@
       <w>stepdefs</w>
       <w>stricts</w>
       <w>subsiste</w>
+      <w>successivement</w>
       <w>suffixe</w>
       <w>suivre</w>
       <w>supprimant</w>
@@ -621,6 +674,7 @@
       <w>toujours</w>
       <w>tourner</w>
       <w>traitement</w>
+      <w>traiter</w>
       <w>transmettre</w>
       <w>transmis</w>
       <w>travailler</w>
@@ -646,11 +700,14 @@
       <w>vieux</w>
       <w>visibilité</w>
       <w>visiteurs</w>
+      <w>visuelles</w>
+      <w>visuels</w>
       <w>voir</w>
       <w>voire</w>
       <w>voit</w>
       <w>vérifiant</w>
       <w>webdrivermanager</w>
+      <w>écarts</w>
       <w>échecs</w>
       <w>échouent</w>
       <w>échouer</w>
@@ -662,6 +719,7 @@
       <w>également</w>
       <w>élevée</w>
       <w>états</w>
+      <w>éventuels</w>
       <w>événement</w>
     </words>
   </dictionary>

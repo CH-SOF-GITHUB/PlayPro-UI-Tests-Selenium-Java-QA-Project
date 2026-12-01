@@ -1,3 +1,8 @@
+#-------------------------------------------------------------------------------#
+#            Discover all capabilities of Qodana in our documentation           #
+#             https://www.jetbrains.com/help/qodana/about-qodana.html           #
+#-------------------------------------------------------------------------------#
+
 name: Playwright Tests CI
 on:
   push:
@@ -19,8 +24,8 @@ jobs:
         run: npm ci
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
-      - name: Run Playwright tests SL-01 of Specs Swag Labs
-        run: npx playwright test tests/SwagLabs/Load-initial-Login-Page --project="Google Chrome"
+      - name: Run Playwright tests SL-07 of Specs Swag Labs
+        run: npx playwright test tests/SwagLabs/Logout-Session-End --project="Google Chrome"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
