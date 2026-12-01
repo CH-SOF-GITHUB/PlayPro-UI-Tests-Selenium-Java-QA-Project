@@ -104,23 +104,23 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 
 **Résultat attendu :** La connexion aboutit pour ces profils et le catalogue reste navigable. Les images manquantes ou incohérentes, les défauts visuels, les ralentissements et les erreurs aléatoires sont documentés comme comportements attendus de ces comptes de démonstration. Échouer uniquement en cas d'écran bloqué ou d’erreur empêchant toute interaction. Ne pas utiliser ces profils pour les scénarios fonctionnels nominaux.
 
-### SL-06 — Contrôle d’accès aux pages protégées
+### SL-06 — Contrôle d'accès aux pages protégées
 
 **État initial :** Aucune session active.
 
-1. Naviguer directement vers l’inventaire, le panier, une fiche produit et l’étape 1 de la commande.
-2. Relever pour chacune d’elles le message affiché et l’URL finale.
+1. Naviguer directement vers l'inventaire, le panier, une fiche produit et l'étape 1 de la commande.
+2. Relever pour chacune d’elles le message affiché et l'URL finale.
 3. Dans une seconde exécution, se connecter, se déconnecter via le menu, puis utiliser le bouton « retour » du navigateur.
 
-**Résultat attendu :** Les pages protégées ne montrent jamais leur contenu sans session ; un message d’erreur indique que la page nécessite une connexion (référence connue pour l’inventaire : `Epic sadface: You can only access '/inventory.html' when you are logged in.`). Après déconnexion, le retour navigateur ne restaure pas le catalogue. Échouer si un contenu protégé est visible ou si la session est restaurée par le bouton retour.
+**Résultat attendu :** Les pages protégées ne montrent jamais leur contenu sans session ; un message d’erreur indique que la page nécessite une connexion (référence connue pour l'inventaire : `Epic sadface: You can only access '/inventory.html' when you are logged in.`). Après déconnexion, le retour navigateur ne restaure pas le catalogue. Échouer si un contenu protégé est visible ou si la session est restaurée par le bouton retour.
 
 ### SL-07 — Déconnexion et fin de session
 
 **État initial :** Utilisateur `standard_user` connecté, catalogue affiché.
 
 1. Ouvrir le menu latéral et cliquer sur `Logout`.
-2. Vérifier l’URL, l’état du formulaire de connexion et l’absence de badge de panier.
-3. Tenter d’accéder à une page protégée par son URL directe.
+2. Vérifier l’URL, l’état du formulaire de connexion et l'absence de badge de panier.
+3. Tenter d'accéder à une page protégée par son URL directe.
 4. Se reconnecter avec le compte nominal et vérifier le retour au catalogue.
 
 **Résultat attendu :** La déconnexion ramène immédiatement à la page de connexion avec un formulaire vide ; la session est invalidée ; le menu est refermé. Une nouvelle connexion fonctionne normalement. Échouer si des données de la session précédente restent visibles.
