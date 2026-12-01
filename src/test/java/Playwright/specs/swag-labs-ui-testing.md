@@ -130,8 +130,8 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 **État initial :** Utilisateur `standard_user` connecté ; panier vide.
 
 1. Inspecter l’en-tête (logo, bouton de menu, lien panier) et la barre de tri.
-2. Parcourir la grille et relevé, pour chaque produit, le nom, la description, le prix, l’image et le bouton d’ajout.
-3. Vérifier l’ordre d’affichage par défaut et l’absence de badge de panier.
+2. Parcourir la grille et relevé, pour chaque produit, le nom, la description, le prix, l'image et le bouton d’ajout.
+3. Vérifier l'ordre d'affichage par défaut et l'absence de badge de panier.
 
 **Résultat attendu :** Six produits sont présents (référence connue : Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Sauce Labs Onesie, Test.allTheThings() T-Shirt (Red)), chacun avec un nom, une description, un prix formaté et un bouton `Add to cart`. Le tri par défaut est `Name (A to Z)` et le panier ne porte aucun badge. Consigner les libellés et prix exacts lors de la première exécution. Échouer si un produit manque, si un prix est illisible ou si un bouton d’ajout est absent.
 
