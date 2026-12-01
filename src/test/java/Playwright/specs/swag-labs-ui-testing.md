@@ -99,10 +99,10 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 **État initial :** Un contexte propre par profil ; ne pas réutiliser la session du scénario SL-02.
 
 1. Se connecter successivement avec `problem_user`, `visual_user`, `performance_glitch_user` et `error_user`.
-2. Pour chaque profil, observer le chargement du catalogue, les images, la lisibilité des libellés et des prix, les latences et tout message d’erreur apparaissant pendant la navigation.
+2. Pour chaque profil, observer le chargement du catalogue, les images, la lisibilité des libellés et des prix, les latences et tout message d'erreur apparaissant pendant la navigation.
 3. Relever les écarts constatés par rapport au profil `standard_user` sans les traiter comme des régressions fonctionnelles.
 
-**Résultat attendu :** La connexion aboutit pour ces profils et le catalogue reste navigable. Les images manquantes ou incohérentes, les défauts visuels, les ralentissements et les erreurs aléatoires sont documentés comme comportements attendus de ces comptes de démonstration. Échouer uniquement en cas d’écran bloqué ou d’erreur empêchant toute interaction. Ne pas utiliser ces profils pour les scénarios fonctionnels nominaux.
+**Résultat attendu :** La connexion aboutit pour ces profils et le catalogue reste navigable. Les images manquantes ou incohérentes, les défauts visuels, les ralentissements et les erreurs aléatoires sont documentés comme comportements attendus de ces comptes de démonstration. Échouer uniquement en cas d'écran bloqué ou d’erreur empêchant toute interaction. Ne pas utiliser ces profils pour les scénarios fonctionnels nominaux.
 
 ### SL-06 — Contrôle d’accès aux pages protégées
 

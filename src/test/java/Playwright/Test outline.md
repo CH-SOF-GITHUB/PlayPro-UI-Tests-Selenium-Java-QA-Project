@@ -6,7 +6,7 @@ WebSite of test: https://sqatools.in/automation-practice-page/
 2. Run: `npx playwright test --headed`
 3. Run specific playwright TypeScript test: `npx playwright test tests/SwagLabs/Valid-Login/SL-02.spec.js --headed`
 4. Run specific playwright JavaScript test by browser: 
-   `npx playwright test tests/SwagLabs/Invalid-Credentials-Blocked-User/SL-04.spec.js -g "TC08" --project="Google Chrome" --headed`
+   `npx playwright test tests/SwagLabs/Alternate-Demo-Profiles/SL-05.spec.js -g "TC02" --project="Google Chrome" --headed`
 5. Run specific playwright tests by folder: 
    `npx playwright test tests/SwagLabs/Load-initial-Login-Page --project="Google Chrome" --headed`
 6. Désactiver le mode headless (pour voir si Firefox s'ouvre)
