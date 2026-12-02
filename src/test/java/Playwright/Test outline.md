@@ -4,11 +4,11 @@ WebSite of test: https://sqatools.in/automation-practice-page/
    Run the Playwright CLI version command: `npx playwright --version`
    Run also: `npx playwright install chromium`
 2. Run: `npx playwright test --headed`
-3. Run specific playwright TypeScript test: `npx playwright test tests/SwagLabs/Valid-Login/SL-02.spec.js --headed`
+3. Run specific playwright TypeScript test: `npx playwright test tests/ParameterizedTests/parameterize_valid_login.spec.js --headed`
 4. Run specific playwright JavaScript test by browser: 
    `npx playwright test tests/SwagLabs/Logout-Session-End/SL-07.spec.js -g "TC04" --project="Google Chrome" --headed`
 5. Run specific playwright tests by folder: 
-   `npx playwright test tests/SwagLabs/Load-initial-Login-Page --project="Google Chrome" --headed`
+   `npx playwright test tests/ParameterizedTests/parameterize_invalid_login.spec.js --project="Google Chrome" --headed`
 6. Désactiver le mode headless (pour voir si Firefox s'ouvre)
       Par défaut, Playwright lance Firefox en arrière-plan (headless). 
       Essayez de le lancer en mode visible (headed) pour voir si le navigateur s'ouvre ou si un message d'erreur s'affiche :
