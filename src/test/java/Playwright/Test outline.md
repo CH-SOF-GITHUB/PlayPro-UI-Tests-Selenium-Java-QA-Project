@@ -3,17 +3,17 @@ WebSite of test: https://sqatools.in/automation-practice-page/
 1. Check Playwright Version
    Run the Playwright CLI version command: `npx playwright --version`
    Run also: `npx playwright install chromium`
-2. Run: `npx playwright test --headed`
-3. Run specific playwright TypeScript test: `npx playwright test tests/ParameterizedTests/parameterize_valid_login.spec.js --headed`
-4. Run specific playwright JavaScript test by browser: 
+2. Run all Tests: `npx playwright test --headed`
+3. Run specific playwright TypeScript Test: `npx playwright test tests/SwagLabs/Valid-Login/login.spec.ts --headed`
+4. Run specific playwright TypeScript test by Description and by browser: 
    `npx playwright test tests/SwagLabs/Logout-Session-End/SL-07.spec.js -g "TC04" --project="Google Chrome" --headed`
-5. Run specific playwright tests by folder: 
-   `npx playwright test tests/ParameterizedTests/parameterize_invalid_login.spec.js --project="Google Chrome" --headed`
+5. Run specific playwright Tests by folder of Tests: 
+   `npx playwright test tests/ParameterizedTests --project="Google Chrome" --headed`
 6. Désactiver le mode headless (pour voir si Firefox s'ouvre)
       Par défaut, Playwright lance Firefox en arrière-plan (headless). 
       Essayez de le lancer en mode visible (headed) pour voir si le navigateur s'ouvre ou si un message d'erreur s'affiche :
       Dans votre fichier de configuration (playwright.config.ts) ou dans votre test, forcez le lancement en mode non-headless.
-7. Run exactement and directly one of tests in spec file:
+7. Run exactement and directly one of tests in the spec file:
    Méthode 1 : Utiliser le nom du test dans le terminalVous pouvez utiliser l'option -g (grep) pour filtrer 
                et lancer uniquement le test dont le texte correspond :
                Bash: `npx playwright test -g "Connexion avec identifiants valides"`
