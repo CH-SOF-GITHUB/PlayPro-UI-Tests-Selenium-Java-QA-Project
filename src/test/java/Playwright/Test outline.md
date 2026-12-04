@@ -4,7 +4,7 @@ WebSite of test: https://sqatools.in/automation-practice-page/
    Run the Playwright CLI version command: `npx playwright --version`
    Run also: `npx playwright install chromium`
 2. Run all Tests: `npx playwright test --headed`
-3. Run specific playwright TypeScript Test: `npx playwright test tests/SwagLabs/Valid-Login/login.spec.ts --headed`
+3. Run specific playwright TypeScript Test: `npx playwright test tests/SwagLabs/Performance/swag-labs-login-baseline.spec.js --headed`
 4. Run specific playwright TypeScript test by Description and by browser: 
    `npx playwright test tests/SwagLabs/Logout-Session-End/SL-07.spec.js -g "TC04" --project="Google Chrome" --headed`
 5. Run specific playwright Tests by folder of Tests: 

@@ -35,16 +35,16 @@ Aucun seuil de réussite n’est imposé faute d’objectif de service fourni. �
 
 **Résultat attendu :** l’écart entre cache froid et cache chaud est quantifié et reproductible. Signaler une dégradation au rechargement ou l’absence d’amélioration lorsque les ressources semblent réutilisables.
 
-### PERF-03 — Réactivité de la connexion et affichage du catalogue
+### PERF-03 — Baseline de connexion et d’affichage du catalogue
 
-**État initial :** page de connexion chargée ; utiliser un compte de démonstration autorisé par l’environnement (par exemple `standard_user`) et le mot de passe de démonstration courant de SauceDemo, sans exposer les identifiants dans les rapports.
+**État initial :** page de connexion chargée ; comparer `standard_user` et `performance_glitch_user` dans cet ordre, séquentiellement et dans des contextes propres. Un seul compte est actif à la fois (un utilisateur virtuel).
 
-1. Saisir les identifiants et lancer la connexion.
-2. Mesurer le temps entre l’action de connexion et l’affichage utilisable du catalogue.
-3. Relever les durées des requêtes associées et toute erreur réseau.
-4. Répéter plusieurs fois dans des sessions propres.
+1. Pour chaque compte, saisir les identifiants et lancer la connexion.
+2. Mesurer le temps entre le clic sur Login et l’affichage utilisable des six produits.
+3. Séparer le temps jusqu’à l’URL du catalogue du temps de rendu de ses produits.
+4. Calculer et enregistrer les écarts `performance_glitch_user` moins `standard_user` pour ces mesures. Répéter la paire séquentielle pour constituer une série de référence.
 
-**Résultat attendu :** le temps de transition et sa variabilité sont consignés. Distinguer le temps d’attente côté serveur/réseau du délai de rendu lorsque les données le permettent.
+**Résultat attendu :** les mesures par compte et leurs écarts sont consignés avec la version du navigateur, sans seuil de réussite imposé. Le rapport permet de distinguer le délai de navigation de celui du rendu du catalogue.
 
 ### PERF-04 — Rendu et interaction avec le catalogue
 
