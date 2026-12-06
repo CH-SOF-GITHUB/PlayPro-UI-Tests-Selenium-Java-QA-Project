@@ -5,7 +5,7 @@ import {expect, test} from '@playwright/test';
 test.describe('Fiche produit et synchronisation avec le catalogue', () => {
     test('Ouvrir la fiche produit depuis le catalogue', async ({page}) => {
         // 1. Naviguer vers https://www.saucedemo.com/ (URL du seed).
-        await page.goto('https://www.saucedemo.com/');
+        await page.goto('/');
 
         // 2. Saisir `standard_user` et `secret_sauce`, puis cliquer sur `Login`.
         await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');

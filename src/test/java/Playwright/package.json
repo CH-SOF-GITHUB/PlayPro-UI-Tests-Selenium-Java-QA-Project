@@ -8,8 +8,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
-    "@types/node": "^25.9.9"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^25.9.9",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.16.0"
   },
   "dependencies": {
     "playwright": "^1.65.1"

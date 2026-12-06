@@ -4,7 +4,7 @@ WebSite of test: https://sqatools.in/automation-practice-page/
    Run the Playwright CLI version command: `npx playwright --version`
    Run also: `npx playwright install chromium`
 2. Run all Tests: `npx playwright test --headed`
-3. Run specific playwright TypeScript Test: `npx playwright test tests/SwagLabs/Catalog-Sorting/SL-09.spec.ts --headed`
+3. Run specific playwright TypeScript Test: `npx playwright test tests/SwagLabs/Product-Details-Sync/ouvrir-fiche-produit.spec.ts --headed`
 4. Run specific playwright TypeScript test by Description and by browser: 
    `npx playwright test tests/SwagLabs/Product-Details-Sync/SL-10.spec.ts -g 'TC01' --project="Google Chrome" --headed`
 5. Run specific playwright Tests by folder of Tests: 
@@ -32,4 +32,23 @@ avec un seul worker (Running 3 tests using 1 worker) et les 3 ont réussi (3 pas
    - La mention Executed in Worker #0 indique que le test a été exécuté par le premier processus parallèle (ou processus de travail) lancé par Playwright.
    - Pour accélérer les tests, Playwright exécute plusieurs fichiers de test en même temps en créant des processus Node.js,
           indépendants appelés `workers` (numérotés à partir de #0 : Worker #0, Worker #1, Worker #2, etc.).
-10. 
+
+### Getting started with Allure Playwright
+1. Install Allure Report: npm install --save-dev allure
+2. Install the Allure Playwright integration: npm install --save-dev @playwright/test allure-playwright
+3. In the playwright.config.ts file, add Allure Playwright as a reporter.
+With custom options
+   export default defineConfig({
+   // ...
+   reporter: [
+   ["line"],
+   [
+   "allure-playwright",
+   {
+   resultsDir: "allure-results",
+   },
+   ],
+   ],
+   });
+4. Run tests: npx playwright test
+5. Generate a report: npx allure generate allure-results --clean -o allure-report
