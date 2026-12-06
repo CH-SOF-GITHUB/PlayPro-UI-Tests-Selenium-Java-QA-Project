@@ -109,7 +109,7 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 **État initial :** Aucune session active.
 
 1. Naviguer directement vers l'inventaire, le panier, une fiche produit et l'étape 1 de la commande.
-2. Relever pour chacune d’elles le message affiché et l'URL finale.
+2. Relever pour chacune d'elles le message affiché et l'URL finale.
 3. Dans une seconde exécution, se connecter, se déconnecter via le menu, puis utiliser le bouton « retour » du navigateur.
 
 **Résultat attendu :** Les pages protégées ne montrent jamais leur contenu sans session ; un message d’erreur indique que la page nécessite une connexion (référence connue pour l'inventaire : `Epic sadface: You can only access '/inventory.html' when you are logged in.`). Après déconnexion, le retour navigateur ne restaure pas le catalogue. Échouer si un contenu protégé est visible ou si la session est restaurée par le bouton retour.
@@ -150,12 +150,12 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 
 **État initial :** Catalogue affiché ; panier vide.
 
-1. Ouvrir la fiche d’un produit en cliquant sur son nom, puis sur son image dans une seconde exécution.
+1. Ouvrir la fiche d'un produit en cliquant sur son nom, puis sur son image dans une seconde exécution.
 2. Comparer le nom, la description et le prix de la fiche avec ceux de la grille ; vérifier la présence du bouton de retour au catalogue.
 3. Ajouter le produit depuis la fiche, vérifier le badge du panier, revenir au catalogue et vérifier que le bouton du produit est devenu `Remove`.
-4. Retirer le produit depuis la fiche ou la grille, puis vérifier le badge et l’état du bouton.
+4. Retirer le produit depuis la fiche ou la grille, puis vérifier le badge et l'état du bouton.
 
-**Résultat attendu :** Les données affichées sur la fiche correspondent exactement à celles du catalogue, le retour au catalogue fonctionne, et l’état `Add to cart` / `Remove` est synchronisé entre la fiche et la grille. Échouer en cas de donnée incohérente ou d’état de bouton périmé.
+**Résultat attendu :** Les données affichées sur la fiche correspondent exactement à celles du catalogue, le retour au catalogue fonctionne, et l'état `Add to cart` / `Remove` est synchronisé entre la fiche et la grille. Échouer en cas de donnée incohérente ou d’état de bouton périmé.
 
 ### SL-11 — Ajout, retrait et badge du panier
 
@@ -165,7 +165,7 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 2. Retirer le produit et observer à nouveau le badge et le bouton.
 3. Ajouter de nouveau le même produit.
 
-**Résultat attendu :** Le badge apparaît avec la valeur `1` après l’ajout, disparaît après le retrait, puis réapparaît avec `1`. Le bouton bascule entre `Add to cart` et `Remove` à chaque action, sans ajout en double. Échouer si le badge ne reflète pas le nombre d’articles ou si le bouton ne change pas d’état.
+**Résultat attendu :** Le badge apparaît avec la valeur `1` après l'ajout, disparaît après le retrait, puis réapparaît avec `1`. Le bouton bascule entre `Add to cart` et `Remove` à chaque action, sans ajout en double. Échouer si le badge ne reflète pas le nombre d'articles ou si le bouton ne change pas d’état.
 
 ### SL-12 — Plusieurs articles et persistance du panier
 
