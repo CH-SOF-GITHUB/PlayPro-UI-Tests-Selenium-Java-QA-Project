@@ -14,6 +14,6 @@
   },
   "include": [
     "**/*.ts"
-, "tests/SwagLabs/swag-labs-login-load.spec.js", "tests/SwagLabs/Performance/swag-labs-login-loading.spec.js"  ]
+  ]
 }
 // Adding a tsconfig.json transforms your project into a production-ready automation framework.

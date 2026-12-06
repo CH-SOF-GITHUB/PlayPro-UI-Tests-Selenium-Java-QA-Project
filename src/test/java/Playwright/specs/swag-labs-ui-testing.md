@@ -6,9 +6,9 @@
 
 **Seed :** `tests/seed.spec.ts`. Son unique action est `page.goto('https://www.saucedemo.com/')`. Chaque scénario ci-dessous démarre de cette navigation dans un contexte navigateur neuf : cookies, session, panier, tri et messages d’erreur sont réinitialisés, sauf lorsque les étapes décrivent explicitement une séquence.
 
-**Objectif :** couvrir l'interface utilisateur de SauceDemo de la connexion jusqu'à la confirmation de commande, y compris les états d’erreur, le menu, la persistance du panier et l’ergonomie de base. Ce plan porte sur le comportement fonctionnel et visuel ; les mesures de temps sont traitées dans `specs/swag-labs-performance.md`.
+**Objectif :** couvrir l'interface utilisateur de SauceDemo de la connexion jusqu'à la confirmation de commande, y compris les états d’erreur, le menu, la persistance du panier et l'ergonomie de base. Ce plan porte sur le comportement fonctionnel et visuel ; les mesures de temps sont traitées dans `specs/swag-labs-performance.md`.
 
-**Hypothèses à vérifier lors de la première exécution :** les libellés et messages exacts sont indiqués lorsqu’ils sont stables, sinon ils doivent être relevés et consignés plutôt qu’inventés. Les URL sont données à titre indicatif : confirmer la forme réelle (`/inventory.html`, `/item.html?id=…`, `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`) au moment de l'exécution.
+**Hypothèses à vérifier lors de la première exécution :** les libellés et messages exacts sont indiqués lorsqu'ils sont stables, sinon ils doivent être relevés et consignés plutôt qu'inventés. Les URL sont données à titre indicatif : confirmer la forme réelle (`/inventory.html`, `/item.html?id=…`, `/cart.html`, `/checkout-step-one.html`, `/checkout-step-two.html`, `/checkout-complete.html`) au moment de l'exécution.
 
 ### Comptes de démonstration
 
@@ -92,7 +92,7 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 3. Saisir `locked_out_user` avec le mot de passe de démonstration, puis soumettre.
 4. Après chaque échec, vérifier qu’aucune session n'est créée en tentant d'accéder directement au catalogue.
 
-**Résultat attendu :** Les identifiants invalides produisent un message d’erreur générique, sans révéler quel champ est incorrect (référence connue : `Epic sadface: Username and password do not match any user in this service`). L'utilisateur bloqué produit un message spécifique (référence connue : `Epic sadface: Sorry, this user has been locked out.`). L’URL reste celle de la connexion et l'accès au catalogue est refusé. Échouer si une combinaison invalide connecte l'utilisateur ou si le message du compte bloqué est absent.
+**Résultat attendu :** Les identifiants invalides produisent un message d’erreur générique, sans révéler quel champ est incorrect (référence connue : `Epic sadface: Username and password do not match any user in this service`). L'utilisateur bloqué produit un message spécifique (référence connue : `Epic sadface: Sorry, this user has been locked out.`). L'URL reste celle de la connexion et l'accès au catalogue est refusé. Échouer si une combinaison invalide connecte l'utilisateur ou si le message du compte bloqué est absent.
 
 ### SL-05 — Profils de démonstration alternatifs et rendu associé
 
@@ -130,21 +130,21 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 **État initial :** Utilisateur `standard_user` connecté ; panier vide.
 
 1. Inspecter l’en-tête (logo, bouton de menu, lien panier) et la barre de tri.
-2. Parcourir la grille et relevé, pour chaque produit, le nom, la description, le prix, l'image et le bouton d’ajout.
+2. Parcourir la grille et relevé, pour chaque produit, le nom, la description, le prix, l'image et le bouton d'ajout.
 3. Vérifier l'ordre d'affichage par défaut et l'absence de badge de panier.
 
-**Résultat attendu :** Six produits sont présents (référence connue : Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Sauce Labs Onesie, Test.allTheThings() T-Shirt (Red)), chacun avec un nom, une description, un prix formaté et un bouton `Add to cart`. Le tri par défaut est `Name (A to Z)` et le panier ne porte aucun badge. Consigner les libellés et prix exacts lors de la première exécution. Échouer si un produit manque, si un prix est illisible ou si un bouton d’ajout est absent.
+**Résultat attendu :** Six produits sont présents (référence connue : Sauce Labs Backpack, Sauce Labs Bike Light, Sauce Labs Bolt T-Shirt, Sauce Labs Fleece Jacket, Sauce Labs Onesie, Test.allTheThings() T-Shirt (Red)), chacun avec un nom, une description, un prix formaté et un bouton `Add to cart`. Le tri par défaut est `Name (A to Z)` et le panier ne porte aucun badge. Consigner les libellés et prix exacts lors de la première exécution. Échouer si un produit manque, si un prix est illisible ou si un bouton d'ajout est absent.
 
 ### SL-09 — Tri du catalogue
 
 **État initial :** Catalogue affiché avec le tri par défaut.
 
 1. Ouvrir le sélecteur de tri et relever toutes les options disponibles.
-2. Appliquer `Name (Z to A)` et vérifier l’ordre inverse des noms.
-3. Appliquer `Price (low to high)`, puis `Price (high to low)`, en vérifiant l’ordre croissant puis décroissant des prix.
+2. Appliquer `Name (Z to A)` et vérifier l'ordre inverse des noms.
+3. Appliquer `Price (low to high)`, puis `Price (high to low)`, en vérifiant l'ordre croissant puis décroissant des prix.
 4. Revenir à `Name (A to Z)`, recharger la page et observer si le tri est conservé.
 
-**Résultat attendu :** Quatre options sont disponibles ; la liste se réordonne immédiatement après chaque changement et le sélecteur reflète l’option active. Le comportement après rechargement est consigné (persistance ou retour au tri par défaut). Échouer si l’ordre affiché ne correspond pas à l’option choisie ou si la liste reste figée.
+**Résultat attendu :** Quatre options sont disponibles ; la liste se réordonne immédiatement après chaque changement et le sélecteur reflète l'option active. Le comportement après rechargement est consigné (persistance ou retour au tri par défaut). Échouer si l'ordre affiché ne correspond pas à l'option choisie ou si la liste reste figée.
 
 ### SL-10 — Fiche produit et synchronisation avec le catalogue
 
