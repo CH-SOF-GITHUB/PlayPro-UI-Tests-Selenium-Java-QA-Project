@@ -87,4 +87,60 @@ test.describe('Fiche produit et synchronisation avec le catalogue', () => {
         const backToProdsBtn = page.getByRole('button', {name: 'Back to products'});
         await expect(backToProdsBtn).toBeVisible();
     });
+
+    test('TC03: Ajouter le produit depuis détails et vérifier la synchronisation des boutons', async ({page}) => {
+        // 1. Naviguer vers https://www.saucedemo.com/ (URL du seed)
+        await page.goto('/');
+
+        // 2. Saisir `standard_user` et `secret_sauce`, puis cliquer sur `Login`.
+        await page.getByRole('textbox', {name: 'Username'}).fill('standard_user');
+        await page.getByLabel('Password').fill('secret_sauce');
+        await page.getByRole('button', {name: 'Login'}).click();
+
+        // 3. Vérifier la navigation vers la catalogue: URL d'inventaire et 6 produits affichés.
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+        await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(6);
+
+        // 4. Cliquer sur le nom d'un produit
+        const card = page.locator('[data-test="inventory-item"]').filter({hasText: EXPECTED_PRODUCT.name});
+        const cardName = card.locator('[data-test="inventory-item-name"]');
+        await cardName.click();
+
+        // 5. Vérifier la navigation à la page de détails du ce produit
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=5');
+
+        // 6. Vérifier que le bouton 'Add to cart' visible et existe
+        const details = page.locator('[data-test="inventory-container"]');
+        const addToCardDetailsBtn = details.locator('[data-test="add-to-cart"]');
+        await expect(addToCardDetailsBtn).toBeVisible();
+        await expect(addToCardDetailsBtn).toHaveText('Add to cart');
+
+        // 7. Cliquer sur le bouton 'Add to cart'
+        await addToCardDetailsBtn.click();
+
+        // 8. Vérifier que le bouton 'Add to cart' se change vers 'Remove'
+        await expect(addToCardDetailsBtn).not.toBeVisible();
+        await expect(addToCardDetailsBtn).toHaveCount(0);
+        const removeDetailsBtn = details.locator('[data-test="remove"]');
+        await expect(removeDetailsBtn).toBeVisible();
+        await expect(removeDetailsBtn).toHaveText('Remove');
+
+        // 9. Retourner vers la catalogue des produits (L'inventaire)
+        const backToProductsBtn = page.getByRole('button', {name: 'Back to products'});
+        await backToProductsBtn.click();
+
+        // 10. Vérifier la navigation vers l'inventaire page
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+        // 11. Vérifier que le bouton 'Remove' de produit persiste
+        const catgRemoveBtn = card.getByRole('button', {name: 'Remove'});
+        await expect(catgRemoveBtn).toBeVisible();
+        await expect(catgRemoveBtn).toHaveText('Remove');
+        await expect(catgRemoveBtn).toHaveCount(1);
+
+        // 12. Vérifier que le produit est au panier et le badge est compté à 1
+        await expect(page.locator('[data-test="shopping-cart-badge"]')).toBeVisible();
+        await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+        await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(1);
+    });
 });

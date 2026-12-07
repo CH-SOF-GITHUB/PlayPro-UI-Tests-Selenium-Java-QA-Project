@@ -43,15 +43,28 @@ export default defineConfig({
         trace: 'on-first-retry',
         // Takes a screenshot automatically at the end of every test (pass or fail)
         screenshot: "on",
-        // Mode headless obligatoire en CI (Github Actions), visible en local
-        headless: !!process.env.CI,
+        // Mode headless obligatoire en CI (GitHub Actions), visible en local
+        headless: !!process.env.CI
     },
     // Arrête l'exécution proprement après 1 heure pour permettre aux reporters de générer le rapport
     globalTimeout: 60 * 60 * 1000,
     /* Configure projects for major browsers */
     projects: [
+        // 1. Projet dédié aux tests API
+        {
+            name: 'API-Tests',
+            testDir: './tests/API-Testing',
+            use: {
+                baseURL: 'https://restful-booker.herokuapp.com',
+                extraHTTPHeaders: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                },
+            },
+        },
         {
             name: 'chromium',
+            testIgnore: /.*API-Testing.*/, // ✅ Empêche chromium de lancer l'API
             use: {
                 ...devices['Desktop Chrome'],
                 // channel: 'chromium',
@@ -88,6 +101,7 @@ export default defineConfig({
         //},
         {
             name: 'Google Chrome',
+            testIgnore: /.*API-Testing.*/, // ✅ Empêche chromium de lancer l'API
             use: {...devices['Desktop Chrome'], channel: 'chrome'},
         },
     ],
