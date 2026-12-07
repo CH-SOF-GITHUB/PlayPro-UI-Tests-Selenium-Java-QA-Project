@@ -1,0 +1,1 @@
+Booking was deleted successfully:  Promise { <pending> }
