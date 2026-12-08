@@ -176,7 +176,7 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 3. Recharger la page, naviguer vers une fiche puis revenir au catalogue, ouvrir le panier puis revenir au catalogue.
 4. Retirer un seul article et vérifier le badge et le contenu restant.
 
-**Résultat attendu :** Le nombre d’articles et le contenu du panier persistent à travers les rechargements et les navigations. Le retrait ne concerne que le produit visé et le badge est décrémenté en conséquence. Échouer en cas de perte du panier, de décompte erroné ou d’article fantôme.
+**Résultat attendu :** Le nombre d'articles et le contenu du panier persistent à travers les rechargements et les navigations. Le retrait ne concerne que le produit visé et le badge est décrémenté en conséquence. Échouer en cas de perte du panier, de décompte erroné ou d'article fantôme.
 
 ### SL-13 — Page panier et transition vers la commande
 
