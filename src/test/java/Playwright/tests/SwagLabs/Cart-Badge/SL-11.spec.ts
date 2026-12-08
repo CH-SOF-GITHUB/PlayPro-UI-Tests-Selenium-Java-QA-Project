@@ -4,6 +4,7 @@ import {expect, test} from '@playwright/test';
 
 const CATALOG_URL = 'https://www.saucedemo.com/inventory.html';
 const CART_BADGE = '[data-test="shopping-cart-badge"]';
+const CART_LINK = '[data-test="shopping-cart-link"]';
 
 test.describe('Ajout, retrait et badge du panier', () => {
     test.beforeEach(async ({page}) => {
@@ -22,7 +23,7 @@ test.describe('Ajout, retrait et badge du panier', () => {
         // TODO: implémenter les étapes 1 à 3 du scénario SL-11.
 
         // 1. Cliquer sur le bouton 'Add to cart' d'un produit
-        const card = page.locator('[data-test="inventory-item"]').filter({hasText: 'Sauce Labs Bolt T-Shirt'})
+        //const card = page.locator('[data-test="inventory-item"]').filter({hasText: 'Sauce Labs Bolt T-Shirt'})
         const addProdBtn = page.locator('.inventory_item')
             .filter({hasText: 'Sauce Labs Bolt T-Shirt'})
             .locator('.btn_inventory');
@@ -38,6 +39,45 @@ test.describe('Ajout, retrait et badge du panier', () => {
         // 3. Vérifier que le panier badge se compte 1 produit
         await expect(page.locator(CART_BADGE)).toHaveCount(1);
         expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(1);
+    });
+
+    test("TC02: Aprés Ajout d'un produit, retirer le produit et observer à nouveau le badge et le bouton", async ({page}) => {
+        // TODO: implémenter les étapes 1 à 3 du scénario SL-11.
+        // 1. Cliquer sur le bouton 'Add to cart' d'un produit
+        const addProdBtn = page.locator('[data-test="inventory-item"]')
+            .filter({hasText: 'Test.allTheThings() T-Shirt (Red)'})
+            .locator('.btn_inventory');
+
+        await expect(addProdBtn).toBeVisible();
+        await expect(addProdBtn).toHaveCount(1);
+
+        await addProdBtn.click();
+
+        // 2. Vérifier que le bouton se change en 'Remove'
+        await expect(addProdBtn).toHaveText('Remove');
+
+        // 3. Vérifier que le panier badge se compte 1 produit
+        await expect(page.locator(CART_BADGE)).toHaveCount(1);
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(1);
+
+        // 4. Retirer le produit en cliquant sur le bouton 'Remove'
+        await addProdBtn.click();
+
+        // 5. Vérifier que le Texte du bouton se change à 'Add to cart'
+        await expect(addProdBtn).toHaveText('Add to cart');
+
+        // 6. Vérifier que le panier badge est vide et aucun produit existe dans le panier
+        await expect(page.locator(CART_BADGE)).toHaveCount(0);
+        await expect(page.locator(CART_BADGE)).not.toBeVisible();
+
+        await expect(page.locator(CART_LINK)).toHaveCount(1);
+        await expect(page.locator(CART_LINK)).toBeVisible();
+
+        await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, empty');
+
+        // 7. Afficher le message en expliquant que le panier est vide
+        const emptyCartMsg = await page.locator(CART_LINK).getAttribute('aria-label');
+        console.log("Message cart is empty by attribute : ", emptyCartMsg);
     });
 });
 
