@@ -65,7 +65,60 @@ test.describe('Plusieurs articles et persistance du panier', () => {
         await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, 4 items');
     });
 
-    //test('TC02: Persistance après rechargement et navigations, puis retrait d\'un article', async ({page}) => {
+    test('TC02: Persistance après rechargement', async ({page}) => {
+        // 1. Ajouter deux produits en cliquant sur le bouton 'Add to cart'
+        for (let i = 0; i < products.length; i++) {
+            if (i == 3) {
+                break;
+            }
+            const addProdBtn = page.locator('[data-test="inventory-item"]')
+                .filter({hasText: products[i].name})
+                .locator('.btn_inventory');
+            await expect(addProdBtn).toBeVisible();
+            await expect(addProdBtn).toHaveCount(1);
+            await addProdBtn.click();
+            await expect(addProdBtn).toHaveText('Remove');
+            console.log("A product with id : ", products[i].id, " was added successfully")
+        }
+
+        // 2. Cliquer sur un produit qui existe dans le catalogue
+        const prodLink = page.locator('[data-test="inventory-item-name"]').filter({hasText: 'Test.allTheThings() T-Shirt (Red)'});
+        await expect(prodLink).toBeVisible();
+        await expect(prodLink).toHaveCount(1);
+        await prodLink.click();
+
+        // 3. Vérifier la navigation vers la fiche du produit correspond
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory-item.html?id=3');
+
+        // 4. Ajouter le produit depuis sa fiche
+        const detailsProdBtn = page.locator('[data-test="inventory-item"]').locator('.btn_inventory');
+        await expect(detailsProdBtn).toHaveText('Add to cart');
+        await expect(detailsProdBtn).toHaveCount(1);
+        await expect(detailsProdBtn).toBeVisible();
+
+        await detailsProdBtn.click();
+        console.log("A product 'Test.allTheThings() T-Shirt (Red)' was added successfully");
+
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(4);
+        await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, 4 items');
+
+        // 6. Retourner vers la catalogue page
+        await page.getByRole('button', {name: 'Back to products'}).click();
+
+        // 7. Recharger la page de la catalogue (l'inventaire)
+        await page.reload();
+
+        // 8. Vérifier que le nombre d'articles et le contenu du panier persistent à travers le rechargement
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+        await expect(page.locator(CART_BADGE)).toHaveCount(1);
+        await expect(page.locator(CART_BADGE)).toBeVisible();
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(4);
+        await expect(page.locator(CART_LINK)).toHaveCount(1);
+        await expect(page.locator(CART_LINK)).toBeVisible();
+        await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, 4 items');
+    });
+
+    //test('TC03: Persistance après rechargement et navigations, puis retrait d\'un article', async ({page}) => {
     // Prérequis : le panier contient quatre articles (issus des étapes 1 et 2 du plan).
     //
     // 3. Recharger la page et vérifier que le badge indique toujours `4` ; naviguer
@@ -79,6 +132,6 @@ test.describe('Plusieurs articles et persistance du panier', () => {
     // Résultat attendu : le nombre d'articles et le contenu du panier persistent à
     // travers le rechargement et les navigations ; le retrait ne concerne que le
     // produit visé, le badge passe de `4` à `3` et aucun autre article n'est perdu.
-    // TODO
+
     //});
 });
