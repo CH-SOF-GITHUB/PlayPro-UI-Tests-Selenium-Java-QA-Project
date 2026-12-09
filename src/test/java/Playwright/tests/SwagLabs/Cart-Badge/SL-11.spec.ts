@@ -42,7 +42,7 @@ test.describe('Ajout, retrait et badge du panier', () => {
     });
 
     test("TC02: Aprés Ajout d'un produit, retirer le produit et observer à nouveau le badge et le bouton", async ({page}) => {
-        // TODO: implémenter les étapes 1 à 3 du scénario SL-11.
+        // TODO: implémenter les étapes 1 à 7 du scénario SL-11.
         // 1. Cliquer sur le bouton 'Add to cart' d'un produit
         const addProdBtn = page.locator('[data-test="inventory-item"]')
             .filter({hasText: 'Test.allTheThings() T-Shirt (Red)'})
@@ -79,23 +79,68 @@ test.describe('Ajout, retrait et badge du panier', () => {
         const emptyCartMsg = await page.locator(CART_LINK).getAttribute('aria-label');
         console.log("Message cart is empty by attribute : ", emptyCartMsg);
     });
+
+    test('TC03: Ajouter de nouveau le même produit', async ({page}) => {
+        // TODO: implémenter les étapes 1 à  du scénario SL-11.
+        // 1. Ajouter un produit, cliquer sur le bouton 'Add to cart'
+        const addProdBtn = page.locator('[data-test="inventory-item"]')
+            .filter({hasText: 'Test.allTheThings() T-Shirt (Red)'})
+            .locator('.btn_inventory');
+
+        await expect(addProdBtn).toBeVisible();
+        await expect(addProdBtn).toHaveCount(1);
+
+        await addProdBtn.click();
+
+        // 2. Vérifier que le bouton se change en 'Remove'
+        await expect(addProdBtn).toHaveText('Remove');
+
+        // 3. Vérifier que le panier badge se compte 1 produit
+        await expect(page.locator(CART_BADGE)).toHaveCount(1);
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(1);
+
+        // 4. Retirer le produit en cliquant sur le bouton 'Remove'
+        await addProdBtn.click();
+
+        // 5. Vérifier que le Texte du bouton se change à 'Add to cart'
+        await expect(addProdBtn).toHaveText('Add to cart');
+
+        // 6. Vérifier que le panier badge est vide et aucun produit existe dans le panier
+        await expect(page.locator(CART_BADGE)).toHaveCount(0);
+        await expect(page.locator(CART_BADGE)).not.toBeVisible();
+
+        await expect(page.locator(CART_LINK)).toHaveCount(1);
+        await expect(page.locator(CART_LINK)).toBeVisible();
+
+        await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, empty');
+
+        // 7. Afficher le message en expliquant que le panier est vide
+        const emptyCartMsg = await page.locator(CART_LINK).getAttribute('aria-label');
+        console.log("Message cart is empty by attribute : ", emptyCartMsg);
+
+        // 8. Ajouter de nouveau le produit
+        await expect(addProdBtn).toBeVisible();
+        await expect(addProdBtn).toHaveCount(1);
+        await addProdBtn.click();
+
+        // 9. Vérifier que le Texte du bouton se change à 'Remove'
+        await expect(addProdBtn).toHaveText('Remove');
+
+        // 10. Vérifier la synchronisation de bouton et de badge
+        await expect(page.locator(CART_BADGE)).toHaveCount(1);
+        await expect(page.locator(CART_BADGE)).toBeVisible();
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(1);
+
+        await expect(page.locator(CART_LINK)).toHaveCount(1);
+        await expect(page.locator(CART_LINK)).toBeVisible();
+        await expect(page.locator(CART_LINK)).toHaveAttribute('aria-label', 'Cart, 1 items');
+
+        // 11. Afficher un message en expliquant que le panier se compte 1 produit
+        const notEmptyCartMsg = await page.locator(CART_LINK).getAttribute('aria-label');
+        console.log("After add again product,message cart is not empty by attribute : ", notEmptyCartMsg);
+    });
+
+    test('Ajout multiple produits en utilisant un fichier json', async({page}) => {
+
+    });
 });
-
-
-/*
-         * Description du cas de test (implémentation volontairement laissée vide — TODO).
-         *
-         * Étapes :
-         * 1. Ajouter un produit depuis la grille du catalogue (bouton `Add to cart` du produit)
-         *    et observer le badge du panier ainsi que l’état du bouton du produit.
-         * 2. Retirer le produit (bouton `Remove` du même produit) et observer à nouveau
-         *    le badge et l’état du bouton.
-         * 3. Ajouter de nouveau le même produit.
-         *
-         * Résultat attendu :
-         * - Le badge apparaît avec la valeur `1` après l'ajout, disparaît après le retrait,
-         *   puis réapparaît avec la valeur `1` après le réajout.
-         * - Le bouton bascule entre `Add to cart` et `Remove` à chaque action,
-         *   sans ajout en double (le badge reste à `1`).
-         * - Échec si le badge ne reflète pas le nombre d'articles ou si le bouton ne change pas d’état.
-         */
