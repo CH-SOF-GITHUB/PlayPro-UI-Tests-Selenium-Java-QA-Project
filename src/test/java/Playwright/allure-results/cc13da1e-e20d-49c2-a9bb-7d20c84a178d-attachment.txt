@@ -1,6 +1,0 @@
-A product with id :  4  was added successfully
-A product with id :  0  was added successfully
-A product with id :  1  was added successfully
-A product with id :  5  was added successfully
-A product with id :  2  was added successfully
-A product with id :  3  was added successfully

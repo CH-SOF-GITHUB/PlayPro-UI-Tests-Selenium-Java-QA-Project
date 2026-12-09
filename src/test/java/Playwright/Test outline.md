@@ -4,7 +4,7 @@ WebSite of test: https://sqatools.in/automation-practice-page/
    Run the Playwright CLI version command: `npx playwright --version`
    Run also: `npx playwright install chromium`
 2. Run all Tests: `npx playwright test --headed`
-3. Run specific playwright Test: `npx playwright test tests/SwagLabs/Cart-Badge/SL-11.spec.ts --headed`
+3. Run specific playwright Test: `npx playwright test tests/SwagLabs/Cart-Persistence/SL-12.spec.ts --project="Google Chrome" --headed`
 4. Run specific playwright TypeScript test by Description and by browser: 
    `npx playwright test tests/SwagLabs/Cart-Badge/SL-11.spec.ts -g 'TC04' --project="Google Chrome" --headed`
 5. Run specific playwright Tests by folder of Tests: 
@@ -52,6 +52,7 @@ With custom options
    ],
    });
 4. Run tests: npx playwright test
-5. Generate a report: npx allure generate allure-results --clean -o allure-report
+5. Generate a report: Remove-Item -Recurse -Force allure-results
+                      npx allure generate allure-results --clean -o allure-report
                       npx allure serve allure-results
 6. Run a report: npx allure open allure-report

@@ -1,2 +1,0 @@
-Message cart is empty by attribute :  Cart, empty
-After add again product,message cart is not empty by attribute :  Cart, empty
