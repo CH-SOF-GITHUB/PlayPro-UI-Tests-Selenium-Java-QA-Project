@@ -6,7 +6,7 @@ WebSite of test: https://sqatools.in/automation-practice-page/
 2. Run all Tests: `npx playwright test --headed`
 3. Run specific playwright Test: `npx playwright test tests/SwagLabs/Cart-Persistence/SL-12.spec.ts --project="Google Chrome" --headed`
 4. Run specific playwright TypeScript test by Description and by browser: 
-   `npx playwright test tests/SwagLabs/Cart-Persistence/SL-12.spec.ts -g 'TC03' --project="Google Chrome" --headed`
+   `npx playwright test tests/SwagLabs/Cart-Persistence/SL-12.spec.ts -g 'TC01' --project="Google Chrome" --headed`
 5. Run specific playwright Tests by folder of Tests: 
    `npx playwright test tests/ParameterizedTests --project="Google Chrome" --headed`
 6. Désactiver le mode headless (pour voir si Firefox s'ouvre)
