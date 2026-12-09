@@ -1,6 +1,7 @@
 // spec: specs/swag-labs-ui-testing.md
 // seed: tests/seed.spec.ts
 import {expect, test} from '@playwright/test';
+import products from '../Product-Data/products.json';
 
 const CATALOG_URL = 'https://www.saucedemo.com/inventory.html';
 const CART_BADGE = '[data-test="shopping-cart-badge"]';
@@ -140,7 +141,26 @@ test.describe('Ajout, retrait et badge du panier', () => {
         console.log("After add again product,message cart is not empty by attribute : ", notEmptyCartMsg);
     });
 
-    test('Ajout multiple produits en utilisant un fichier json', async({page}) => {
+    test('TC04: Ajout multiple produits en utilisant un fichier json', async ({page}) => {
+        // 1. Ajouter multiple produits en cliquant sur le bouton 'Add to cart'
+        for (let prod of products) {
+            const addProdBtn = page.locator('[data-test="inventory-item"]')
+                .filter({hasText: prod.name})
+                .locator('.btn_inventory');
+            await expect(addProdBtn).toBeVisible();
+            await expect(addProdBtn).toHaveCount(1);
+            await addProdBtn.click();
+            await expect(addProdBtn).toHaveText('Remove');
+            console.log("A product with id : ", prod.id, " was added successfully")
+        }
 
+        // 2. Vérifier que le badge du panier est rempli par le nombre attendu des produits
+        await expect(page.locator(CART_BADGE)).toBeVisible();
+        await expect(page.locator(CART_BADGE)).toHaveCount(1);
+        expect(parseInt(await page.locator(CART_BADGE).innerText())).toBe(6);
+
+        // 3. Afficher un message en expliquant que le panier se compte le nombre des produits attendu
+        const notEmptyCartMsg = await page.locator(CART_LINK).getAttribute('aria-label');
+        console.log("After add again product,message cart is not empty by attribute : ", notEmptyCartMsg);
     });
 });

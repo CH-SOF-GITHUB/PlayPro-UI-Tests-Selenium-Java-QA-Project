@@ -183,12 +183,12 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 **État initial :** Panier contenant deux produits distincts.
 
 1. Ouvrir le panier depuis le lien de l’en-tête.
-2. Vérifier les lignes d’articles, leurs prix, leurs boutons de retrait et la présence de `Continue Shopping` et `Checkout`.
+2. Vérifier les lignes d'articles, leurs prix, leurs boutons de retrait et la présence de `Continue Shopping` et `Checkout`.
 3. Retirer un article et vérifier la mise à jour de la liste et du badge.
 4. Cliquer sur `Continue Shopping`, revenir au catalogue, rouvrir le panier et vérifier le contenu conservé.
-5. Cliquer sur `Checkout` et vérifier l’arrivée à l’étape 1.
+5. Cliquer sur `Checkout` et vérifier l'arrivée à l'étape 1.
 
-**Résultat attendu :** Le panier affiche exactement les articles ajoutés, un par ligne, avec des prix lisibles. Les boutons de navigation mènent aux écrans attendus et le checkout n’est accessible qu’avec un panier non vide. Échouer si un article est manquant, dupliqué ou si la navigation est incorrecte.
+**Résultat attendu :** Le panier affiche exactement les articles ajoutés, un par ligne, avec des prix lisibles. Les boutons de navigation mènent aux écrans attendus et le checkout n'est accessible qu'avec un panier non vide. Échouer si un article est manquant, dupliqué ou si la navigation est incorrecte.
 
 ### SL-14 — Réinitialisation de l’état de l’application
 
