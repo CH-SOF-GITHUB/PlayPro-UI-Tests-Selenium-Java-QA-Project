@@ -4,37 +4,67 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-login;swag-labs-logo-is-displayed",
+        "id": "swag-labs-login;swag-labs-accepted-username-and-password-are-displayed",
         "keyword": "Scenario",
-        "line": 34,
-        "name": "Swag Labs logo is displayed",
+        "line": 39,
+        "name": "Swag Labs accepted username and password are displayed",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 35,
+            "line": 40,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1395000000
+              "duration": 1065000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 36,
-            "name": "The logo \"Swag Labs\" should be visible",
+            "line": 41,
+            "name": "List of accepted username should be visible",
             "result": {
               "status": "passed",
-              "duration": 373000000
+              "duration": 117000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "List of accepted username should have a correct title",
+            "result": {
+              "status": "passed",
+              "duration": 11000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "List of accepted password should be visible",
+            "result": {
+              "status": "passed",
+              "duration": 12000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "List of accepted password should have a correct title",
+            "result": {
+              "status": "passed",
+              "duration": 12000000
             }
           },
           {
@@ -42,7 +72,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 580000000
+              "duration": 633000000
             }
           }
         ],
@@ -53,7 +83,11 @@
           },
           {
             "name": "@ui",
-            "line": 33
+            "line": 38
+          },
+          {
+            "name": "@list",
+            "line": 38
           }
         ],
         "type": "scenario"

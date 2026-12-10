@@ -34,3 +34,11 @@ Feature: Swag labs Login
   Scenario: Swag Labs logo is displayed
     Given I am on the login page
     Then The logo "Swag Labs" should be visible
+
+  @ui @list
+  Scenario: Swag Labs accepted username and password are displayed
+    Given I am on the login page
+    Then List of accepted username should be visible
+    And List of accepted username should have a correct title
+    And List of accepted password should be visible
+    And List of accepted password should have a correct title

@@ -88,3 +88,33 @@ Then('The logo {string} should be visible', async ({page}, logo: string) => {
     await expect(logoElement).toHaveCount(1);
     await expect(logoElement).toHaveText(logo);
 });
+
+Then('List of accepted username should be visible', async ({page}) => {
+    // Step: Then List of accepted username should be visible
+    // From: tests\BDD\features\login.feature:41:5
+    const listOfUsername = page.locator('#login_credentials');
+    await expect(listOfUsername).toBeVisible();
+    await expect(listOfUsername).toHaveCount(1);
+});
+
+Then('List of accepted username should have a correct title', async ({page}) => {
+    // Step: And List of accepted username should have a correct title
+    // From: tests\BDD\features\login.feature:42:5
+    const listOfUsername = page.locator('#login_credentials');
+    await expect(listOfUsername).toHaveText('Accepted usernames are:standard_userlocked_out_userproblem_userperformance_glitch_usererror_uservisual_user');
+});
+
+Then('List of accepted password should be visible', async ({page}) => {
+    // Step: And List of accepted password should be visible
+    // From: tests\BDD\features\login.feature:43:5
+    const listOfPassword = page.locator('#login_credentials');
+    await expect(listOfPassword).toBeVisible();
+    await expect(listOfPassword).toHaveCount(1);
+});
+
+Then('List of accepted password should have a correct title', async ({page}) => {
+    // Step: And List of accepted password should have a correct title
+    // From: tests\BDD\features\login.feature:44:5
+    const listOfPassword = page.locator('[data-test="login-password"]');
+    await expect(listOfPassword).toHaveText('Password for all users:secret_sauce');
+});
