@@ -79,3 +79,12 @@ Then('The sign-in error {string} is displayed', async ({page}, msg: string) => {
     await expect(errorAuth).toHaveCount(1);
     await expect(errorAuth).toHaveText(msg);
 });
+
+Then('The logo {string} should be visible', async ({page}, logo: string) => {
+    // Step: Then The logo "Swag Labs" should be visible
+    // From: tests\BDD\features\login.feature:36:5
+    const logoElement = page.locator('.login_logo');
+    await expect(logoElement).toBeVisible();
+    await expect(logoElement).toHaveCount(1);
+    await expect(logoElement).toHaveText(logo);
+});

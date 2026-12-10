@@ -4,10 +4,10 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-login;valid-user-login",
+        "id": "swag-labs-login;swag-labs-logo-is-displayed",
         "keyword": "Scenario",
-        "line": 5,
-        "name": "Valid user login",
+        "line": 34,
+        "name": "Swag Labs logo is displayed",
         "steps": [
           {
             "keyword": "Before",
@@ -20,31 +20,21 @@
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 6,
+            "line": 35,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 2979000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "When ",
-            "line": 7,
-            "name": "I enter valid credentials",
-            "result": {
-              "status": "passed",
-              "duration": 203000000
+              "duration": 1395000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 8,
-            "name": "I should be redirected to the inventory page",
+            "line": 36,
+            "name": "The logo \"Swag Labs\" should be visible",
             "result": {
               "status": "passed",
-              "duration": 69000000
+              "duration": 373000000
             }
           },
           {
@@ -52,7 +42,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2030000000
+              "duration": 580000000
             }
           }
         ],
@@ -62,12 +52,8 @@
             "line": 1
           },
           {
-            "name": "@smoke",
-            "line": 4
-          },
-          {
-            "name": "@positive",
-            "line": 4
+            "name": "@ui",
+            "line": 33
           }
         ],
         "type": "scenario"
