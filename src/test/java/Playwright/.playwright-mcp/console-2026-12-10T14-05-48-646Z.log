@@ -1,0 +1,8 @@
+[     106ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://www.saucedemo.com/inventory.html:0
+[     219ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ https://www.saucedemo.com/assets/index-_YRElQXA.js:3
+[     317ms] [ERROR] Access to font at 'https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2' from origin 'https://www.saucedemo.com' has been blocked by CORS policy: Request header field content-type is not allowed by Access-Control-Allow-Headers in preflight response. @ https://www.saucedemo.com/inventory.html:0
+[     317ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2:0
+[     351ms] [ERROR] Access to font at 'https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBA.woff2' from origin 'https://www.saucedemo.com' has been blocked by CORS policy: Request header field content-type is not allowed by Access-Control-Allow-Headers in preflight response. @ https://www.saucedemo.com/inventory.html:0
+[     351ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fonts.gstatic.com/s/dmmono/v16/aFTU7PB1QTsUX8KYthqQBA.woff2:0
+[     375ms] [ERROR] Access to font at 'https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2' from origin 'https://www.saucedemo.com' has been blocked by CORS policy: Request header field content-type is not allowed by Access-Control-Allow-Headers in preflight response. @ https://www.saucedemo.com/inventory.html:0
+[     375ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzEYOtbQ.woff2:0

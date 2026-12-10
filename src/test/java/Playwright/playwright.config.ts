@@ -1,5 +1,5 @@
 import {defineConfig, devices} from '@playwright/test';
-
+import {defineBddConfig, cucumberReporter} from 'playwright-bdd';
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -13,6 +13,15 @@ import {defineConfig, devices} from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+/**
+ * Use defineBddConfig to tell Playwright where your .feature nd step definitions
+ */
+const bddTestDir = defineBddConfig({
+    features: 'tests/BDD/features/**/*.feature',
+    steps: 'tests/BDD/steps/**/*.ts'
+});
+
 export default defineConfig({
     testDir: './tests',
     /* Run tests in files in parallel */
@@ -33,7 +42,13 @@ export default defineConfig({
                 resultsDir: "allure-results",
             },
         ],
+        // Generate Playwright bdd reports
+        cucumberReporter('html', {outputFile: 'tests/BDD/cucumber-report/index.html'}),
+        cucumberReporter('json', {outputFile: 'tests/BDD/cucumber-report/report.json'})
     ],
+    // Déclarer les deux fichiers de nettoyage global
+    globalSetup: './global-setup.ts',
+    globalTeardown: './global-teardown.ts',
     /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
     use: {
         /* Base URL to use in actions like `await page.goto('')`. */
@@ -62,9 +77,18 @@ export default defineConfig({
                 },
             },
         },
+        // 2. Projet dédié aux tests Behavior Driven Development (BDD + Cucumber)
+        {
+            name: 'bdd',
+            testDir: bddTestDir,
+            use: {
+                ...devices['Desktop Chrome'],
+                baseURL: 'https://www.saucedemo.com'
+            }
+        },
         {
             name: 'chromium',
-            testIgnore: /.*API-Testing.*/, // ✅ Empêche chromium de lancer l'API
+            testIgnore: [/.*API-Testing.*/, '**/BDD/**'],
             use: {
                 ...devices['Desktop Chrome'],
                 // channel: 'chromium',
@@ -101,7 +125,7 @@ export default defineConfig({
         //},
         {
             name: 'Google Chrome',
-            testIgnore: /.*API-Testing.*/, // ✅ Empêche chromium de lancer l'API
+            testIgnore: [/.*API-Testing.*/, '**/BDD/**'],
             use: {...devices['Desktop Chrome'], channel: 'chrome'},
         },
     ],

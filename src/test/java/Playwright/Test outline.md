@@ -56,3 +56,17 @@ With custom options
                       npx allure generate allure-results --clean -o allure-report
                       npx allure serve allure-results
 6. Run a report: npx allure open allure-report
+
+### Playwright + BDD Cucumber
+1. npm install -D playwright-bdd
+2. add Playwright/tests/BDD/features
+3. add Playwright/tests/BDD/steps
+4. npx bddgen
+5. npx playwright test --project=bdd
+6. configurer playwirght.config.ts pour créer cucumber-report html et json
+7. ajouter hooks global dans les spec de step definitions
+8. Recompiler les fichiers .feature pour intégrer les nouveaux tags: npx bddgen
+9. Exécuter un seul tag (ex: @smoke) : npx playwright test --project=bdd --grep "@smoke"
+10. Exécuter plusieurs tags (OU logique : @smoke OU @negative) : npx playwright test --project=bdd --grep "@smoke|@negative"
+11. Exécuter des scénarios qui ont DEUX tags en même temps (ET logique : @smoke ET @positive) : npx playwright test --project=bdd --grep "(?=.*@smoke)(?=.*@positive)"
+12. Exclure un tag (ex: tout lancer sauf @negative) : npx playwright test --project=bdd --grep-invert "@negative"

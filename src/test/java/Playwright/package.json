@@ -11,7 +11,8 @@
     "@playwright/test": "^1.65.2",
     "@types/node": "^25.9.9",
     "allure": "^3.33.0",
-    "allure-playwright": "^3.16.0"
+    "allure-playwright": "^3.16.0",
+    "playwright-bdd": "^9.2.1"
   },
   "dependencies": {
     "playwright": "^1.65.1"

@@ -190,12 +190,12 @@ Privilégier les attributs stables `data-test` (`username`, `password`, `login-b
 
 **Résultat attendu :** Le panier affiche exactement les articles ajoutés, un par ligne, avec des prix lisibles. Les boutons de navigation mènent aux écrans attendus et le checkout n'est accessible qu'avec un panier non vide. Échouer si un article est manquant, dupliqué ou si la navigation est incorrecte.
 
-### SL-14 — Réinitialisation de l’état de l’application
+### SL-14 — Réinitialisation de l’état de l'application
 
 **État initial :** Catalogue affiché ; articles dans le panier et tri modifié.
 
 1. Ouvrir le menu latéral et cliquer sur `Reset App State`.
-2. Observer l’état du menu, du badge, des boutons d’ajout et du sélecteur de tri.
+2. Observer l’état du menu, du badge, des boutons d'ajout et du sélecteur de tri.
 3. Recharger la page et vérifier que l’état observé se maintient.
 
 **Résultat attendu :** Le panier est vidé, le badge disparaît, les boutons des produits reviennent à `Add to cart` et le menu se referme. Le catalogue reste affiché ; le comportement du tri après réinitialisation est consigné. Échouer si des articles ou un badge persistent.
