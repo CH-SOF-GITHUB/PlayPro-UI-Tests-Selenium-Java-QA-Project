@@ -1,0 +1,20 @@
+﻿@inventory
+Feature: Swag Labs Inventory
+
+  @smoke @positive
+  Scenario: Display catalog and product information
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And the inventory page header should display the logo, menu button and cart link
+    And the product catalog should display 6 products
+    And each product should show a name, description, price, image and an "Add to cart" button
+    And the sort option "Name (A to Z)" should be selected by default
+    And the cart badge should not be visible
+
+  @positive @data
+  Scenario: Display informations of all products correctly
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And each product should display the expected name, description, price, image and an "Add to cart" button

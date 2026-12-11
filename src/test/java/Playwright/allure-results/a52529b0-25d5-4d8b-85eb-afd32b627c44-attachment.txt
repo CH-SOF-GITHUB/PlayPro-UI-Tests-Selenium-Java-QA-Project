@@ -1,0 +1,7 @@
+Début de la suite de tests Playwright BDD
+Product :  1  has name :  Sauce Labs Backpack  and price :  $29.99
+Product :  2  has name :  Sauce Labs Bike Light  and price :  $9.99
+Product :  3  has name :  Sauce Labs Bolt T-Shirt  and price :  $15.99
+Product :  4  has name :  Sauce Labs Fleece Jacket  and price :  $49.99
+Product :  5  has name :  Sauce Labs Onesie  and price :  $7.99
+Product :  6  has name :  Test.allTheThings() T-Shirt (Red)  and price :  $15.99

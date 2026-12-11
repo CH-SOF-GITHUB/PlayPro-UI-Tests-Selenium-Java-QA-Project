@@ -1,0 +1,7 @@
+Début de la suite de tests Playwright BDD
+Product :  1  has name :  Promise { <pending> }  and price :  Promise { <pending> }
+Product :  2  has name :  Promise { <pending> }  and price :  Promise { <pending> }
+Product :  3  has name :  Promise { <pending> }  and price :  Promise { <pending> }
+Product :  4  has name :  Promise { <pending> }  and price :  Promise { <pending> }
+Product :  5  has name :  Promise { <pending> }  and price :  Promise { <pending> }
+Product :  6  has name :  Promise { <pending> }  and price :  Promise { <pending> }

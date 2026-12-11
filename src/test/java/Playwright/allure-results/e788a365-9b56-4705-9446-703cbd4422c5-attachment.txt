@@ -1,4 +1,0 @@
-A product with id :  4  was added successfully
-A product with id :  0  was added successfully
-A product with id :  1  was added successfully
-A product 'Test.allTheThings() T-Shirt (Red)' was added successfully

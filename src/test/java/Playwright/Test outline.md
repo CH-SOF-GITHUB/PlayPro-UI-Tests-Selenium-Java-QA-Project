@@ -66,7 +66,7 @@ With custom options
 6. configurer playwirght.config.ts pour créer cucumber-report html et json
 7. ajouter hooks global dans les spec de step definitions
 8. Recompiler les fichiers .feature pour intégrer les nouveaux tags: npx bddgen
-9. Exécuter un seul tag (ex: @smoke) : npx playwright test --project=bdd --grep "@smoke"
+9. Exécuter un seul tag (ex: @smoke) : npx playwright test --project=bdd --grep "@positive"
 10. Exécuter plusieurs tags (OU logique : @smoke OU @negative) : npx playwright test --project=bdd --grep "@smoke|@negative"
 11. Exécuter des scénarios qui ont DEUX tags en même temps (ET logique : @smoke ET @positive) : npx playwright test --project=bdd --grep "(?=.*@smoke)(?=.*@positive)"
 12. Exclure un tag (ex: tout lancer sauf @negative) : npx playwright test --project=bdd --grep-invert "@negative"

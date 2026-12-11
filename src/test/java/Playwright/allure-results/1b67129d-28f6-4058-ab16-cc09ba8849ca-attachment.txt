@@ -1,0 +1,3 @@
+Début de la suite de tests Playwright BDD
+Product :  1  has name :  locator('[data-test="inventory-item"]').first().locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').first().locator('[data-test="inventory-item-price"]')
+Fin de la suite de tests Playwright BDD

@@ -1,0 +1,7 @@
+Début de la suite de tests Playwright BDD
+Product :  1  has name :  locator('[data-test="inventory-item"]').first().locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').first().locator('[data-test="inventory-item-price"]')
+Product :  2  has name :  locator('[data-test="inventory-item"]').nth(1).locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').nth(1).locator('[data-test="inventory-item-price"]')
+Product :  3  has name :  locator('[data-test="inventory-item"]').nth(2).locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').nth(2).locator('[data-test="inventory-item-price"]')
+Product :  4  has name :  locator('[data-test="inventory-item"]').nth(3).locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').nth(3).locator('[data-test="inventory-item-price"]')
+Product :  5  has name :  locator('[data-test="inventory-item"]').nth(4).locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').nth(4).locator('[data-test="inventory-item-price"]')
+Product :  6  has name :  locator('[data-test="inventory-item"]').nth(5).locator('[data-test="inventory-item-name"]')  and price :  locator('[data-test="inventory-item"]').nth(5).locator('[data-test="inventory-item-price"]')

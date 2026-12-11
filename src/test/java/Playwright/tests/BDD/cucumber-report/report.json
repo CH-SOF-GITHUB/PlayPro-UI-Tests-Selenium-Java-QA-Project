@@ -4,10 +4,10 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-login;swag-labs-accepted-username-and-password-are-displayed",
+        "id": "swag-labs-inventory;display-informations-of-all-products-correctly",
         "keyword": "Scenario",
-        "line": 39,
-        "name": "Swag Labs accepted username and password are displayed",
+        "line": 16,
+        "name": "Display informations of all products correctly",
         "steps": [
           {
             "keyword": "Before",
@@ -20,51 +20,41 @@
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 40,
+            "line": 17,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1065000000
+              "duration": 1100000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 18,
+            "name": "I enter valid credentials",
+            "result": {
+              "status": "passed",
+              "duration": 260000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 41,
-            "name": "List of accepted username should be visible",
+            "line": 19,
+            "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 117000000
+              "duration": 73000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 42,
-            "name": "List of accepted username should have a correct title",
+            "line": 20,
+            "name": "each product should display the expected name, description, price, image and an \"Add to cart\" button",
             "result": {
               "status": "passed",
-              "duration": 11000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 43,
-            "name": "List of accepted password should be visible",
-            "result": {
-              "status": "passed",
-              "duration": 12000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 44,
-            "name": "List of accepted password should have a correct title",
-            "result": {
-              "status": "passed",
-              "duration": 12000000
+              "duration": 269000000
             }
           },
           {
@@ -72,37 +62,37 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 633000000
+              "duration": 328000000
             }
           }
         ],
         "tags": [
           {
-            "name": "@login",
+            "name": "@inventory",
             "line": 1
           },
           {
-            "name": "@ui",
-            "line": 38
+            "name": "@positive",
+            "line": 15
           },
           {
-            "name": "@list",
-            "line": 38
+            "name": "@data",
+            "line": 15
           }
         ],
         "type": "scenario"
       }
     ],
-    "id": "bdd-›-swag-labs-login",
+    "id": "bdd-›-swag-labs-inventory",
     "line": 2,
     "keyword": "Feature",
-    "name": "Swag labs Login",
+    "name": "Swag Labs Inventory",
     "tags": [
       {
-        "name": "@login",
+        "name": "@inventory",
         "line": 1
       }
     ],
-    "uri": "tests\\BDD\\features\\login.feature"
+    "uri": "tests\\BDD\\features\\inventory.feature"
   }
 ]

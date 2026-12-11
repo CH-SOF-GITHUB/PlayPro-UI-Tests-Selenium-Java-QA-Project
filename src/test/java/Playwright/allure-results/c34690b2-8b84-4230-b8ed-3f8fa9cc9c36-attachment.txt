@@ -1,0 +1,5 @@
+Début de la suite de tests Playwright BDD
+Product  1  - name :  Promise { <pending> }
+Product  1  - description :  Promise { <pending> }
+Product  1  - price :  Promise { <pending> }
+Fin de la suite de tests Playwright BDD
