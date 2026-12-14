@@ -71,3 +71,10 @@ Feature: Swag Labs Inventory
     When I enter valid credentials
     Then I should be redirected to the inventory page
     And each social link should redirect to the exact page
+
+  @positive @details
+  Scenario: Details of each product
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And each product should display the expected details name, description, price, image and "Add to cart" button

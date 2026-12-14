@@ -1,6 +1,7 @@
 ﻿import {expect} from "@playwright/test";
 import {createBdd} from "playwright-bdd";
 import expectedProducts from '../../SwagLabs/Product-Data/products.json';
+import expectedDetailsProducts from '../../SwagLabs/Product-Data/details-products.json';
 
 const {Then} = createBdd();
 
@@ -254,4 +255,48 @@ Then('each social link should redirect to the exact page', async ({page, context
         console.log("Url of New page - ", social.name, " is : ", newPage.url());
         await newPage.close();
     }
+});
+
+Then('each product should display the expected details name, description, price, image and {string} button', async ({page}, arg: string) => {
+    // Step: And each product should display the expected details name, description, price, image and "Add to cart" button
+    // From: tests\BDD\features\inventory.feature:80:5
+    const currentProducts = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < expectedDetailsProducts.length; i++) {
+        const prod = currentProducts.nth(i);
+
+        const nameOfCurrentProd = prod.locator('[data-test="inventory-item-name"]');
+        await nameOfCurrentProd.click();
+
+        const detailsUrlProd = page.url();
+        const detailsProd = page.locator('.inventory_details');
+        const detailsNameProd = await detailsProd.locator('.inventory_details_name').innerText();
+        const detailsDescProd = await detailsProd.locator('.inventory_details_desc').innerText();
+        const detailsPriceProd = await detailsProd.locator('.inventory_details_price').innerText();
+        const detailsImgProd = await detailsProd.locator('.inventory_details_img_container').locator('img').getAttribute('src');
+
+        const detailsJsonProd = {
+            "details prod name": detailsNameProd,
+            "details prod desc": detailsDescProd,
+            "details prod price": detailsPriceProd,
+            "details prod url": detailsUrlProd
+        };
+
+        console.log(detailsJsonProd);
+
+        expect(detailsUrlProd).toEqual(expectedDetailsProducts[i].url);
+        expect(detailsNameProd).toEqual(expectedDetailsProducts[i].name);
+        expect(detailsDescProd).toEqual(expectedDetailsProducts[i].description);
+        expect(detailsPriceProd).toEqual(expectedDetailsProducts[i].price);
+        expect(detailsImgProd).toEqual(expectedDetailsProducts[i].image);
+
+        const detailsBtnProd = detailsProd.locator('.btn.btn_primary.btn_small.btn_inventory');
+        await expect(detailsBtnProd).toBeVisible();
+        expect(await detailsBtnProd.innerText()).toEqual(arg);
+
+        const backToProductsBtn = page.getByRole('button', {name: 'Back to products'});
+        await backToProductsBtn.click();
+        await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+    }
+
 });

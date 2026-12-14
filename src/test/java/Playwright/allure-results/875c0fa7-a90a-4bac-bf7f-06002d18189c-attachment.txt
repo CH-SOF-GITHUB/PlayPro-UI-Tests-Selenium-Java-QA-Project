@@ -1,0 +1,8 @@
+Début de la suite de tests Playwright BDD
+{
+  'details prod name': 'Sauce Labs Backpack',
+  'details prod desc': 'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
+  'details prod price': '$29.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=4'
+}
+Fin de la suite de tests Playwright BDD

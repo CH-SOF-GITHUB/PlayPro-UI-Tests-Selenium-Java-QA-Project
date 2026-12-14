@@ -4,57 +4,57 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-inventory;footer---persistence-of-social-media-pages",
+        "id": "swag-labs-inventory;details-of-each-product",
         "keyword": "Scenario",
-        "line": 69,
-        "name": "Footer - persistence of social media pages",
+        "line": 76,
+        "name": "Details of each product",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 1000000
+              "duration": 0
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 70,
+            "line": 77,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1013000000
+              "duration": 1040000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 71,
+            "line": 78,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 314000000
+              "duration": 493000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 72,
+            "line": 79,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 107000000
+              "duration": 246000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 73,
-            "name": "each social link should redirect to the exact page",
+            "line": 80,
+            "name": "each product should display the expected details name, description, price, image and \"Add to cart\" button",
             "result": {
               "status": "passed",
-              "duration": 2721000000
+              "duration": 1170000000
             }
           },
           {
@@ -62,7 +62,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 305000000
+              "duration": 369000000
             }
           }
         ],
@@ -73,15 +73,11 @@
           },
           {
             "name": "@positive",
-            "line": 68
+            "line": 75
           },
           {
-            "name": "@footer",
-            "line": 68
-          },
-          {
-            "name": "@social2",
-            "line": 68
+            "name": "@details",
+            "line": 75
           }
         ],
         "type": "scenario"
