@@ -4,10 +4,10 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-inventory;products-are-displayed-sorted-by-price-(high-to-tow)",
+        "id": "swag-labs-inventory;footer---persistence-of-social-media-pages",
         "keyword": "Scenario",
-        "line": 47,
-        "name": "Products are displayed sorted by Price (high to tow)",
+        "line": 69,
+        "name": "Footer - persistence of social media pages",
         "steps": [
           {
             "keyword": "Before",
@@ -20,51 +20,41 @@
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 48,
+            "line": 70,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1612000000
+              "duration": 1013000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 49,
+            "line": 71,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 449000000
+              "duration": 314000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 50,
+            "line": 72,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 136000000
+              "duration": 107000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 51,
-            "name": "the sort option \"Price (high to low)\" should be selected",
+            "line": 73,
+            "name": "each social link should redirect to the exact page",
             "result": {
               "status": "passed",
-              "duration": 53000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 52,
-            "name": "the product prices should be sorted in descending order",
-            "result": {
-              "status": "passed",
-              "duration": 68000000
+              "duration": 2721000000
             }
           },
           {
@@ -72,7 +62,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 507000000
+              "duration": 305000000
             }
           }
         ],
@@ -83,19 +73,15 @@
           },
           {
             "name": "@positive",
-            "line": 46
+            "line": 68
           },
           {
-            "name": "@sort",
-            "line": 46
+            "name": "@footer",
+            "line": 68
           },
           {
-            "name": "@descending",
-            "line": 46
-          },
-          {
-            "name": "@prices",
-            "line": 46
+            "name": "@social2",
+            "line": 68
           }
         ],
         "type": "scenario"

@@ -212,3 +212,46 @@ Then('the product prices should be sorted in descending order', async ({page}) =
         console.log("Descending price of product - ", (i + 1), " is : ", descending_prices_order[i]);
     }
 });
+
+Then('The footer copy should display the exact text {string}', async ({page}, copy: string) => {
+    // Step: And The footer copy should display the exact text "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+    // From: tests\BDD\features\inventory.feature:59:5
+    const footer = page.locator('.footer');
+
+    const actual_copy_footer = await footer.locator('.footer_copy').innerText();
+
+    expect(actual_copy_footer).toEqual(copy);
+});
+
+Then('each social link should have to the exact text', async ({page}) => {
+    // Step: And each social link should redirect to the exact page by url
+    // From: tests\BDD\features\inventory.feature:66:5
+    const social_x = page.getByRole('link', {name: 'X'});
+
+    const social_facebook = page.getByRole('link', {name: 'Facebook'});
+
+    const social_linkedin = page.getByRole('link', {name: 'LinkedIn'});
+
+    console.log("social x link : ", await social_x.innerText());
+    console.log("social facebook link : ", await social_facebook.innerText());
+    console.log("social linkedin link : ", await social_linkedin.innerText());
+});
+
+Then('each social link should redirect to the exact page', async ({page, context}) => {
+    // Step: And each social link should redirect to the exact page
+    const expectedLinks = [
+        {name: 'X', url: /x\.com\/saucelabs/},
+        {name: 'Facebook', url: /facebook\.com\/saucelabs/},
+        {name: 'LinkedIn', url: /linkedin\.com\/company\/sauce-labs/},
+    ];
+
+    for (const social of expectedLinks) {
+        const [newPage] = await Promise.all([
+            context.waitForEvent('page'),
+            page.getByRole('link', {name: social.name}).click(),
+        ]);
+        await expect(newPage).toHaveURL(social.url);
+        console.log("Url of New page - ", social.name, " is : ", newPage.url());
+        await newPage.close();
+    }
+});

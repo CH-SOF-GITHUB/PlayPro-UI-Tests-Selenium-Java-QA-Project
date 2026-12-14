@@ -50,3 +50,24 @@ Feature: Swag Labs Inventory
     Then I should be redirected to the inventory page
     And the sort option "Price (high to low)" should be selected
     And the product prices should be sorted in descending order
+
+  @positive @footer
+  Scenario: Footer - persistence of copy
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And The footer copy should display the exact text "© 2026 Sauce Labs. All Rights Reserved. Terms of Service | Privacy Policy"
+
+  @positive @footer @social1
+  Scenario: Footer - persistence of social media
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And each social link should have to the exact text
+
+  @positive @footer @social2
+  Scenario: Footer - persistence of social media pages
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And each social link should redirect to the exact page

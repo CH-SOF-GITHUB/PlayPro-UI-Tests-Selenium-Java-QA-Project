@@ -1,0 +1,4 @@
+Début de la suite de tests Playwright BDD
+Url of New page -  X  is :  https://x.com/saucelabs
+Url of New page -  Facebook  is :  https://www.facebook.com/saucelabs
+Url of New page -  LinkedIn  is :  https://www.linkedin.com/company/sauce-labs/
