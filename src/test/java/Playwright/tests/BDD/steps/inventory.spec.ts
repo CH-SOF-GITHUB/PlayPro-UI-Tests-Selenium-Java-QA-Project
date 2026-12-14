@@ -4,6 +4,42 @@ import expectedProducts from '../../SwagLabs/Product-Data/products.json';
 
 const {Then} = createBdd();
 
+const ascending_products_order = [
+    "Sauce Labs Backpack",
+    "Sauce Labs Bike Light",
+    "Sauce Labs Bolt T-Shirt",
+    "Sauce Labs Fleece Jacket",
+    "Sauce Labs Onesie",
+    "Test.allTheThings() T-Shirt (Red)"
+]
+
+const descending_products_order = [
+    "Test.allTheThings() T-Shirt (Red)",
+    "Sauce Labs Onesie",
+    "Sauce Labs Fleece Jacket",
+    "Sauce Labs Bolt T-Shirt",
+    "Sauce Labs Bike Light",
+    "Sauce Labs Backpack"
+]
+
+const ascending_prices_order = [
+    "$7.99",
+    "$9.99",
+    "$15.99",
+    "$15.99",
+    "$29.99",
+    "$49.99"
+]
+
+const descending_prices_order = [
+    "$49.99",
+    "$29.99",
+    "$15.99",
+    "$15.99",
+    "$9.99",
+    "$7.99"
+]
+
 Then('the inventory page header should display the logo, menu button and cart link', async ({page}) => {
     // Step: And the inventory page header should display the logo, menu button and cart link
     const catalogLogo = page.locator('.app_logo');
@@ -55,18 +91,10 @@ Then('each product should show a name, description, price, image and an {string}
     }
 });
 
-Then('the sort option {string} should be selected by default', async ({page}, option: string) => {
-    // Step: And the sort option "Name (A to Z)" should be selected by default
-    const sortSelect = page.locator('[data-test="product-sort-container"]');
-    await expect(sortSelect).toBeVisible();
-    await expect(sortSelect.locator('option:checked')).toHaveText(option);
-});
-
 Then('the cart badge should not be visible', async ({page}) => {
     // Step: And the cart badge should not be visible
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
 });
-
 
 Then('each product should display the expected name, description, price, image and an {string} button', async ({page}, arg: string) => {
     // Step: And each product should display the expected name, description, price, image and an "Add to cart" button
@@ -90,5 +118,97 @@ Then('each product should display the expected name, description, price, image a
         const button = prod.getByRole('button', {name: 'Add to cart'});
         await expect(button).toBeVisible();
         await expect(button).toHaveText(arg);
+    }
+});
+
+Then('the sort option {string} should be selected by default', async ({page}, option: string) => {
+    // Step: And the sort option "Name (A to Z)" should be selected by default
+    const sortedOption1 = page.locator('[data-test="product-sort-container"]');
+    await expect(sortedOption1.locator("option:checked")).toHaveText(option);
+    const sortedActive = page.locator('[data-test="active-option"]');
+    await expect(sortedActive).toHaveText(option);
+});
+
+
+Then('the product names should be sorted in ascending order', async ({page}) => {
+    // Step: And the product names should be sorted in ascending order
+    const currentProds = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < ascending_products_order.length; i++) {
+        const prod = currentProds.nth(i);
+
+        const currentName = await prod.locator('[data-test="inventory-item-name"]').innerText();
+
+        console.log("Product - ", (i + 1), " is : ", currentName);
+
+        expect(currentName).toEqual(ascending_products_order[i]);
+
+        console.log("Ascending product - ", (i + 1), " is : ", ascending_products_order[i]);
+    }
+});
+
+Then('the sort option {string} should be selected', async ({page}, option: string) => {
+    // Step: And the sort option "Name (Z to A)" should be selected
+    // From: tests\BDD\features\inventory.feature:35:5
+    const sortedOption2 = page.locator('[data-test="product-sort-container"]');
+
+    await sortedOption2.selectOption(option);
+
+    await expect(sortedOption2.locator("option:checked")).toHaveText(option);
+    const sortedActive = page.locator('[data-test="active-option"]');
+    await expect(sortedActive).toHaveText(option);
+});
+
+Then('the product names should be sorted in descending order', async ({page}) => {
+    // Step: And the product names should be sorted in descending order
+    // From: tests\BDD\features\inventory.feature:36:5
+    const currentProds = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < descending_products_order.length; i++) {
+        const prod = currentProds.nth(i);
+
+        const currentName = await prod.locator('[data-test="inventory-item-name"]').innerText();
+
+        console.log("Product - ", (i + 1), " is : ", currentName);
+
+        expect(currentName).toEqual(descending_products_order[i]);
+
+        console.log("Descending product - ", (i + 1), " is : ", descending_products_order[i]);
+    }
+});
+
+Then('the product prices should be sorted in ascending order', async ({page}) => {
+    // Step: And the product prices should be sorted in ascending order
+    // From: tests\BDD\features\inventory.feature:43:5
+    const currentProds = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < ascending_prices_order.length; i++) {
+        const prod = currentProds.nth(i);
+
+        const currentPrice = await prod.locator('[data-test="inventory-item-price"]').innerText();
+
+        console.log("Price of product - ", (i + 1), " is : ", currentPrice);
+
+        expect(currentPrice).toEqual(ascending_prices_order[i]);
+
+        console.log("Ascending price of product - ", (i + 1), " is : ", ascending_prices_order[i]);
+    }
+});
+
+Then('the product prices should be sorted in descending order', async ({page}) => {
+    // Step: And the product prices should be sorted in descending order
+    // From: tests\BDD\features\inventory.feature:52:5
+    const currentProds = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < descending_prices_order.length; i++) {
+        const prod = currentProds.nth(i);
+
+        const currentPrice = await prod.locator('[data-test="inventory-item-price"]').innerText();
+
+        console.log("Price of product - ", (i + 1), " is : ", currentPrice);
+
+        expect(currentPrice).toEqual(descending_prices_order[i]);
+
+        console.log("Descending price of product - ", (i + 1), " is : ", descending_prices_order[i]);
     }
 });

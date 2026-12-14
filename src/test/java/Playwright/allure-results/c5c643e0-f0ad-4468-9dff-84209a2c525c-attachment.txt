@@ -1,0 +1,13 @@
+Début de la suite de tests Playwright BDD
+Product -  1  is :  Sauce Labs Backpack
+Ascending product -  1  is :  Sauce Labs Backpack
+Product -  2  is :  Sauce Labs Bike Light
+Ascending product -  2  is :  Sauce Labs Bike Light
+Product -  3  is :  Sauce Labs Bolt T-Shirt
+Ascending product -  3  is :  Sauce Labs Bolt T-Shirt
+Product -  4  is :  Sauce Labs Fleece Jacket
+Ascending product -  4  is :  Sauce Labs Fleece Jacket
+Product -  5  is :  Sauce Labs Onesie
+Ascending product -  5  is :  Sauce Labs Onesie
+Product -  6  is :  Test.allTheThings() T-Shirt (Red)
+Ascending product -  6  is :  Test.allTheThings() T-Shirt (Red)

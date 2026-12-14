@@ -4,57 +4,67 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-inventory;display-informations-of-all-products-correctly",
+        "id": "swag-labs-inventory;products-are-displayed-sorted-by-price-(high-to-tow)",
         "keyword": "Scenario",
-        "line": 16,
-        "name": "Display informations of all products correctly",
+        "line": 47,
+        "name": "Products are displayed sorted by Price (high to tow)",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 17,
+            "line": 48,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1100000000
+              "duration": 1612000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 18,
+            "line": 49,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 260000000
+              "duration": 449000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 19,
+            "line": 50,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 73000000
+              "duration": 136000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 20,
-            "name": "each product should display the expected name, description, price, image and an \"Add to cart\" button",
+            "line": 51,
+            "name": "the sort option \"Price (high to low)\" should be selected",
             "result": {
               "status": "passed",
-              "duration": 269000000
+              "duration": 53000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 52,
+            "name": "the product prices should be sorted in descending order",
+            "result": {
+              "status": "passed",
+              "duration": 68000000
             }
           },
           {
@@ -62,7 +72,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 328000000
+              "duration": 507000000
             }
           }
         ],
@@ -73,11 +83,19 @@
           },
           {
             "name": "@positive",
-            "line": 15
+            "line": 46
           },
           {
-            "name": "@data",
-            "line": 15
+            "name": "@sort",
+            "line": 46
+          },
+          {
+            "name": "@descending",
+            "line": 46
+          },
+          {
+            "name": "@prices",
+            "line": 46
           }
         ],
         "type": "scenario"

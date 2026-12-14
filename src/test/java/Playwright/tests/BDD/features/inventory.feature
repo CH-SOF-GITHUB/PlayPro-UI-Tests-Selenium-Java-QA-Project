@@ -18,3 +18,35 @@ Feature: Swag Labs Inventory
     When I enter valid credentials
     Then I should be redirected to the inventory page
     And each product should display the expected name, description, price, image and an "Add to cart" button
+
+  @positive @sort @ascending
+  Scenario: Products are displayed sorted by name (A to Z)
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And the sort option "Name (A to Z)" should be selected by default
+    And the product names should be sorted in ascending order
+
+  @positive @sort @descending
+  Scenario: Products are displayed sorted by name (Z to A)
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And the sort option "Name (Z to A)" should be selected
+    And the product names should be sorted in descending order
+
+  @positive @sort @ascending @prices
+  Scenario: Products are displayed sorted by Price (low to high)
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And the sort option "Price (low to high)" should be selected
+    And the product prices should be sorted in ascending order
+
+  @positive @sort @descending @prices
+  Scenario: Products are displayed sorted by Price (high to tow)
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And the sort option "Price (high to low)" should be selected
+    And the product prices should be sorted in descending order
