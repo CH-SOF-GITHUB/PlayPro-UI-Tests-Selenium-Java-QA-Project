@@ -209,3 +209,36 @@ Then('All products should be deleted and The cart should be empty', async ({page
 
     (await cart_has_removed.all()).forEach(item => expect(item).toBeEmpty());
 });
+
+Then('I click on {string} button', async ({page}, arg: string) => {
+    // Step: And I click on "Continue Shopping" button
+    // From: tests\BDD\features\cart.feature:64:5
+    const continueBtn = page.getByRole('button', {name: arg});
+    await continueBtn.click();
+    console.log(arg, " button was clicked")
+});
+
+Then('I should be return to the inventory page', async ({page}) => {
+    // Step: Then I should be return to the inventory page
+    // From: tests\BDD\features\cart.feature:65:5
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+    const allCatalogProducts = page.locator('[data-test="inventory-item"]');
+    await expect(allCatalogProducts).toHaveCount(6);
+});
+
+Then('the cart state should be conserved', async ({page}) => {
+    // Step: And the cart state should be conserved
+    // From: tests\BDD\features\cart.feature:66:5
+    await page.locator('.shopping_cart_link').click();
+
+    const cartItems = page.locator('[data-test="inventory-item"]');
+    await expect(cartItems).toHaveCount(4);
+
+    const cartLink = page.locator('.shopping_cart_link');
+    await expect(cartLink).toBeVisible();
+    await expect(cartLink).toHaveCount(1);
+    await expect(cartLink).toHaveAttribute('aria-label', 'Cart, 4 items');
+
+    const cart_has_removed = page.locator('.removed_cart_item');
+    await expect(cart_has_removed).toHaveCount(0);
+});

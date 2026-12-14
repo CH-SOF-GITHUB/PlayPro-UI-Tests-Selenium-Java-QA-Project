@@ -4,117 +4,127 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-cart;add-multiple-products-and-delete-them-from-cart",
+        "id": "swag-labs-cart;add-multiple-products-and-continue-to-the-shopping",
         "keyword": "Scenario",
-        "line": 43,
-        "name": "Add multiple products and delete them from cart",
+        "line": 56,
+        "name": "Add multiple products and continue to the shopping",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 44,
+            "line": 57,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 959000000
+              "duration": 1941000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 45,
+            "line": 58,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 386000000
+              "duration": 461000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 46,
+            "line": 59,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 205000000
+              "duration": 126000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 47,
+            "line": 60,
             "name": "I add multiple products from the inventory page",
             "result": {
               "status": "passed",
-              "duration": 280000000
+              "duration": 195000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 48,
+            "line": 61,
             "name": "The cart badge account should be equal to number of products added",
             "result": {
               "status": "passed",
-              "duration": 40000000
+              "duration": 32000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 49,
+            "line": 62,
             "name": "I click on the cart link",
             "result": {
               "status": "passed",
-              "duration": 57000000
+              "duration": 87000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 50,
+            "line": 63,
             "name": "I should be redirected to the cart page",
             "result": {
               "status": "passed",
-              "duration": 12000000
+              "duration": 6000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 51,
+            "line": 64,
             "name": "The cart should be contain the products already added",
             "result": {
               "status": "passed",
-              "duration": 193000000
+              "duration": 173000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 52,
-            "name": "I click on Remove button for in front of each product",
+            "line": 65,
+            "name": "I click on \"Continue Shopping\" button",
             "result": {
               "status": "passed",
-              "duration": 189000000
+              "duration": 60000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 53,
-            "name": "All products should be deleted and The cart should be empty",
+            "line": 66,
+            "name": "I should be return to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 43000000
+              "duration": 34000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 67,
+            "name": "the cart state should be conserved",
+            "result": {
+              "status": "passed",
+              "duration": 71000000
             }
           },
           {
@@ -122,7 +132,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 203000000
+              "duration": 212000000
             }
           }
         ],
@@ -133,15 +143,15 @@
           },
           {
             "name": "@smoke",
-            "line": 42
+            "line": 55
           },
           {
             "name": "@multipleProducts",
-            "line": 42
+            "line": 55
           },
           {
-            "name": "@remove",
-            "line": 42
+            "name": "@continueShopping",
+            "line": 55
           }
         ],
         "type": "scenario"
