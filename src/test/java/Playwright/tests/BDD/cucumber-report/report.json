@@ -1,13 +1,13 @@
 [
   {
-    "description": "",
+    "description": "  As an authenticated user\n  I want to add and manage products in my cart\n  So that I can review my selection before checkout",
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-inventory;details-of-each-product",
+        "id": "swag-labs-cart;add-multiple-products",
         "keyword": "Scenario",
-        "line": 76,
-        "name": "Details of each product",
+        "line": 19,
+        "name": "Add multiple products",
         "steps": [
           {
             "keyword": "Before",
@@ -20,41 +20,81 @@
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 77,
+            "line": 20,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1040000000
+              "duration": 1539000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 78,
+            "line": 21,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 493000000
+              "duration": 640000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 79,
+            "line": 22,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 246000000
+              "duration": 180000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 80,
-            "name": "each product should display the expected details name, description, price, image and \"Add to cart\" button",
+            "line": 23,
+            "name": "I add multiple products from the inventory page",
             "result": {
               "status": "passed",
-              "duration": 1170000000
+              "duration": 319000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 24,
+            "name": "The cart badge account should be equal to number of products added",
+            "result": {
+              "status": "passed",
+              "duration": 53000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "I click on the cart link",
+            "result": {
+              "status": "passed",
+              "duration": 74000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 26,
+            "name": "I should be redirected to the cart page",
+            "result": {
+              "status": "passed",
+              "duration": 22000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 27,
+            "name": "The cart should be contain the products already added",
+            "result": {
+              "status": "passed",
+              "duration": 148000000
             }
           },
           {
@@ -62,37 +102,37 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 369000000
+              "duration": 211000000
             }
           }
         ],
         "tags": [
           {
-            "name": "@inventory",
+            "name": "@cart",
             "line": 1
           },
           {
-            "name": "@positive",
-            "line": 75
+            "name": "@smoke",
+            "line": 18
           },
           {
-            "name": "@details",
-            "line": 75
+            "name": "@multipleProducts",
+            "line": 18
           }
         ],
         "type": "scenario"
       }
     ],
-    "id": "bdd-›-swag-labs-inventory",
+    "id": "bdd-›-swag-labs-cart",
     "line": 2,
     "keyword": "Feature",
-    "name": "Swag Labs Inventory",
+    "name": "Swag Labs Cart",
     "tags": [
       {
-        "name": "@inventory",
+        "name": "@cart",
         "line": 1
       }
     ],
-    "uri": "tests\\BDD\\features\\inventory.feature"
+    "uri": "tests\\BDD\\features\\cart.feature"
   }
 ]
