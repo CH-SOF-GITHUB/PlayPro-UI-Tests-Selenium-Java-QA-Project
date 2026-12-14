@@ -4,10 +4,10 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-cart;add-multiple-products-and-continue-to-the-shopping",
+        "id": "swag-labs-cart;cart-is-by-default-is-empty",
         "keyword": "Scenario",
-        "line": 56,
-        "name": "Add multiple products and continue to the shopping",
+        "line": 70,
+        "name": "Cart is by default is empty",
         "steps": [
           {
             "keyword": "Before",
@@ -20,111 +20,61 @@
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 57,
+            "line": 71,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 1941000000
+              "duration": 1228000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 58,
+            "line": 72,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 461000000
+              "duration": 403000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 59,
+            "line": 73,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 126000000
+              "duration": 159000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 60,
-            "name": "I add multiple products from the inventory page",
-            "result": {
-              "status": "passed",
-              "duration": 195000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "Then ",
-            "line": 61,
-            "name": "The cart badge account should be equal to number of products added",
-            "result": {
-              "status": "passed",
-              "duration": 32000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 62,
+            "line": 74,
             "name": "I click on the cart link",
             "result": {
               "status": "passed",
-              "duration": 87000000
+              "duration": 77000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 63,
+            "line": 75,
             "name": "I should be redirected to the cart page",
             "result": {
               "status": "passed",
-              "duration": 6000000
+              "duration": 9000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 64,
-            "name": "The cart should be contain the products already added",
+            "line": 76,
+            "name": "The cart should be empty",
             "result": {
               "status": "passed",
-              "duration": 173000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 65,
-            "name": "I click on \"Continue Shopping\" button",
-            "result": {
-              "status": "passed",
-              "duration": 60000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "Then ",
-            "line": 66,
-            "name": "I should be return to the inventory page",
-            "result": {
-              "status": "passed",
-              "duration": 34000000
-            }
-          },
-          {
-            "arguments": [],
-            "keyword": "And ",
-            "line": 67,
-            "name": "the cart state should be conserved",
-            "result": {
-              "status": "passed",
-              "duration": 71000000
+              "duration": 45000000
             }
           },
           {
@@ -132,7 +82,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 212000000
+              "duration": 281000000
             }
           }
         ],
@@ -143,15 +93,11 @@
           },
           {
             "name": "@smoke",
-            "line": 55
+            "line": 69
           },
           {
-            "name": "@multipleProducts",
-            "line": 55
-          },
-          {
-            "name": "@continueShopping",
-            "line": 55
+            "name": "@cartEmpty",
+            "line": 69
           }
         ],
         "type": "scenario"

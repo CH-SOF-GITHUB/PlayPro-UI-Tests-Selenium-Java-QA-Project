@@ -65,3 +65,12 @@ Feature: Swag Labs Cart
     And I click on "Continue Shopping" button
     Then I should be return to the inventory page
     And the cart state should be conserved
+
+  @smoke @cartEmpty
+  Scenario: Cart is by default is empty
+    Given I am on the login page
+    When I enter valid credentials
+    Then I should be redirected to the inventory page
+    And I click on the cart link
+    Then I should be redirected to the cart page
+    And The cart should be empty

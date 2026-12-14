@@ -242,3 +242,22 @@ Then('the cart state should be conserved', async ({page}) => {
     const cart_has_removed = page.locator('.removed_cart_item');
     await expect(cart_has_removed).toHaveCount(0);
 });
+
+Then('The cart should be empty', async ({page}) => {
+    // Step: And The cart should be empty
+    // From: tests\BDD\features\cart.feature:75:5
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).not.toBeVisible();
+    await expect(cartBadge).toHaveCount(0);
+
+    const cartLink = page.locator('.shopping_cart_link');
+    await expect(cartLink).toBeVisible();
+    await expect(cartLink).toHaveCount(1);
+    await expect(cartLink).toHaveAttribute('aria-label', 'Cart, empty');
+
+    const cart_has_removed = page.locator('.removed_cart_item');
+    await expect(cart_has_removed).toHaveCount(0);
+    await expect(cart_has_removed).not.toBeVisible();
+
+    console.log("The cart is correctly empty by default");
+});

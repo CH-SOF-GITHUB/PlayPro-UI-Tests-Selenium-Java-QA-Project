@@ -1,0 +1,2 @@
+Début de la suite de tests Playwright BDD
+The cart is correctly empty by default
