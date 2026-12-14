@@ -68,5 +68,5 @@ With custom options
 8. Recompiler les fichiers .feature pour intégrer les nouveaux tags: npx bddgen
 9. Exécuter un seul tag (ex: @smoke) : npx playwright test --project=bdd --grep "@inventory"
 10. Exécuter plusieurs tags (OU logique : @smoke OU @negative) : npx playwright test --project=bdd --grep "@smoke|@negative"
-11. Exécuter des scénarios qui ont DEUX tags en même temps (ET logique : @smoke ET @positive) : npx playwright test --project=bdd --grep "(?=.*@descending)(?=.*@prices)"
+11. Exécuter des scénarios qui ont DEUX tags en même temps (ET logique : @smoke ET @positive) : npx playwright test --project=bdd --grep "(?=.*@multipleProducts)(?=.*@remove)"
 12. Exclure un tag (ex: tout lancer sauf @negative) : npx playwright test --project=bdd --grep-invert "@negative"

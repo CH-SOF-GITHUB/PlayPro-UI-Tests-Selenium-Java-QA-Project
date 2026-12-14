@@ -151,3 +151,61 @@ Then('The cart should be contain the products already added', async ({page}) => 
     await expect(checkoutBtn).toBeVisible();
     await expect(checkoutBtn).toHaveCount(1);
 });
+
+Then('I click on Remove button', async ({page}) => {
+    // Step: And I click on Remove button
+    // From: tests\BDD\features\cart.feature:39:5
+    const cartItems = page.locator('[data-test="inventory-item"]');
+    const remove = cartItems.locator('.btn.btn_secondary.btn_small.cart_button');
+    await remove.click();
+});
+
+Then('The product should be deleted and The cart should be empty', async ({page}) => {
+    // Step: Then The product should be deleted and The cart should be empty
+    // From: tests\BDD\features\cart.feature:40:5
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).not.toBeVisible();
+    await expect(cartBadge).toHaveCount(0);
+
+    const cartLink = page.locator('.shopping_cart_link');
+    await expect(cartLink).toBeVisible();
+    await expect(cartLink).toHaveCount(1);
+    await expect(cartLink).toHaveAttribute('aria-label', 'Cart, empty');
+
+    const cart_has_removed = page.locator('.removed_cart_item');
+    await expect(cart_has_removed).toHaveCount(1);
+    await expect(cart_has_removed).toBeEmpty();
+});
+
+Then('I click on Remove button for in front of each product', async ({page}) => {
+    // Step: And I click on Remove button for in front of each product
+    // From: tests\BDD\features\cart.feature:51:5
+    const cartItems = page.locator('[data-test="inventory-item"]');
+
+    for (let i = 0; i < products_to_added.length; i++) {
+        // ✅ Toujours prendre le 1er élément restant (index 0)
+        const cartItem = cartItems.first();
+        const productName = await cartItem.locator('[data-test="inventory-item-name"]').innerText();
+
+        await cartItem.locator('.btn.btn_secondary.btn_small.cart_button').click();
+        console.log('product - ', productName, ' was deleted');
+    }
+});
+
+Then('All products should be deleted and The cart should be empty', async ({page}) => {
+    // Step: Then All products should be deleted and The cart should be empty
+    // From: tests\BDD\features\cart.feature:52:5
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).not.toBeVisible();
+    await expect(cartBadge).toHaveCount(0);
+
+    const cartLink = page.locator('.shopping_cart_link');
+    await expect(cartLink).toBeVisible();
+    await expect(cartLink).toHaveCount(1);
+    await expect(cartLink).toHaveAttribute('aria-label', 'Cart, empty');
+
+    const cart_has_removed = page.locator('.removed_cart_item');
+    await expect(cart_has_removed).toHaveCount(4);
+
+    (await cart_has_removed.all()).forEach(item => expect(item).toBeEmpty());
+});
