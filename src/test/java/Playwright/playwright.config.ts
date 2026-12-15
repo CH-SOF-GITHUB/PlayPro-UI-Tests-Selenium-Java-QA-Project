@@ -88,7 +88,7 @@ export default defineConfig({
         },
         // 3. Projet dédié aux tests LambdaTest Cloud
         {
-            name: 'LambdaTest-Chrome',
+            name: 'LambdaTest',
             testDir: './tests/LambdaTest',
             use: {
                 browserName: 'chromium', // Playwright utilise 'chromium', 'firefox' ou 'webkit'
@@ -96,7 +96,7 @@ export default defineConfig({
             },
         },
         {
-            name: 'LambdaTest-Edge',
+            name: 'LambdaTest',
             testDir: './tests/LambdaTest',
             use: {
                 browserName: 'chromium',

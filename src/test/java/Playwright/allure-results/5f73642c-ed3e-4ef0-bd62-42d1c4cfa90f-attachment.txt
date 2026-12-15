@@ -1,7 +1,0 @@
-Début de la suite de tests Playwright BDD
-Product -  1  is :  Sauce Labs Backpack
-Product -  2  is :  Sauce Labs Bike Light
-Product -  3  is :  Sauce Labs Bolt T-Shirt
-Product -  4  is :  Sauce Labs Fleece Jacket
-Product -  5  is :  Sauce Labs Onesie
-Product -  6  is :  Test.allTheThings() T-Shirt (Red)

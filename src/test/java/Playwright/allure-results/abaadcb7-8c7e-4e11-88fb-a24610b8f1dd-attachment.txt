@@ -1,2 +1,0 @@
-Début de la suite de tests Playwright BDD
-Fin de la suite de tests Playwright BDD

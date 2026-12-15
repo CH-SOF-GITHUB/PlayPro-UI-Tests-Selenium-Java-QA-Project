@@ -1,0 +1,52 @@
+{
+  "checkoutStepOne": {
+    "url": "https://www.saucedemo.com/checkout-step-one.html",
+    "requiredFields": ["firstName", "lastName", "postalCode"],
+    "dataSets": [
+      {
+        "id": "valid-standard",
+        "tags": ["positive", "smoke"],
+        "firstName": "John",
+        "lastName": "Doe",
+        "postalCode": "10001",
+        "expected": {
+          "result": "continue",
+          "url": "https://www.saucedemo.com/checkout-step-two.html"
+        }
+      },
+      {
+        "id": "invalid-all-empty",
+        "tags": ["negative", "validation"],
+        "firstName": "",
+        "lastName": "",
+        "postalCode": "",
+        "expected": {
+          "result": "error",
+          "error": "Error: First Name is required"
+        }
+      },
+      {
+        "id": "invalid-missing-last-name",
+        "tags": ["negative", "validation"],
+        "firstName": "John",
+        "lastName": "",
+        "postalCode": "10001",
+        "expected": {
+          "result": "error",
+          "error": "Error: Last Name is required"
+        }
+      },
+      {
+        "id": "invalid-missing-postal-code",
+        "tags": ["negative", "validation"],
+        "firstName": "John",
+        "lastName": "Doe",
+        "postalCode": "",
+        "expected": {
+          "result": "error",
+          "error": "Error: Postal Code is required"
+        }
+      }
+    ]
+  }
+}

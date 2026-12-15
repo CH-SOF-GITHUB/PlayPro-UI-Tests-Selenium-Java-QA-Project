@@ -1,6 +1,0 @@
-Début de la suite de tests Playwright BDD
-Product  `Sauce Labs Bolt T-Shirt` is added to cart
-Product  `Sauce Labs Onesie` is added to cart
-Product  `Sauce Labs Bike Light` is added to cart
-Product  `Test.allTheThings() T-Shirt (Red)` is added to cart
-The cart should be contain the products already added

@@ -1,1 +1,0 @@
-The cart is correctly empty by default
