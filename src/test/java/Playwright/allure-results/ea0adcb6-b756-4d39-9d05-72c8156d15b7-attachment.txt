@@ -1,0 +1,12 @@
+Product -  1  is :  Test.allTheThings() T-Shirt (Red)
+Descending product -  1  is :  Test.allTheThings() T-Shirt (Red)
+Product -  2  is :  Sauce Labs Onesie
+Descending product -  2  is :  Sauce Labs Onesie
+Product -  3  is :  Sauce Labs Fleece Jacket
+Descending product -  3  is :  Sauce Labs Fleece Jacket
+Product -  4  is :  Sauce Labs Bolt T-Shirt
+Descending product -  4  is :  Sauce Labs Bolt T-Shirt
+Product -  5  is :  Sauce Labs Bike Light
+Descending product -  5  is :  Sauce Labs Bike Light
+Product -  6  is :  Sauce Labs Backpack
+Descending product -  6  is :  Sauce Labs Backpack

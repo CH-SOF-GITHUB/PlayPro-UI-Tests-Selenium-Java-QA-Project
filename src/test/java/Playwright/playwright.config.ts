@@ -86,9 +86,27 @@ export default defineConfig({
                 baseURL: 'https://www.saucedemo.com'
             }
         },
+        // 3. Projet dédié aux tests LambdaTest Cloud
+        {
+            name: 'LambdaTest-Chrome',
+            testDir: './tests/LambdaTest',
+            use: {
+                browserName: 'chromium', // Playwright utilise 'chromium', 'firefox' ou 'webkit'
+                channel: 'chrome',
+            },
+        },
+        {
+            name: 'LambdaTest-Edge',
+            testDir: './tests/LambdaTest',
+            use: {
+                browserName: 'chromium',
+                channel: 'msedge',
+            },
+        },
+        // 4. Projet Local
         {
             name: 'chromium',
-            testIgnore: [/.*API-Testing.*/, '**/BDD/**'],
+            testIgnore: [/.*API-Testing.*/, '**/BDD/**', /.*LambdaTest.*/],
             use: {
                 ...devices['Desktop Chrome'],
                 // channel: 'chromium',
@@ -125,7 +143,7 @@ export default defineConfig({
         //},
         {
             name: 'Google Chrome',
-            testIgnore: [/.*API-Testing.*/, '**/BDD/**'],
+            testIgnore: [/.*API-Testing.*/, '**/BDD/**', /.*LambdaTest.*/],
             use: {...devices['Desktop Chrome'], channel: 'chrome'},
         },
     ],

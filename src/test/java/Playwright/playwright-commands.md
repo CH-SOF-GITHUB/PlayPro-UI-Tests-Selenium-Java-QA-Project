@@ -33,6 +33,7 @@ avec un seul worker (Running 3 tests using 1 worker) et les 3 ont réussi (3 pas
    - Pour accélérer les tests, Playwright exécute plusieurs fichiers de test en même temps en créant des processus Node.js,
           indépendants appelés `workers` (numérotés à partir de #0 : Worker #0, Worker #1, Worker #2, etc.).
 10. Run a specific API Test: npx playwright test tests/API-Testing/path-book.spec.ts
+11. Run a specific Test for LambdaTest Cloud: npx playwright test tests/LambdaTest/lt2.spec.ts --project=LambdaTest-Chrome --project=LambdaTest-Edge
 
 ### Getting started with Allure Playwright
 1. Install Allure Report: npm install --save-dev allure
