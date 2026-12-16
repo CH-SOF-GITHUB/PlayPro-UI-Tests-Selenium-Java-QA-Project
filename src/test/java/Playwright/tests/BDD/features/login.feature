@@ -30,7 +30,7 @@ Feature: Swag labs Login
       | standard_user   |              | Epic sadface: Password is required                                        |
       |                 | secret_sauce | Epic sadface: Username is required                                        |
 
-  @ui
+  @ui @logo
   Scenario: Swag Labs logo is displayed
     Given I am on the login page
     Then The logo "Swag Labs" should be visible
