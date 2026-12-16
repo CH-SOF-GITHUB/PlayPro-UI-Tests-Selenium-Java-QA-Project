@@ -1,0 +1,13 @@
+Product  `Sauce Labs Bolt T-Shirt` is added to cart
+Product  `Sauce Labs Onesie` is added to cart
+Product  `Sauce Labs Bike Light` is added to cart
+Product  `Test.allTheThings() T-Shirt (Red)` is added to cart
+Checkout  button was clicked
+Checkout step  1 is loaded successfully
+CheckOut Information - FirstName :  John  is entered
+CheckOut Information - LastName :  Doe  is entered
+CheckOut Information - Zip/Postal Code :  10001  is entered
+Continue  button was clicked
+Checkout step  2 is loaded successfully
+Finish  button was clicked
+Checkout step  3 is loaded successfully

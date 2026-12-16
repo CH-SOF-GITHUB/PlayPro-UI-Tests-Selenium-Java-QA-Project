@@ -1,0 +1,36 @@
+{
+  'details prod name': 'Sauce Labs Backpack',
+  'details prod desc': 'carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.',
+  'details prod price': '$29.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=4'
+}
+{
+  'details prod name': 'Sauce Labs Bike Light',
+  'details prod desc': "A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.",
+  'details prod price': '$9.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=0'
+}
+{
+  'details prod name': 'Sauce Labs Bolt T-Shirt',
+  'details prod desc': 'Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.',
+  'details prod price': '$15.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=1'
+}
+{
+  'details prod name': 'Sauce Labs Fleece Jacket',
+  'details prod desc': "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+  'details prod price': '$49.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=5'
+}
+{
+  'details prod name': 'Sauce Labs Onesie',
+  'details prod desc': "Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.",
+  'details prod price': '$7.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=2'
+}
+{
+  'details prod name': 'Test.allTheThings() T-Shirt (Red)',
+  'details prod desc': 'This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.',
+  'details prod price': '$15.99',
+  'details prod url': 'https://www.saucedemo.com/inventory-item.html?id=3'
+}

@@ -1,0 +1,12 @@
+Price of product -  1  is :  $7.99
+Ascending price of product -  1  is :  $7.99
+Price of product -  2  is :  $9.99
+Ascending price of product -  2  is :  $9.99
+Price of product -  3  is :  $15.99
+Ascending price of product -  3  is :  $15.99
+Price of product -  4  is :  $15.99
+Ascending price of product -  4  is :  $15.99
+Price of product -  5  is :  $29.99
+Ascending price of product -  5  is :  $29.99
+Price of product -  6  is :  $49.99
+Ascending price of product -  6  is :  $49.99
