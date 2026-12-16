@@ -100,5 +100,30 @@ Then('The information error message {string} is displayed', async ({page}, msg: 
 
     expect(message).toEqual(msg);
 
-    console.log("Error message of First Name `",message,"` is displayed");
+    console.log("Checkout: Your Information - Error message `", message, "` is displayed");
+});
+
+Then('I should be return to Cart with all products already saved', async ({page}) => {
+    // Step: Then I should be return to Cart with all products already saved
+    // From: tests\BDD\features\checkout.feature:143:5
+    await expect(page).toHaveURL('https://www.saucedemo.com/cart.html');
+    await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(4);
+});
+
+Then('I should be return to Catalogue with all products already saved', async ({page}) => {
+    // Step: Then I should be return to Catalogue with all products already saved
+    // From: tests\BDD\features\checkout.feature:162:5
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+
+    const listOfProds = page.locator('[data-test="inventory-item"]');
+    await expect(listOfProds).toHaveCount(6);
+
+    for (let i = 0; i < (await listOfProds.all()).length; i++) {
+        const prod = listOfProds.nth(i);
+        await expect(prod).toBeVisible();
+        await expect(prod).toHaveCount(1);
+    }
+
+    const removeBtn = page.locator('.btn.btn_secondary.btn_small.btn_inventory').filter({hasText: 'Remove'});
+    await expect(removeBtn).toHaveCount(4);
 });

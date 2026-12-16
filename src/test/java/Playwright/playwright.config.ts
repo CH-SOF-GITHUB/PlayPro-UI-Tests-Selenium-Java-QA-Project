@@ -44,7 +44,9 @@ export default defineConfig({
         ],
         // Generate Playwright bdd reports
         cucumberReporter('html', {outputFile: 'tests/BDD/cucumber-report/index.html'}),
-        cucumberReporter('json', {outputFile: 'tests/BDD/cucumber-report/report.json'})
+        cucumberReporter('json', {outputFile: 'tests/BDD/cucumber-report/report.json'}),
+        // Generate Playwright Awesome report
+        ['./config/my-awesome-reporter.ts', {outputFile: 'test-reports/playwright-awesome-report.xlsx'}],
     ],
     // Déclarer les deux fichiers de nettoyage global
     globalSetup: './global-setup.ts',
@@ -56,7 +58,7 @@ export default defineConfig({
 
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
-        // Takes a screenshot automatically at the end of every test (pass or fail)
+        // Takes a screenshot automatically at the end of every test (pass or fail) /test-results
         screenshot: "on",
         // Mode headless obligatoire en CI (GitHub Actions), visible en local
         headless: !!process.env.CI
@@ -83,6 +85,7 @@ export default defineConfig({
             testDir: bddTestDir,
             use: {
                 ...devices['Desktop Chrome'],
+                channel: 'chrome',
                 baseURL: 'https://www.saucedemo.com'
             }
         },

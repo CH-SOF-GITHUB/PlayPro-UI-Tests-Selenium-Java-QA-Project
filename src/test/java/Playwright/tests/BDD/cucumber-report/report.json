@@ -4,167 +4,187 @@
     "elements": [
       {
         "description": "",
-        "id": "swag-labs-checkout;checkout---information-:-required-first-name",
+        "id": "swag-labs-checkout;cancel-from-checkout-step-2",
         "keyword": "Scenario",
-        "line": 73,
-        "name": "Checkout - Information : Required First Name",
+        "line": 145,
+        "name": "Cancel from Checkout Step 2",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 0
+              "duration": 1000000
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
-            "line": 74,
+            "line": 146,
             "name": "I am on the login page",
             "result": {
               "status": "passed",
-              "duration": 908000000
+              "duration": 6268000000
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 75,
+            "line": 147,
             "name": "I enter valid credentials",
             "result": {
               "status": "passed",
-              "duration": 662000000
+              "duration": 295000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 76,
+            "line": 148,
             "name": "I should be redirected to the inventory page",
             "result": {
               "status": "passed",
-              "duration": 255000000
+              "duration": 70000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 77,
+            "line": 149,
             "name": "I add multiple products from the inventory page",
             "result": {
               "status": "passed",
-              "duration": 274000000
+              "duration": 169000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 78,
+            "line": 150,
             "name": "The cart badge account should be equal to number of products added",
             "result": {
               "status": "passed",
-              "duration": 44000000
+              "duration": 32000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 79,
+            "line": 151,
             "name": "I click on the cart link",
             "result": {
               "status": "passed",
-              "duration": 65000000
+              "duration": 51000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 80,
+            "line": 152,
             "name": "I should be redirected to the cart page",
             "result": {
               "status": "passed",
-              "duration": 13000000
+              "duration": 11000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 81,
+            "line": 153,
             "name": "The cart should be contain the products already added",
             "result": {
               "status": "passed",
-              "duration": 150000000
+              "duration": 109000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 82,
+            "line": 154,
             "name": "I click on \"Checkout\" button",
             "result": {
               "status": "passed",
-              "duration": 55000000
+              "duration": 19000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 83,
+            "line": 155,
             "name": "I should be redirected to Checkout Page (step 1)",
             "result": {
               "status": "passed",
-              "duration": 33000000
+              "duration": 35000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 84,
-            "name": "I enter First Name \"\"",
+            "line": 156,
+            "name": "I enter First Name \"John\"",
             "result": {
               "status": "passed",
-              "duration": 23000000
+              "duration": 22000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 85,
+            "line": 157,
             "name": "I enter Last Name \"Doe\"",
             "result": {
               "status": "passed",
-              "duration": 20000000
+              "duration": 27000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 86,
+            "line": 158,
             "name": "I enter Zip/Postal Code \"10001\"",
             "result": {
               "status": "passed",
-              "duration": 25000000
+              "duration": 22000000
             }
           },
           {
             "arguments": [],
             "keyword": "And ",
-            "line": 87,
+            "line": 159,
             "name": "I click on \"Continue\" button",
             "result": {
               "status": "passed",
-              "duration": 75000000
+              "duration": 56000000
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 88,
-            "name": "The information error message \"Error: First Name is required\" is displayed",
+            "line": 160,
+            "name": "I should be redirected to Checkout Overview Page (step 2)",
             "result": {
               "status": "passed",
-              "duration": 7000000
+              "duration": 16000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 161,
+            "name": "I click on \"Cancel\" button",
+            "result": {
+              "status": "passed",
+              "duration": 38000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 162,
+            "name": "I should be return to Catalogue with all products already saved",
+            "result": {
+              "status": "passed",
+              "duration": 108000000
             }
           },
           {
@@ -172,7 +192,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 267000000
+              "duration": 2614000000
             }
           }
         ],
@@ -194,8 +214,20 @@
             "line": 1
           },
           {
-            "name": "@error1",
-            "line": 72
+            "name": "@cancel",
+            "line": 144
+          },
+          {
+            "name": "@navigation",
+            "line": 144
+          },
+          {
+            "name": "@cart",
+            "line": 144
+          },
+          {
+            "name": "@persistence2",
+            "line": 144
           }
         ],
         "type": "scenario"
