@@ -1,0 +1,41 @@
+package com.qa.applications.Demoblaze.config;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+
+/** Lecture du fichier config/demoblaze.properties (classpath). */
+public class ConfigReader {
+    private static final String CONFIG_FILE = "demoblaze.properties";
+
+    private final Properties properties = new Properties();
+
+    public ConfigReader() {
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(CONFIG_FILE)) {
+            if (input == null) {
+                throw new IllegalStateException("Fichier de configuration introuvable : " + CONFIG_FILE);
+            }
+            properties.load(input);
+        } catch (IOException e) {
+            throw new IllegalStateException("Impossible de lire " + CONFIG_FILE, e);
+        }
+    }
+
+    public String getProperty(String key) {
+        return properties.getProperty(key);
+    }
+
+    public String getBaseUrl() {
+        String url = getProperty("base.url");
+        if (url == null || url.isBlank()) {
+            throw new IllegalStateException("Propriete 'base.url' absente de " + CONFIG_FILE);
+        }
+        return url.trim();
+    }
+
+    /** Valeur de l'attente implicite en secondes (0 par defaut). */
+    public long getImplicitWaitSeconds() {
+        String value = properties.getProperty("timeout.implicit.seconds", "0");
+        return Long.parseLong(value.trim());
+    }
+}
