@@ -1,4 +1,4 @@
-package com.qa.applications.eventHUB;
+package com.qa.applications_of_tests.eventHUB;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;

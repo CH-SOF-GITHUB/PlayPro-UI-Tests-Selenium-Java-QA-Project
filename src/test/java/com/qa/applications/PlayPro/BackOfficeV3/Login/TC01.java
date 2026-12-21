@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.BackOfficeV3.Login;
+package com.qa.applications_of_tests.PlayPro.BackOfficeV3.Login;
 
 
 import com.qa.Cloud.LTConfig;

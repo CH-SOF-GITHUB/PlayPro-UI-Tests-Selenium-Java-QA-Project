@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.DEV.LambdaTest.Edge.Reservations;
+package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Edge.Reservations;
 import com.qa.Cloud.LTConfig;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;

@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.DEV.LambdaTest.SafariMAC.Reservations;
+package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.SafariMAC.Reservations;
 import com.qa.Cloud.LTConfig;
 import org.qa.constants.Priority;
 import org.openqa.selenium.By;

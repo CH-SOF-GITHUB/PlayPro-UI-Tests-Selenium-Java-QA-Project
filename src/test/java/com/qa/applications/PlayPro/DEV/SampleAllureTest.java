@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.DEV;
+package com.qa.applications_of_tests.PlayPro.DEV;
 import io.qameta.allure.*;
 import org.testng.annotations.Test;
 import java.io.IOException;

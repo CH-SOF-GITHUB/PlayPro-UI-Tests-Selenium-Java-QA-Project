@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.BackOfficeV3.Planning;
+package com.qa.applications_of_tests.PlayPro.BackOfficeV3.Planning;
 import com.qa.Cloud.LTConfig;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

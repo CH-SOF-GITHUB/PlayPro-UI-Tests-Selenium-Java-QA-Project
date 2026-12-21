@@ -1,4 +1,4 @@
-package com.qa.applications.orangeHRM;
+package com.qa.applications_of_tests.orangeHRM;
 
 import io.restassured.response.Response;
 import org.qa.base.BaseClass;

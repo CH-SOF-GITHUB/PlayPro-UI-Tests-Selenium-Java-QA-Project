@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.DEV.LambdaTest.Chrome.Devis;
+package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Devis;
 import com.qa.tests.LoggedBaseTest;
 import io.qameta.allure.*;
 import org.testng.Assert;

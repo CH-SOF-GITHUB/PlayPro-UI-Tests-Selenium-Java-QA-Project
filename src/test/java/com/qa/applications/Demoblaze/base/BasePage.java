@@ -35,11 +35,23 @@ public class BasePage {
         }
     }
 
-    protected String getText(By locator) {
+    protected String text(By locator) {
         try {
             WebElement element = driver.findElement(locator);
             System.out.println("Text `" + element.getText() + " ` is getting");
             return element.getText();
+        } catch (NoSuchElementException e) {
+            e.fillInStackTrace();
+            return null;
+        }
+    }
+
+    protected String attribute(By locator, String attribute) {
+        try {
+            WebElement element = driver.findElement(locator);
+            String value = element.getAttribute(attribute);
+            System.out.println("Attribute `" + value + " ` is getting");
+            return value;
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
             return null;

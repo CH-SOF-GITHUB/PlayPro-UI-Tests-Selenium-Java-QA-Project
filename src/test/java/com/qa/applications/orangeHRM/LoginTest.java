@@ -1,4 +1,4 @@
-package com.qa.applications.orangeHRM;
+package com.qa.applications_of_tests.orangeHRM;
 
 import org.qa.base.BaseClass;
 import org.qa.pages.orangeHRM.HomePage;

@@ -21,6 +21,8 @@ public class NavbarComponent extends BasePage {
     private static final By LOGIN_LINK = By.id("login2");
     private static final By SIGNUP_LINK = By.id("signin2");
 
+    private static final By BODY_MODAL = By.className("modal-open");
+
     public NavbarComponent(WebDriver driver) {
         super(driver);
     }
@@ -53,6 +55,14 @@ public class NavbarComponent extends BasePage {
     }
 
     public void getTitleOfNavbar() {
-        getText(BRAND_HOME);
+        text(BRAND_HOME);
+    }
+
+    public String getBodyModalClassAttribute() {
+        return attribute(BODY_MODAL, "class");
+    }
+
+    public String getBodyModalStyleAttribute() {
+        return attribute(BODY_MODAL, "style");
     }
 }

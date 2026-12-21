@@ -1,4 +1,4 @@
-package com.qa.applications.PlayPro.DEV.TestngGroups;
+package com.qa.applications_of_tests.PlayPro.DEV.TestngGroups;
 
 import com.qa.Cloud.LTConfig;
 import org.apache.commons.logging.Log;

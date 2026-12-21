@@ -1,4 +1,4 @@
-package com.qa.applications.eventHUB;
+package com.qa.applications_of_tests.eventHUB;
 
 
 import org.qa.base.BaseClass;

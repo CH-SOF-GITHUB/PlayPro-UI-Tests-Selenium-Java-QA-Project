@@ -1,4 +1,4 @@
-package com.qa.applications.tutorialsNINJA.TS_002;
+package com.qa.applications_of_tests.tutorialsNINJA.TS_002;
 
 import org.qa.base.BaseClass;
 import org.qa.pages.TutorialsNINJA.FooterPage;

@@ -113,10 +113,11 @@ Squelette de la page d'accueil (constructeur + `extends BasePage`). Les zones à
 
 ### `tests/HomeTests.java`
 
-Deux scénarios JUnit 4 :
+Trois scénarios JUnit 4 :
 
 - `homePageHasCorrectTitle()` — le titre est `STORE` ;
-- `homePageHasCorrectUrl()` — l'URL est `https://www.demoblaze.com/`.
+- `homePageHasCorrectUrl()` — l'URL est `https://www.demoblaze.com/` ;
+- `homePageContactModalIsOpened()` — ouverture de la modale Contact et vérification des attributs `class`/`style` du `<body>` et de la modale.
 
 Un `@After info()` affiche le message de réussite avec le nom du test grâce à `methodName()`.
 
@@ -164,7 +165,7 @@ Depuis un IDE : exécuter `HomeTests` avec le runner **JUnit 4**.
 |---|---|
 | `BaseTest`, `BasePage`, `ConfigReader`, `DriverFactory` | ✅ en place |
 | `NavbarComponent` | ✅ en place |
-| `HomeTests` (titre + URL) | ✅ en place |
+| `HomeTests` (titre, URL, modale Contact) | ✅ en place |
 | Logging WebDriverManager / CDP | ✅ masqué |
 | `HomePage` (carrousel, catégories, produits) | 🚧 squelette à compléter |
 | Pages Login / Cart / Checkout | ❌ à créer |
@@ -177,3 +178,40 @@ Depuis un IDE : exécuter `HomeTests` avec le runner **JUnit 4**.
 2. Créer la classe de test dans `tests/` en `extends BaseTest`.
 3. Utiliser `driver` (fourni par la classe mère), appeler les méthodes du page object et asserter avec `org.junit.Assert`.
 4. Ajouter au besoin une clé dans `demoblaze.properties` et un getter dans `ConfigReader`.
+
+
+
+src/test/
+├── java/com/qa/demoblaze/
+│   ├── base/
+│   │   ├── BasePage.java             # Méthodes communes Selenium (clics, saisies, attentes explicites, alertes JS)
+│   │   └── BaseTest.java             # Initialisation/fermeture WebDriver (@Before, @After JUnit 4)
+│   ├── config/
+│   │   ├── ConfigReader.java         # Lecture des propriétés (URL, navigateur, timeouts)
+│   │   └── DriverFactory.java        # Gestion centralisée des navigateurs (Chrome, Firefox, Edge)
+│   ├── models/
+│   │   ├── User.java                 # Modèle POJO (username, password)
+│   │   ├── OrderDetails.java         # Modèle POJO commande (name, country, city, card, month, year)
+│   │   └── ContactMessage.java       # Modèle POJO contact (email, name, message)
+│   ├── pages/
+│   │   ├── components/
+│   │   │   ├── NavbarComponent.java  # Menu haut : Home, Contact, About us, Cart, Log in, Log out, Sign up
+│   │   │   ├── LoginModal.java       # Fenêtre modale Log in (Username, Password, Close, Log in)
+│   │   │   ├── SignUpModal.java      # Fenêtre modale Sign up (Username, Password, Close, Sign up)
+│   │   │   ├── ContactModal.java     # Fenêtre modale New message (Contact Email, Name, Message)
+│   │   │   └── PlaceOrderModal.java  # Fenêtre modale de validation d'achat dans le panier
+│   │   ├── HomePage.java             # Carrousel, catégories (Phones, Laptops, Monitors), grille produits
+│   │   ├── ProductDetailPage.java    # Fiche produit, prix, description, bouton "Add to cart"
+│   │   └── CartPage.java             # Liste des articles ajoutés, suppression, total, bouton "Place Order"
+│   ├── tests/
+│   │   ├── AuthTests.java            # Scénarios Sign up, Log in valide/invalide, Log out
+│   │   ├── CatalogTests.java         # Filtrage par catégories (Phones, Laptops, Monitors), carrousel
+│   │   ├── CartTests.java            # Ajout au panier, vérification prix/total, suppression produit
+│   │   ├── CheckoutTests.java        # Parcours complet d'achat (End-to-End) et confirmation
+│   │   └── ContactTests.java         # Envoi d'un message via la modale Contact
+│   └── suites/
+│       └── SmokeTestSuite.java       # Suite JUnit 4 (@RunWith(Suite.class)) pour lancer les tests critiques
+└── resources/
+├── config.properties             # base.url=https://www.demoblaze.com/, browser=chrome
+└── testdata/
+└── users.json                # Jeux de données de test
