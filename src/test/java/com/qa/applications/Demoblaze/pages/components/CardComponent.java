@@ -48,4 +48,8 @@ public class CardComponent extends BasePage {
     public boolean isDisplayed() {
         return isDisplay(card, "Card Of Product");
     }
+
+    public void clickCardProd() {
+        click(card, cardProdTitle);
+    }
 }

@@ -123,9 +123,10 @@ public class BasePage {
 
     protected void click(WebElement root, By locator) {
         try {
-            WebElement element = root.findElement(locator);
+            WebElement element = root.findElement(locator);   // leve NoSuchElementException si absent
+            String label = element.getText();                 // lu AVANT le clic
             element.click();
-            System.out.println("`" + element.getText() + "` is clicked successfully.");
+            System.out.println("`" + label + "` is clicked successfully.");
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
         }

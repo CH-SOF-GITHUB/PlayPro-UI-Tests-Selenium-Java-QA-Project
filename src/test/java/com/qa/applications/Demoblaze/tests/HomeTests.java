@@ -301,4 +301,25 @@ public class HomeTests extends BaseTest {
             Assert.assertEquals(prodJsonImage, actualCardImage);
         }
     }
+
+    @Test
+    public void homePageCardNavigationWorks() {
+        List<CardComponent> allCards = homePage.getAllCards();
+        Assert.assertEquals(9, allCards.size());
+
+        CardComponent target = null;
+        for (CardComponent card : allCards) {
+            if (card.getCardProdTitle().trim().equals("Samsung galaxy s6")) {
+                target = card;
+                break;
+            }
+        }
+        Assert.assertNotNull("Product card 'Samsung galaxy s6' not found", target);
+        target.clickCardProd();
+
+        String expectedUrl = "https://www.demoblaze.com/prod.html?idp_=1";
+        String actualUrl = driver.getCurrentUrl();
+
+        Assert.assertEquals(expectedUrl, actualUrl);
+    }
 }
