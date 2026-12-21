@@ -9,6 +9,7 @@ import org.junit.Rule;
 import org.junit.rules.TestName;
 import org.junit.rules.TestWatcher;
 import org.junit.runner.Description;
+import org.json.simple.JSONObject;
 import org.openqa.selenium.WebDriver;
 import com.qa.applications.Demoblaze.config.ConfigReader;
 import com.qa.applications.Demoblaze.config.DriverFactory;
@@ -60,6 +61,14 @@ public class BaseTest {
             System.out.println("Test `" + description.getMethodName() + "` is finished...");
         }
     };
+
+    /**
+     * Donnees produit accessibles aux classes de test : demoblaze_products.json
+     * est charge par ConfigReader, disponible ici via le champ prive "config".
+     */
+    protected JSONObject loadJsonFile() {
+        return config.loadJsonFile();
+    }
 
     @Before
     public void setUp() {

@@ -1,7 +1,10 @@
 package com.qa.applications.Demoblaze.tests;
+
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.pages.HomePage;
 import com.qa.applications.Demoblaze.pages.components.*;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -17,6 +20,11 @@ public class HomeTests extends BaseTest {
     private SignUpComponent signUpComponent;
     private CarouselComponent carouselComponent;
     private HomePage homePage;
+
+    /**
+     * Donnees produit lues depuis demoblaze_products.json.
+     */
+    private JSONObject demoblaze_products = loadJsonFile();
 
     /**
      * Les composants sont crees apres le @Before de BaseTest, quand le driver existe.
@@ -215,7 +223,46 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
+    public void homePageHasJsonCardsData() {
+        JSONArray expectedJsonProducts = (JSONArray) demoblaze_products.get("products");
+
+        System.out.println("Demoblaze - Home Page - Products : " + expectedJsonProducts);
+
+        for (int i = 0; i < expectedJsonProducts.size(); i++) {
+
+            JSONObject productJson = (JSONObject) expectedJsonProducts.get(i);
+
+            System.out.println("Product " + (i + 1) + " - Title : " + (String) productJson.get("title"));
+            System.out.println("Product " + (i + 1) + " - Price : " + (String) productJson.get("price"));
+        }
+    }
+
+    @Test
     public void homePageEachCardHasCorrespondingData() {
 
+        List<CardComponent> allCards = homePage.getAllCards();
+
+        JSONArray expectedJsonProducts = (JSONArray) demoblaze_products.get("products");
+
+        Assert.assertEquals(9, allCards.size());
+
+        for (int i = 0; i < expectedJsonProducts.size(); i++) {
+            JSONObject productJson = (JSONObject) expectedJsonProducts.get(i);
+
+            String productJsonTitle = (String) productJson.get("title");
+            String productJsonPrice = (String) productJson.get("price");
+            String productJsonDesc = (String) productJson.get("description");
+            String prodJsonImage = "https://www.demoblaze.com/" + (String) productJson.get("imageSrc");
+
+            String actualCardTitle = allCards.get(i).getCardProdTitle();
+            String actualCardPrice = allCards.get(i).getCardProdPrice();
+            String actualCardDesc = allCards.get(i).getCardProdDesc();
+            String actualCardImage = allCards.get(i).getCardProdImageSrc();
+
+            Assert.assertEquals(productJsonTitle, actualCardTitle);
+            Assert.assertEquals(productJsonPrice, actualCardPrice);
+            Assert.assertEquals(productJsonDesc, actualCardDesc);
+            Assert.assertEquals(prodJsonImage, actualCardImage);
+        }
     }
 }

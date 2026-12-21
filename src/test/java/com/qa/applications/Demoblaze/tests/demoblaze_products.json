@@ -1,5 +1,14 @@
 [
   {
+    "id": 1,
+    "title": "Samsung galaxy s6",
+    "price": "$360",
+    "priceNumeric": 360,
+    "imageSrc": "imgs/galaxy_s6.jpg",
+    "productUrl": "prod.html?idp_=1",
+    "description": "The Samsung Galaxy S6 is powered by 1.5GHz octa-core Samsung Exynos 7420 processor and it comes with 3GB of RAM. The phone packs 32GB of internal storage cannot be expanded."
+  },
+  {
     "id": 2,
     "title": "Nokia lumia 1520",
     "price": "$820",
@@ -70,14 +79,5 @@
     "imageSrc": "imgs/sony_vaio_5.jpg",
     "productUrl": "prod.html?idp_=9",
     "description": "REVIEW Sony is so confident that the VAIO S is a superior ultraportable laptop that the company proudly compares the notebook to Apple's 13-inch MacBook Pro. And in a lot of ways this notebook is better, thanks to a lighter weight, higher-resolution display, more storage space, and a Blu-ray drive."
-  },
-  {
-    "id": 10,
-    "title": "Apple monitor 24",
-    "price": "$400",
-    "priceNumeric": 400,
-    "imageSrc": "imgs/apple_cinema.jpg",
-    "productUrl": "prod.html?idp_=10",
-    "description": "LED Cinema Display features a 27-inch glossy LED-backlit TFT active-matrix LCD display with IPS technology and an optimum resolution of 2560x1440. It has a 178 degree horizontal and vertical viewing angle, a \"typical\" brightness of 375 cd/m2, contrast ratio of 1000:1, and a 12 ms response time."
   }
 ]
