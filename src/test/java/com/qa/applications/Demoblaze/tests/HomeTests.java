@@ -213,4 +213,9 @@ public class HomeTests extends BaseTest {
         Assert.assertEquals(6, allCards.size());
         System.out.println("Cards displayed: " + allCards.size());
     }
+
+    @Test
+    public void homePageEachCardHasCorrespondingData() {
+
+    }
 }
