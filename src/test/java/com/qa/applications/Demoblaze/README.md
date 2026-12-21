@@ -35,9 +35,15 @@ src/test/java/com/qa/applications/Demoblaze/
 │   ├── ConfigReader.java           # lecture de demoblaze.properties
 │   └── DriverFactory.java          # création du navigateur Chrome
 ├── pages/
-│   ├── HomePage.java               # page d'accueil (à compléter)
+│   ├── HomePage.java               # grille produits (getAllCards) + carrousel/catégories
 │   └── components/
-│       └── NavbarComponent.java    # barre de navigation
+│       ├── NavbarComponent.java    # barre de navigation
+│       ├── CardComponent.java      # UNE carte produit (locateurs relatifs à sa racine)
+│       ├── CarouselComponent.java  # carrousel d'images
+│       ├── ContactComponent.java   # modale Contact
+│       ├── AboutUsComponent.java   # modale About us
+│       ├── LogInComponent.java     # modale Log in
+│       └── SignUpComponent.java    # modale Sign up
 └── tests/
     └── HomeTests.java              # scénarios d'accueil
 
@@ -67,15 +73,20 @@ Socle de tous les tests (`HomeTests extends BaseTest`) :
 
 ### `base/BasePage.java`
 
-Classe mère des pages et composants. Elle détient le `WebDriver` (`protected`) et expose trois helpers protégés :
+Classe mère des pages et composants. Elle détient le `WebDriver` (`protected`) et expose les helpers suivants :
 
 | Méthode | Rôle |
 |---|---|
 | `click(By locator)` | clic + message de trace |
 | `fill(By locator, String text)` | `clear()` puis `sendKeys()` + trace |
-| `getText(By locator)` | lecture du texte + trace |
+| `text(By locator)` | lecture du texte + trace |
+| `attribute(By locator, String attribute)` | lecture d'un attribut + trace |
+| `isDisplayed(By locator, String text)` | visibilité de l'élément |
+| `getAllElements(By locator)` | **tous** les éléments correspondants (`findElements`) ; liste vide si aucun |
+| `text(WebElement root, By locator)` | texte dans le contexte d'un élément déjà localisé (ex. : une seule carte) |
+| `attribute(WebElement root, By locator, String attribute)` | attribut dans ce même contexte |
 
-Les `NoSuchElementException` sont interceptées et journalisées (`fillInStackTrace`) pour éviter un arrêt brutal du scénario.
+Les `NoSuchElementException` sont interceptées et journalisées (`fillInStackTrace`) pour éviter un arrêt brutal du scénario. `getAllElements()` sert de base aux collections de composants (voir `HomePage.getAllCards()`).
 
 ### `config/ConfigReader.java`
 
@@ -109,17 +120,41 @@ Méthodes : `openHome()`, `openContact()`, `openAboutUs()`, `openCart()`, `openL
 
 ### `pages/HomePage.java`
 
-Squelette de la page d'accueil (constructeur + `extends BasePage`). Les zones à implémenter sont indiquées en commentaire : carrousel, catégories (Phones / Laptops / Monitors) et grille produits.
+Page d'accueil (`extends BasePage`). Le localisateur `#tbodyid .card` représente **chaque** carte produit injectée par le JavaScript de Demoblaze. Une seule méthode définit la collection complète : `getAllCards()`.
+
+```java
+private static final By cards = By.cssSelector("#tbodyid .card");
+
+public List<CardComponent> getAllCards() {
+    List<CardComponent> allCards = new ArrayList<>();
+    for (WebElement cardElement : getAllElements(cards)) {
+        allCards.add(new CardComponent(driver, cardElement));
+    }
+    return allCards;
+}
+```
+
+Le carrousel et les catégories restent à compléter.
+
+### `pages/components/CardComponent.java`
+
+Composant « un seul card » appelé par `HomePage`. Son constructeur reçoit le `WebDriver` **et** la racine `<div class="card h-100">` de cette carte ; tous ses locateurs sont **relatifs** à cette racine (`a img.card-img-top`, `.card-block .card-title a`, `.card-block h5`, `.card-block p#article`). Ainsi `getCardProdTitle()`, `getCardProdPrice()`, `getCardProdDesc()`, `getCardProdImageSrc()`, `isDisplayed()` et `checkCardProdExist(String)` lisent toujours la carte courante, jamais la première du document.
 
 ### `tests/HomeTests.java`
 
-Trois scénarios JUnit 4 :
+Scénarios JUnit 4 : titre, URL, grille produit, ouverture des modales (Contact, About us, Log in, Sign up), ouverture du panier et navigation du carrousel.
 
-- `homePageHasCorrectTitle()` — le titre est `STORE` ;
-- `homePageHasCorrectUrl()` — l'URL est `https://www.demoblaze.com/` ;
-- `homePageContactModalIsOpened()` — ouverture de la modale Contact et vérification des attributs `class`/`style` du `<body>` et de la modale.
+`homePageAllCardsAreDisplayed()` montre la consommation de la collection :
 
-Un `@After info()` affiche le message de réussite avec le nom du test grâce à `methodName()`.
+```java
+List<CardComponent> allCards = homePage.getAllCards();
+for (CardComponent card : allCards) {
+    Assert.assertTrue(card.isDisplayed());
+    Assert.assertFalse(card.getCardProdTitle().isEmpty());
+}
+```
+
+Le `TestWatcher` de `BaseTest` affiche le résultat avec le nom du test grâce à `methodName()`.
 
 ## Configuration — `src/test/resources/demoblaze.properties`
 
@@ -164,10 +199,11 @@ Depuis un IDE : exécuter `HomeTests` avec le runner **JUnit 4**.
 | Brique | État |
 |---|---|
 | `BaseTest`, `BasePage`, `ConfigReader`, `DriverFactory` | ✅ en place |
-| `NavbarComponent` | ✅ en place |
-| `HomeTests` (titre, URL, modale Contact) | ✅ en place |
+| `NavbarComponent`, composants de modales | ✅ en place |
+| `HomeTests` (titre, URL, cartes, modales, panier, carrousel) | ✅ en place |
 | Logging WebDriverManager / CDP | ✅ masqué |
-| `HomePage` (carrousel, catégories, produits) | 🚧 squelette à compléter |
+| `HomePage` grille produits + `CardComponent` | ✅ en place (9 cartes affichées) |
+| `HomePage` carrousel / catégories | 🚧 à compléter |
 | Pages Login / Cart / Checkout | ❌ à créer |
 | Suite `xml/demoblaze-testng.xml` | ⚠️ historique : référence des classes supprimées (`AuthenticationTest`, `CatalogTest`, `CartTest`, `CheckoutTest`) — à régénérer si vous repassez sous TestNG |
 | Rapport ExtentReports | ❌ non présent dans ce package |

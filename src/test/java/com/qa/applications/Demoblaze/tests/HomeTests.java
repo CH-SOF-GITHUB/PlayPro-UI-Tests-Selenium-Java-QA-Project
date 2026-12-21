@@ -1,12 +1,12 @@
 package com.qa.applications.Demoblaze.tests;
 import com.qa.applications.Demoblaze.base.BaseTest;
-import com.qa.applications.Demoblaze.pages.components.AboutUsComponent;
-import com.qa.applications.Demoblaze.pages.components.ContactComponent;
-import com.qa.applications.Demoblaze.pages.components.LogInComponent;
-import com.qa.applications.Demoblaze.pages.components.NavbarComponent;
+import com.qa.applications.Demoblaze.pages.HomePage;
+import com.qa.applications.Demoblaze.pages.components.*;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+
+import java.util.List;
 
 public class HomeTests extends BaseTest {
 
@@ -14,6 +14,9 @@ public class HomeTests extends BaseTest {
     private ContactComponent contactComponent;
     private AboutUsComponent aboutUsComponent;
     private LogInComponent logInComponent;
+    private SignUpComponent signUpComponent;
+    private CarouselComponent carouselComponent;
+    private HomePage homePage;
 
     /**
      * Les composants sont crees apres le @Before de BaseTest, quand le driver existe.
@@ -24,12 +27,10 @@ public class HomeTests extends BaseTest {
         contactComponent = new ContactComponent(driver);
         aboutUsComponent = new AboutUsComponent(driver);
         logInComponent = new LogInComponent(driver);
+        signUpComponent = new SignUpComponent(driver);
+        carouselComponent = new CarouselComponent(driver);
+        homePage = new HomePage(driver);
     }
-
-    /*@After
-    public void info() {
-        status = "passed" ? System.out.println("Test `" + methodName() + "` passed") : System.out.println("Test `" + methodName() + "` passed");
-    }*/
 
     @Test
     public void homePageHasCorrectTitle() {
@@ -95,7 +96,7 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageLogInIsOpened() {
+    public void homePageLogInModalIsOpened() {
         navbarComponent.openLoginModal();
 
         String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
@@ -108,5 +109,108 @@ public class HomeTests extends BaseTest {
         Assert.assertEquals(expectedBodyClassAttribute, actualBodyClassAttribute);
         Assert.assertEquals(expectedBodyStyleAttribute, actualBodyStyleAttribute);
         Assert.assertEquals(expectedLogInModalStyleAttribute, actualLogInModalStyleAttribute);
+    }
+
+    @Test
+    public void homePageSignUpModalIsOpened() {
+        navbarComponent.openSignUpModal();
+
+        String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
+        String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();
+        String actualSignUpModalStyleAttribute = signUpComponent.getSignUpModalAttribute();
+
+        String expectedBodyClassAttribute = "modal-open";
+        String expectedBodyStyleAttribute = "padding-right: 15px;";
+        String expectedSignUpModalStyleAttribute = "display: block;";
+
+        Assert.assertEquals(expectedBodyClassAttribute, actualBodyClassAttribute);
+        Assert.assertEquals(expectedBodyStyleAttribute, actualBodyStyleAttribute);
+        Assert.assertEquals(expectedSignUpModalStyleAttribute, actualSignUpModalStyleAttribute);
+    }
+
+    @Test
+    public void homePageCarouselNextNavigationWorks() throws InterruptedException {
+        String actualImageActivePosition = carouselComponent.getActiveSlideImageAlt();
+        String actualImageActiveSource = carouselComponent.getActiveSlideImageSrc();
+
+        String expectedImageActivePosition = "First slide";
+        String expectedImageActiveSource = "https://www.demoblaze.com/Samsung1.jpg";
+
+        Assert.assertEquals(expectedImageActivePosition, actualImageActivePosition);
+        Assert.assertEquals(expectedImageActiveSource, actualImageActiveSource);
+
+        carouselComponent.clickOnCarouselNext();
+
+        Thread.sleep(2000);
+
+        actualImageActivePosition = carouselComponent.getActiveSlideImageAlt();
+        actualImageActiveSource = carouselComponent.getActiveSlideImageSrc();
+
+        expectedImageActivePosition = "Second slide";
+        expectedImageActiveSource = "https://www.demoblaze.com/nexus1.jpg";
+
+        Assert.assertEquals(expectedImageActivePosition, actualImageActivePosition);
+        Assert.assertEquals(expectedImageActiveSource, actualImageActiveSource);
+    }
+
+    @Test
+    public void homePageCarouselPrevNavigationWorks() throws InterruptedException {
+        String actualImageActivePosition = carouselComponent.getActiveSlideImageAlt();
+        String actualImageActiveSource = carouselComponent.getActiveSlideImageSrc();
+
+        String expectedImageActivePosition = "First slide";
+        String expectedImageActiveSource = "https://www.demoblaze.com/Samsung1.jpg";
+
+        Assert.assertEquals(expectedImageActivePosition, actualImageActivePosition);
+        Assert.assertEquals(expectedImageActiveSource, actualImageActiveSource);
+
+        carouselComponent.clickCarouselPrev();
+
+        Thread.sleep(2000);
+
+        actualImageActivePosition = carouselComponent.getActiveSlideImageAlt();
+        actualImageActiveSource = carouselComponent.getActiveSlideImageSrc();
+
+        expectedImageActivePosition = "Third slide";
+        expectedImageActiveSource = "https://www.demoblaze.com/iphone1.jpg";
+
+        Assert.assertEquals(expectedImageActivePosition, actualImageActivePosition);
+        Assert.assertEquals(expectedImageActiveSource, actualImageActiveSource);
+    }
+
+    /**
+     * Verify every product card is displayed on the home page.
+     * HomePage.getAllCards() retourne une liste de CardComponent (un seul card par objet).
+     */
+    @Test
+    public void homePageAllCardsAreDisplayed() {
+        List<CardComponent> allCards = homePage.getAllCards();
+
+        Assert.assertFalse("No product cards found on the home page", allCards.isEmpty());
+        for (CardComponent card : allCards) {
+            Assert.assertTrue("Product card is not displayed", card.isDisplayed());
+            Assert.assertFalse("Product card title is empty", card.getCardProdTitle().isEmpty());
+        }
+
+        System.out.println("Cards displayed: " + allCards.size());
+    }
+
+    @Test
+    public void homePageAllCardsAreDisplayedByPagination() throws InterruptedException {
+        List<CardComponent> allCards = homePage.getAllCards();
+
+        Assert.assertFalse("No product cards found on the home page", allCards.isEmpty());
+        Assert.assertEquals(9, allCards.size());
+        System.out.println("Cards displayed: " + allCards.size());
+
+        homePage.clickOnNextPagination();
+
+        Thread.sleep(2000);
+
+        // Correction AI: La pagination reconstruit la grille : la liste précèdente est un instantane, on la relit.
+        allCards = homePage.getAllCards();
+        Assert.assertFalse("No product cards found on the home page", allCards.isEmpty());
+        Assert.assertEquals(6, allCards.size());
+        System.out.println("Cards displayed: " + allCards.size());
     }
 }
