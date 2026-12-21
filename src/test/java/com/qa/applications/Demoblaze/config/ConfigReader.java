@@ -56,14 +56,25 @@ public class ConfigReader {
      */
     public JSONObject loadJsonFile() {
         JSONParser parser = new JSONParser();
-        try (Reader reader = new FileReader(
-                "src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_products.json")) {
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_products.json")) {
             JSONArray products = (JSONArray) parser.parse(reader);
             JSONObject wrapper = new JSONObject();
             wrapper.put("products", products);
             return wrapper;
         } catch (IOException | ParseException e) {
             throw new IllegalStateException("Impossible de lire demoblaze_products.json", e);
+        }
+    }
+
+    public JSONObject loadJsonFile2() {
+        JSONParser parser = new JSONParser();
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_products_next.json")) {
+            JSONArray products = (JSONArray) parser.parse(reader);
+            JSONObject wrapper = new JSONObject();
+            wrapper.put("products", products);
+            return wrapper;
+        } catch (IOException | ParseException e) {
+            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
         }
     }
 }

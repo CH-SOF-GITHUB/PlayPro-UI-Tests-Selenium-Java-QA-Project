@@ -61,11 +61,11 @@ public class BasePage {
     protected boolean isDisplay(Object element, String label) {
         try {
             if (element instanceof WebElement webElement) {
-                System.out.println("Element `"+label+"` is displayed");
+                System.out.println("Element `" + label + "` is displayed");
                 return webElement.isDisplayed();
             }
             if (element instanceof By locator) {
-                System.out.println("Element `"+label+"` is displayed");
+                System.out.println("Element `" + label + "` is displayed");
                 return driver.findElement(locator).isDisplayed();
             }
             return false;
@@ -74,23 +74,6 @@ public class BasePage {
             return false;
         }
     }
-
-    /*protected boolean isDisplay(Object element) {
-        try {
-            boolean exist = false;
-            if(element instanceof WebElement) {
-                 exist = element.isDisplayed();
-            }
-            if(element instanceof By) {
-                exist = driver.findElement(element).isDisplayed();
-            }
-            System.out.println("Element : `" + "` is displayed");
-            return exist;
-        } catch (NoSuchElementException e) {
-            e.fillInStackTrace();
-            return false;
-        }
-    }*/
 
     /**
      * Retourne TOUS les elements correspondant au locateur.
@@ -110,8 +93,10 @@ public class BasePage {
 
     /* ---------- Helpers appliques a un element deja localise ---------- */
 
-    /** Lecture du texte dans le contexte d'un element donne (ex. : une seule carte). */
-   protected String text(WebElement root, By locator) {
+    /**
+     * Lecture du texte dans le contexte d'un element donne (ex. : une seule carte).
+     */
+    protected String text(WebElement root, By locator) {
         try {
             String value = root.findElement(locator).getText();
             System.out.println("Text `" + value + "` is getting");
@@ -122,7 +107,9 @@ public class BasePage {
         }
     }
 
-    /** Lecture d'un attribut dans le contexte d'un element donne. */
+    /**
+     * Lecture d'un attribut dans le contexte d'un element donne.
+     */
     protected String attribute(WebElement root, By locator, String attribute) {
         try {
             String value = root.findElement(locator).getAttribute(attribute);
@@ -131,6 +118,16 @@ public class BasePage {
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
             return null;
+        }
+    }
+
+    protected void click(WebElement root, By locator) {
+        try {
+            WebElement element = root.findElement(locator);
+            element.click();
+            System.out.println("`" + element.getText() + "` is clicked successfully.");
+        } catch (NoSuchElementException e) {
+            e.fillInStackTrace();
         }
     }
 }

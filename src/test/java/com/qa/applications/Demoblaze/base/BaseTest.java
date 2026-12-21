@@ -70,11 +70,16 @@ public class BaseTest {
         return config.loadJsonFile();
     }
 
+    protected JSONObject loadJsonFile2() {
+        return config.loadJsonFile2();
+    }
+
     @Before
     public void setUp() {
         driver = DriverFactory.createChromeDriver();
         Assert.assertNotNull(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(config.getImplicitWaitSeconds()));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
         driver.get(config.getBaseUrl());
         System.out.println("Demoblaze - Browser is initialized successfully ...");
     }

@@ -9,6 +9,7 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import javax.annotation.Priority;
 import java.util.List;
 
 public class HomeTests extends BaseTest {
@@ -25,6 +26,7 @@ public class HomeTests extends BaseTest {
      * Donnees produit lues depuis demoblaze_products.json.
      */
     private JSONObject demoblaze_products = loadJsonFile();
+    private JSONObject demoblaze_products_next = loadJsonFile2();
 
     /**
      * Les composants sont crees apres le @Before de BaseTest, quand le driver existe.
@@ -248,6 +250,40 @@ public class HomeTests extends BaseTest {
 
         for (int i = 0; i < expectedJsonProducts.size(); i++) {
             JSONObject productJson = (JSONObject) expectedJsonProducts.get(i);
+
+            String productJsonTitle = (String) productJson.get("title");
+            String productJsonPrice = (String) productJson.get("price");
+            String productJsonDesc = (String) productJson.get("description");
+            String prodJsonImage = "https://www.demoblaze.com/" + (String) productJson.get("imageSrc");
+
+            String actualCardTitle = allCards.get(i).getCardProdTitle();
+            String actualCardPrice = allCards.get(i).getCardProdPrice();
+            String actualCardDesc = allCards.get(i).getCardProdDesc();
+            String actualCardImage = allCards.get(i).getCardProdImageSrc();
+
+            Assert.assertEquals(productJsonTitle, actualCardTitle);
+            Assert.assertEquals(productJsonPrice, actualCardPrice);
+            Assert.assertEquals(productJsonDesc, actualCardDesc);
+            Assert.assertEquals(prodJsonImage, actualCardImage);
+        }
+    }
+
+    @Test
+    public void homePageEachCardHasCorrespondingDataNext() throws InterruptedException {
+        Thread.sleep(3000);
+
+        homePage.clickOnNextPagination();
+
+        Thread.sleep(2000);
+
+        List<CardComponent> allCards = homePage.getAllCards();
+
+        JSONArray expectedJsonProductsNext = (JSONArray) demoblaze_products_next.get("products");
+
+        Assert.assertEquals(6, allCards.size());
+
+        for (int i = 0; i < expectedJsonProductsNext.size(); i++) {
+            JSONObject productJson = (JSONObject) expectedJsonProductsNext.get(i);
 
             String productJsonTitle = (String) productJson.get("title");
             String productJsonPrice = (String) productJson.get("price");
