@@ -18,7 +18,7 @@ public class BasePage {
         try {
             WebElement element = driver.findElement(locator);
             element.click();
-            System.out.println("` " + element.getText() + " `is clicked successfully.");
+            System.out.println("`" + element.getText() + "` is clicked successfully.");
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
         }
@@ -38,7 +38,7 @@ public class BasePage {
     protected String text(By locator) {
         try {
             WebElement element = driver.findElement(locator);
-            System.out.println("Text `" + element.getText() + " ` is getting");
+            System.out.println("Text `" + element.getText() + "` is getting");
             return element.getText();
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
@@ -50,7 +50,7 @@ public class BasePage {
         try {
             WebElement element = driver.findElement(locator);
             String value = element.getAttribute(attribute);
-            System.out.println("Attribute `" + value + " ` is getting");
+            System.out.println("Attribute `" + value + "` is getting");
             return value;
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();

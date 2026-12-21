@@ -1,10 +1,14 @@
 package com.qa.applications.Demoblaze.base;
+
 import java.time.Duration;
+
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.rules.TestName;
+import org.junit.rules.TestWatcher;
+import org.junit.runner.Description;
 import org.openqa.selenium.WebDriver;
 import com.qa.applications.Demoblaze.config.ConfigReader;
 import com.qa.applications.Demoblaze.config.DriverFactory;
@@ -18,11 +22,44 @@ public class BaseTest {
     private final ConfigReader config = new ConfigReader();
     private final TakeScreenshot screenshot = new TakeScreenshot();
 
-    /** Regle JUnit 4 qui donne acces au nom du test en cours. */
+    /**
+     * Regle JUnit 4 qui donne acces au nom du test en cours.
+     */
     @Rule
     public final TestName testName = new TestName();
 
     protected WebDriver driver;
+
+    protected String status = "UNKNOWN";
+
+    @Rule
+    public TestWatcher testWatcher = new TestWatcher() {
+        @Override
+        protected void succeeded(Description description) {
+            super.succeeded(description);
+            status = "PASSED";
+            System.out.println("Test `" + description.getMethodName() + "` " + status);
+        }
+
+        @Override
+        protected void failed(Throwable e, Description description) {
+            super.failed(e, description);
+            status = "FAILED";
+            System.out.println("Test `" + description.getMethodName() + "` " + status);
+        }
+
+        @Override
+        protected void starting(Description description) {
+            super.starting(description);
+            System.out.println("Test `" + description.getMethodName() + "` is executed...");
+        }
+
+        @Override
+        protected void finished(Description description) {
+            super.finished(description);
+            System.out.println("Test `" + description.getMethodName() + "` is finished...");
+        }
+    };
 
     @Before
     public void setUp() {
@@ -33,16 +70,27 @@ public class BaseTest {
         System.out.println("Demoblaze - Browser is initialized successfully ...");
     }
 
+    /*@After
+    public void info() {
+        System.out.println("Test `" + methodName() + "` passed");
+    }*/
+
     @After
     public void tearDown() {
-        if (driver != null) {
-            screenshot.takeTestScreenshot(driver, methodName());
-            driver.quit();
-            System.out.println("Demoblaze - Browser is closed successfully ...");
+        try {
+            if (driver != null) {
+                screenshot.takeTestScreenshot(driver, methodName());
+                driver.quit();
+                System.out.println("Demoblaze - Browser is closed successfully ...");
+            }
+        } catch (Exception e) {
+            e.fillInStackTrace();
         }
     }
 
-    /** Nom de la methode de test en cours (utilisable pour les captures et le reporting). */
+    /**
+     * Nom de la methode de test en cours (utilisable pour les captures et le reporting).
+     */
     public String methodName() {
         String name = testName.getMethodName();
         return name == null ? "" : name;

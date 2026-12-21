@@ -1,10 +1,9 @@
 package com.qa.applications.Demoblaze.tests;
-
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.pages.components.AboutUsComponent;
 import com.qa.applications.Demoblaze.pages.components.ContactComponent;
+import com.qa.applications.Demoblaze.pages.components.LogInComponent;
 import com.qa.applications.Demoblaze.pages.components.NavbarComponent;
-import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -14,6 +13,7 @@ public class HomeTests extends BaseTest {
     private NavbarComponent navbarComponent;
     private ContactComponent contactComponent;
     private AboutUsComponent aboutUsComponent;
+    private LogInComponent logInComponent;
 
     /**
      * Les composants sont crees apres le @Before de BaseTest, quand le driver existe.
@@ -23,12 +23,13 @@ public class HomeTests extends BaseTest {
         navbarComponent = new NavbarComponent(driver);
         contactComponent = new ContactComponent(driver);
         aboutUsComponent = new AboutUsComponent(driver);
+        logInComponent = new LogInComponent(driver);
     }
 
-    @After
+    /*@After
     public void info() {
-        System.out.println("Test `" + methodName() + "` passed");
-    }
+        status = "passed" ? System.out.println("Test `" + methodName() + "` passed") : System.out.println("Test `" + methodName() + "` passed");
+    }*/
 
     @Test
     public void homePageHasCorrectTitle() {
@@ -78,4 +79,34 @@ public class HomeTests extends BaseTest {
         Assert.assertEquals(expectedAboutUsModalStyleAttribute, actualAboutUsModalStyleAttribute);
     }
 
+    @Test
+    public void homePageCartPageIsOpened() {
+        navbarComponent.openCart();
+
+        String actualTitle = driver.getTitle();
+        String expectedTitle = "STORE";
+        ;
+
+        String actualUrl = driver.getCurrentUrl();
+        String expectedUrl = "https://www.demoblaze.com/cart.html";
+
+        Assert.assertEquals(expectedTitle, actualTitle);
+        Assert.assertEquals(expectedUrl, actualUrl);
+    }
+
+    @Test
+    public void homePageLogInIsOpened() {
+        navbarComponent.openLoginModal();
+
+        String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
+        String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();
+        String actualLogInModalStyleAttribute = logInComponent.getLogInModalAttribute();
+        String expectedBodyClassAttribute = "modal-open";
+        String expectedBodyStyleAttribute = "padding-right: 15px;";
+        String expectedLogInModalStyleAttribute = "display: block;";
+
+        Assert.assertEquals(expectedBodyClassAttribute, actualBodyClassAttribute);
+        Assert.assertEquals(expectedBodyStyleAttribute, actualBodyStyleAttribute);
+        Assert.assertEquals(expectedLogInModalStyleAttribute, actualLogInModalStyleAttribute);
+    }
 }
