@@ -17,8 +17,9 @@ public class BasePage {
     protected void click(By locator) {
         try {
             WebElement element = driver.findElement(locator);
+            String label = element.getText();   // lu AVANT le clic : une alerte JS peut s'ouvrir aussitot
             element.click();
-            System.out.println("`" + element.getText() + "` is clicked successfully.");
+            System.out.println("`" + label + "` is clicked successfully.");
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
         }
@@ -29,7 +30,7 @@ public class BasePage {
             WebElement element = driver.findElement(locator);
             element.clear();
             element.sendKeys(text);
-            System.out.println("` " + text + " `box is entered successfully.");
+            System.out.println("` " + text + " ` InputBox is entered successfully.");
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
         }
@@ -42,7 +43,7 @@ public class BasePage {
             return element.getText();
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
-            return null;
+            return e.getMessage();
         }
     }
 
@@ -54,7 +55,7 @@ public class BasePage {
             return value;
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
-            return null;
+            return e.getMessage();
         }
     }
 
@@ -72,6 +73,33 @@ public class BasePage {
         } catch (NoSuchElementException | StaleElementReferenceException e) {
             e.fillInStackTrace();
             return false;
+        }
+    }
+
+    protected boolean alertIsPresent() {
+        try {
+            driver.switchTo().alert();
+            return true;
+        } catch (Exception e) {
+            e.fillInStackTrace();
+            return false;
+        }
+    }
+
+    public String getAlertText() {
+        try {
+            return driver.switchTo().alert().getText();
+        } catch (NoAlertPresentException e) {
+            e.fillInStackTrace();
+            return e.getMessage();
+        }
+    }
+
+    public void acceptAlert() {
+        try {
+            driver.switchTo().alert().accept();
+        } catch (NoAlertPresentException e) {
+            e.fillInStackTrace();
         }
     }
 

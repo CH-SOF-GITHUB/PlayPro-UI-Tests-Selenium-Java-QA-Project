@@ -118,4 +118,12 @@ public class ConfigReader {
             throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
         }
     }
+
+    public String loadIndexPageByUrl() {
+        String url = properties.getProperty("index.url");
+        if(url == null || url.isBlank()) {
+            throw new IllegalStateException(("Propriete 'index.url' absente de " + CONFIG_FILE));
+        }
+        return url;
+    }
 }

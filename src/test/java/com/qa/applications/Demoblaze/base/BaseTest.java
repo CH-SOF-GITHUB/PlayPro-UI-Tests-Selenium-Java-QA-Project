@@ -33,6 +33,9 @@ public class BaseTest {
 
     protected String status = "UNKNOWN";
 
+    /**
+     * Regle JUnit 4 TestWatcher
+     */
     @Rule
     public TestWatcher testWatcher = new TestWatcher() {
         @Override
@@ -86,6 +89,13 @@ public class BaseTest {
         return config.loadJsonFile5();
     }
 
+    /**
+     * Regle JUnit 4 récupère url properties
+     */
+    protected String loadIndexUrl() {
+        return config.loadIndexPageByUrl();
+    }
+
     @Before
     public void setUp() {
         driver = DriverFactory.createChromeDriver();
@@ -103,14 +113,19 @@ public class BaseTest {
 
     @After
     public void tearDown() {
-        try {
-            if (driver != null) {
+        if (driver != null) {
+            try {
                 screenshot.takeTestScreenshot(driver, methodName());
-                driver.quit();
-                System.out.println("Demoblaze - Browser is closed successfully ...");
+            } catch (Exception e) {
+                e.fillInStackTrace();
+            } finally {
+                try {
+                    driver.quit();
+                    System.out.println("Demoblaze - Browser is closed successfully ...");
+                } catch (Exception e) {
+                    System.out.println("Demoblaze - Browser could not be closed : " + e.getMessage());
+                }
             }
-        } catch (Exception e) {
-            e.fillInStackTrace();
         }
     }
 
