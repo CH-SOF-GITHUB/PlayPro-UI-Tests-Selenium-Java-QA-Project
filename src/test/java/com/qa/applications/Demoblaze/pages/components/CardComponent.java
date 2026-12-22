@@ -1,6 +1,7 @@
 package com.qa.applications.Demoblaze.pages.components;
 
 import com.qa.applications.Demoblaze.base.BasePage;
+import org.aspectj.org.eclipse.jdt.internal.compiler.parser.Parser;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -43,6 +44,13 @@ public class CardComponent extends BasePage {
 
     public String getCardProdImageSrc() {
         return attribute(card, cardProdImage, "src");
+    }
+
+    public int getCardProdId() {
+        String href =  attribute(card, cardProdTitle, "href");
+        String index =  href.substring(href.lastIndexOf("=") + 1);
+        System.out.println("Id Of Product : `" + Integer.parseInt(index) + "` is getting");
+        return Integer.parseInt(index);
     }
 
     public boolean isDisplayed() {

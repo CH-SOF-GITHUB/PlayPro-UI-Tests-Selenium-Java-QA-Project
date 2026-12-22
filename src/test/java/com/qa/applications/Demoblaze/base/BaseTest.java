@@ -74,6 +74,10 @@ public class BaseTest {
         return config.loadJsonFile2();
     }
 
+    protected JSONObject loadJsonFile3() {
+        return config.loadJsonFile3();
+    }
+
     @Before
     public void setUp() {
         driver = DriverFactory.createChromeDriver();

@@ -77,4 +77,16 @@ public class ConfigReader {
             throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
         }
     }
+
+    public JSONObject loadJsonFile3() {
+        JSONParser parser = new JSONParser();
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_phones.json")) {
+            JSONArray products = (JSONArray) parser.parse(reader);
+            JSONObject wrapper = new JSONObject();
+            wrapper.put("products", products);
+            return wrapper;
+        } catch (IOException | ParseException e) {
+            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+        }
+    }
 }

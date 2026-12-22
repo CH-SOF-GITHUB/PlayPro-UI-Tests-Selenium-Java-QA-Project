@@ -1,9 +1,11 @@
 package com.qa.applications.Demoblaze.pages;
+
 import com.qa.applications.Demoblaze.base.BasePage;
 import com.qa.applications.Demoblaze.pages.components.CardComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +18,10 @@ public class HomePage extends BasePage {
     private static final By cards = By.cssSelector("#tbodyid .card");
     private static final By NextBtnPagination = By.cssSelector(".pagination #next2");
     private static final By PrevBtnPagination = By.cssSelector(".pagination #prev2");
+
+    private static final By Categories_Phones = By.partialLinkText("Phones");
+    private static final By Categories_Laptops = By.partialLinkText("Laptops");
+    private static final By Categories_Monitors = By.partialLinkText("Monitors");
 
     public HomePage(WebDriver driver) {
         super(driver);
@@ -40,5 +46,17 @@ public class HomePage extends BasePage {
 
     public void clickOnPrevPagination() {
         click(PrevBtnPagination);
+    }
+
+    public void clickCategoriesPhones() {
+        click(Categories_Phones);
+    }
+
+    public void clickCategoriesLaptops() {
+        click(Categories_Laptops);
+    }
+
+    public void clickCategoriesMonitors() {
+        click(Categories_Monitors);
     }
 }
