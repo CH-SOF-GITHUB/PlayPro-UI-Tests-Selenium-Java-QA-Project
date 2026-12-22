@@ -89,4 +89,28 @@ public class ConfigReader {
             throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
         }
     }
+
+    public JSONObject loadJsonFile4() {
+        JSONParser parser = new JSONParser();
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_laptops.json")) {
+            JSONArray products = (JSONArray) parser.parse(reader);
+            JSONObject wrapper = new JSONObject();
+            wrapper.put("products", products);
+            return wrapper;
+        } catch (IOException | ParseException e) {
+            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+        }
+    }
+
+    public JSONObject loadJsonFile5() {
+        JSONParser parser = new JSONParser();
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_monitors.json")) {
+            JSONArray products = (JSONArray) parser.parse(reader);
+            JSONObject wrapper = new JSONObject();
+            wrapper.put("products", products);
+            return wrapper;
+        } catch (IOException | ParseException e) {
+            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+        }
+    }
 }

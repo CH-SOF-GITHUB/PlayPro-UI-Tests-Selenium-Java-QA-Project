@@ -24,7 +24,7 @@
     "priceNumeric": 700,
     "imageSrc": "imgs/macbook_air.jpg",
     "productUrl": "prod.html?idp_=11",
-    "description": "1.6GHz dual-core Intel Core i5 (Turbo Boost up to 2.7GHz) with 3MB shared L3 cache 8GB of 1600MHz LPDDR3 onboard memory (Configurable up to 8GB) 128GB PCIe-based flash storage."
+    "description": "1.6GHz dual-core Intel Core i5 (Turbo Boost up to 2.7GHz) with 3MB shared L3 cache Configurable to 2.2GHz dual-core Intel Core i7 (Turbo Boost up to 3.2GHz) with 4MB shared L3 cache."
   },
   {
     "id": 12,
@@ -33,7 +33,7 @@
     "priceNumeric": 700,
     "imageSrc": "imgs/dell.jpg",
     "productUrl": "prod.html?idp_=12",
-    "description": "6th Generation Intel Core i7-6500U Dual-Core Processor 2.5 GHz (max boost speed up to 3.1GHz) 4MB L3 Cache 8GB DDR3L 1600 MHz Memory 1TB 5400 RPM HDD 15.6-inch FHD (1920 x 1080) Truelife LED-Backlit Display."
+    "description": "6th Generation Intel Core i7-6500U Dual-Core Processor 2.5 GHz (max boost speed up to 3.1GHz) 4MB L3 Cache, 8GB DDR4 1600 MHz, 1TB 5400 RPM HDD15.6 in Full HD LED-backlit touchscreen with Truelife (1920 x 1080), 10-finger multi-touch support, Intel HD Graphics 520 with shared graphics memory"
   },
   {
     "id": 13,
@@ -42,7 +42,7 @@
     "priceNumeric": 700,
     "imageSrc": "imgs/dell.jpg",
     "productUrl": "prod.html?idp_=13",
-    "description": "7th Gen Intel Core i7-7500U mobile processor 2.70 GHz with Turbo Boost Technology up to 3.50 GHz, Intel HD Graphics 620 15.6 inch Full HD IPS TrueLife LED-backlit touchscreen (1920 x 1080), 10-finger multi-touch support, 360° flip-and-fold design."
+    "description": "7th Gen Intel Core i7-7500U mobile processor 2.70 GHz with Turbo Boost Technology up to 3.50 GHz, Intel HD Graphics 62015.6 inch Full HD IPS TrueLife LED-backlit touchscreen (1920 x 1080), 10-finger multi-touch support, 360° flip-and-fold design,8GB DDR4 2400 MHz Memory, 1TB 5400 RPM HDD, No optical drive, 3 in 1 card reader (SD SDHC SDXC)"
   },
   {
     "id": 15,
@@ -51,6 +51,6 @@
     "priceNumeric": 1100,
     "imageSrc": "imgs/macbook_air.jpg",
     "productUrl": "prod.html?idp_=15",
-    "description": "Apple has introduced three new versions of its MacBook Pro line, including a 13-inch and 15-inch model with the Touch Bar, a thin, multi-touch strip display that sits above the keyboard in place of the function keys."
+    "description": "Apple has introduced three new versions of its MacBook Pro line, including a 13-inch and 15-inch model with the Touch Bar, a thin, multi-touch strip display that sits above the MacBook Pro's keyboard."
   }
 ]
