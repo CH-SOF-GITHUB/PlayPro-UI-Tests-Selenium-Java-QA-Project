@@ -9,6 +9,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 /**
@@ -68,7 +71,8 @@ public class ConfigReader {
 
     public JSONObject loadJsonFile2() {
         JSONParser parser = new JSONParser();
-        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_products_next.json")) {
+        //         try (Reader reader = Files.newBufferedReader(Path.of("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_laptops.json"), StandardCharsets.UTF_8)) {
+        try (Reader reader = Files.newBufferedReader(Path.of("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_products_next.json"), StandardCharsets.UTF_8)) {
             JSONArray products = (JSONArray) parser.parse(reader);
             JSONObject wrapper = new JSONObject();
             wrapper.put("products", products);
@@ -90,9 +94,10 @@ public class ConfigReader {
         }
     }
 
+    // Méthode générique propre pour tous vos fichiers JSON en UTF-8 :
     public JSONObject loadJsonFile4() {
         JSONParser parser = new JSONParser();
-        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_laptops.json")) {
+        try (Reader reader = Files.newBufferedReader(Path.of("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_laptops.json"), StandardCharsets.UTF_8)) {
             JSONArray products = (JSONArray) parser.parse(reader);
             JSONObject wrapper = new JSONObject();
             wrapper.put("products", products);

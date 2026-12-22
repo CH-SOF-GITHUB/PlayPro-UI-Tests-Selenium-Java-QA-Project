@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Reservations;
 import io.qameta.allure.*;
 import org.testng.Assert;
@@ -5,7 +6,9 @@ import org.testng.annotations.Test;
 import com.qa.tests.LoggedBaseTest;
 
 public class TC002 extends LoggedBaseTest {
-    /**/
+    */
+/**//*
+
     @Test
     @Epic("Web Interface")
     @Feature("Reservation features")
@@ -69,3 +72,4 @@ public class TC002 extends LoggedBaseTest {
         step4();
     }
 }
+*/

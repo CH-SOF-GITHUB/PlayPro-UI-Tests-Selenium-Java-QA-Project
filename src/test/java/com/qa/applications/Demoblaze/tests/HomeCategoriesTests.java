@@ -7,6 +7,7 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.List;
@@ -37,6 +38,11 @@ public class HomeCategoriesTests extends BaseTest {
     /**
      * Les Méthodes de tests
      */
+
+    @Ignore("Bug #123 en cours de correction")
+    public void exampleOfTestIgnored() {
+        System.out.println("Test Failed");
+    }
 
     @Test
     public void homePage_CategoriesPhones() throws InterruptedException {

@@ -1,7 +1,6 @@
 package com.qa.applications.Demoblaze.pages.components;
 
 import com.qa.applications.Demoblaze.base.BasePage;
-import org.aspectj.org.eclipse.jdt.internal.compiler.parser.Parser;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;

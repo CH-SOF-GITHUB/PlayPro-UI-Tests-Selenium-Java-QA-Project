@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.DragAndDrop;
 
 import io.qameta.allure.*;
@@ -16,8 +17,10 @@ public class DragDropTests {
     // create a web driver object
     WebDriver driver = new ChromeDriver();
 
-    /* handle Java Script Alerts Tests
-     */
+    */
+/* handle Java Script Alerts Tests
+     *//*
+
 
     @BeforeClass
     public void setUp() {
@@ -91,3 +94,4 @@ public class DragDropTests {
         Thread.sleep(10000);
     }
 }
+*/

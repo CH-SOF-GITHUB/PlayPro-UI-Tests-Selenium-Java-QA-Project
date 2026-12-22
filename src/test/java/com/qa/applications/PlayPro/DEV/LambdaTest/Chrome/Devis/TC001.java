@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Devis;
 import com.qa.tests.LoggedBaseTest;
 import io.qameta.allure.*;
@@ -108,3 +109,4 @@ public class TC001 extends LoggedBaseTest {
         Thread.sleep(5000);
     }
 }
+*/

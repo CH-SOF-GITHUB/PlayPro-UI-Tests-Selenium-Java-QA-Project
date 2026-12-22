@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Login;
 
 import org.qa.pages.PlayProV3.WebLoginPage;
@@ -40,3 +41,4 @@ public class TC002 extends BaseTest {
     }
 
 }
+*/

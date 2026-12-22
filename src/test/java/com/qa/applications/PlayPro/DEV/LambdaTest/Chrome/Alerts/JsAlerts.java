@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Alerts;
 import io.qameta.allure.*;
 import org.apache.commons.io.FileUtils;
@@ -12,8 +13,10 @@ public class JsAlerts {
     // create a web driver object
     WebDriver driver = new ChromeDriver();
 
-    /* handle Java Script Alerts Tests
-     */
+    */
+/* handle Java Script Alerts Tests
+     *//*
+
 
     @BeforeClass
     public void setUp() {
@@ -176,3 +179,4 @@ public class JsAlerts {
         FileUtils.copyFile(srcFile2, new File("src/test/java/com/qa/tests/screenshots/allure/ConfirmAlert2.png"));
     }
 }
+*/

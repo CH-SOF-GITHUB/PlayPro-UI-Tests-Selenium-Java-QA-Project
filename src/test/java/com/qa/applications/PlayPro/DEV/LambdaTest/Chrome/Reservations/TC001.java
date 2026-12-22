@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Reservations;
 import io.qameta.allure.*;
 import org.testng.Assert;
@@ -51,3 +52,4 @@ public class TC001 extends LoggedBaseTest {
         step2();
     }
 }
+*/

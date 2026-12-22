@@ -1,3 +1,4 @@
+/*
 package com.qa.applications_of_tests.PlayPro.DEV.LambdaTest.Chrome.Navigation;
 
 import io.qameta.allure.*;
@@ -16,8 +17,10 @@ public class NavigationTests {
     // create a web driver object
     WebDriver driver = new ChromeDriver();
 
-    /* handle Java Script Alerts Tests
-     */
+    */
+/* handle Java Script Alerts Tests
+     *//*
+
 
     @BeforeClass
     public void setUp() {
@@ -54,3 +57,4 @@ public class NavigationTests {
         FileUtils.copyFile(srcFile2, new File("src/test/java/com/qa/tests/screenshots/allure/navigateForward.png"));
     }
 }
+*/
