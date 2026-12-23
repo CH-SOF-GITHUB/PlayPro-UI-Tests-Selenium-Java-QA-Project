@@ -44,6 +44,20 @@ public class LoginTests extends BaseTest {
     }
 
     @Test
+    public void closeLoginForm() throws InterruptedException {
+        navbarComponent.openLoginModal();
+
+        Thread.sleep(2000);
+
+        logInComponent.clickCloseLogInModal();
+
+        boolean isClosed = logInComponent.isLoginModalClosed();
+        Assert.assertTrue(isClosed);
+
+        System.out.println("Log-In Modal is closed successfully");
+    }
+
+    @Test
     public void FillLoginFormToConnect() {
         navbarComponent.openLoginModal();
 
@@ -78,7 +92,5 @@ public class LoginTests extends BaseTest {
         boolean logout = indexPage.LogoutLinkIsDisplayed();
         Assert.assertTrue(logout);
     }
-
-
 
 }

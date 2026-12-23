@@ -34,6 +34,28 @@ public class ErrorLoginTests extends BaseTest {
      * Les Méthodes de tests
      */
     @Test
+    public void loginWithEmptyPassword() throws InterruptedException {
+        navbarComponent.openLoginModal();
+
+        System.out.println("Log-In Modal is opened successfully");
+
+        logInComponent.enterLogInModelUsername("");
+
+        logInComponent.enterLogInModalPwd("Admin123!");
+
+        logInComponent.clickSignInModalBtn();
+
+        Thread.sleep(5000);
+
+        boolean loginFormErrorMsg = logInComponent.getAlertText().equals("Please fill out Username and Password.");
+        Assert.assertTrue(loginFormErrorMsg);
+
+        System.out.println("Message `Please fill out Username and Password.` in Alert is displayed successfully");
+
+        logInComponent.acceptAlert();
+    }
+
+    @Test
     public void loginWithEmptyUsername() throws InterruptedException {
         navbarComponent.openLoginModal();
 
@@ -47,10 +69,11 @@ public class ErrorLoginTests extends BaseTest {
 
         Thread.sleep(5000);
 
-        boolean loginFormErrorMsg = logInComponent.getAlertText().equals("Please fill out Username and Password.");
-        Assert.assertTrue(loginFormErrorMsg);
+        boolean loginAlertErrorMsg = logInComponent.getAlertText().equals("Please fill out Username and Password.");
+        Assert.assertTrue(loginAlertErrorMsg);
+
+        System.out.println("Message `Please fill out Username and Password.` in Alert is displayed successfully");
 
         logInComponent.acceptAlert();
     }
-
 }
