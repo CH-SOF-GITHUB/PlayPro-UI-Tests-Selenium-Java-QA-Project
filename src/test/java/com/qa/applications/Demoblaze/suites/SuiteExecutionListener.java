@@ -1,6 +1,8 @@
 package com.qa.applications.Demoblaze.suites;
 
+import com.qa.utilities.ExcelReportManager;
 import org.junit.runner.Description;
+import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
@@ -50,5 +52,11 @@ public class SuiteExecutionListener extends RunListener {
         System.out.println("=================================================================");
         System.out.flush();
         super.testIgnored(description);
+    }
+
+    @Override
+    public void testRunFinished(Result result) throws Exception {
+        ExcelReportManager.generateExcelReport();
+        super.testRunFinished(result);
     }
 }

@@ -10,7 +10,6 @@ public class IndexPage extends BasePage {
     private static final By WELCOME_USERNAME = By.partialLinkText("Welcome chaker");
     private static final By LOGOUT_LINK = By.partialLinkText("Log out");
 
-
     public IndexPage(WebDriver driver) {
         super(driver);
     }

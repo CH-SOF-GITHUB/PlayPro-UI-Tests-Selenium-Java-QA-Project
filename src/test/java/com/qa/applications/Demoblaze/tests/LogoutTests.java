@@ -4,6 +4,7 @@ import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.pages.IndexPage;
 import com.qa.applications.Demoblaze.pages.components.LogInComponent;
 import com.qa.applications.Demoblaze.pages.components.NavbarComponent;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -56,5 +57,41 @@ public class LogoutTests extends BaseTest {
         navbarComponent.logInLinkIsDisplayed();
 
         navbarComponent.signUpLinkIsDisplayed();
+    }
+
+    @Test
+    public void logoutAndNavigateToCorrectURL() throws InterruptedException {
+        // Log in to system
+        navbarComponent.openLoginModal();
+
+        System.out.println("Log-In Modal is opened successfully");
+
+        logInComponent.enterLogInModelUsername("chaker");
+
+        logInComponent.enterLogInModalPwd("Admin123!");
+
+        logInComponent.clickSignInModalBtn();
+
+        System.out.println("User is logged in successfully");
+
+        Thread.sleep(3000);
+
+        // Log out from the system
+        indexPage.LogoutLinkIsDisplayed();
+
+        indexPage.WelcomeUserIsDisplayed();
+
+        indexPage.clickLogoutLink();
+
+        navbarComponent.logInLinkIsDisplayed();
+
+        navbarComponent.signUpLinkIsDisplayed();
+
+        // Should access to index URL after Logout
+        String expectedURL = "https://www.demoblaze.com/index.html";
+        String actualURL = driver.getCurrentUrl();
+        Assert.assertNotNull(actualURL);
+        boolean isLogoutUrl = actualURL.equals(expectedURL);
+        Assert.assertTrue(isLogoutUrl);
     }
 }

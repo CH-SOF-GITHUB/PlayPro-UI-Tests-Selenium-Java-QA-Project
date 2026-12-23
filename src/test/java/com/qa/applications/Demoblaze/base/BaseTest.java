@@ -2,6 +2,7 @@ package com.qa.applications.Demoblaze.base;
 
 import java.time.Duration;
 
+import com.qa.utilities.ExcelReportManager;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -34,6 +35,13 @@ public class BaseTest {
     protected String status = "UNKNOWN";
 
     /**
+     * pour brancher ExcelReportManager, on calcule la durée du test
+     */
+    private long testStartTime;
+    private String errorMessage = null;
+    private String lastScreenshotPath = null;
+
+    /**
      * Regle JUnit 4 TestWatcher
      */
     @Rule
@@ -50,18 +58,32 @@ public class BaseTest {
             super.failed(e, description);
             status = "FAILED";
             System.out.println("Test `" + description.getMethodName() + "` " + status);
+            errorMessage = e.getMessage();
         }
 
         @Override
         protected void starting(Description description) {
             super.starting(description);
             System.out.println("//\\Test `" + description.getMethodName() + "` is executed...//\\");
+
+            testStartTime = System.currentTimeMillis();
+            errorMessage = null;
+            lastScreenshotPath = null;
         }
 
         @Override
         protected void finished(Description description) {
             System.out.println("//\\Test `" + description.getMethodName() + "` is finished...//\\\n");
             super.finished(description);
+            long duration = System.currentTimeMillis() - testStartTime;
+            ExcelReportManager.addResult(
+                    description.getTestClass().getSimpleName(),
+                    description.getMethodName(),
+                    status,
+                    duration,
+                    errorMessage,
+                    lastScreenshotPath
+                    );
         }
     };
 
@@ -115,15 +137,17 @@ public class BaseTest {
     public void tearDown() {
         if (driver != null) {
             try {
-                screenshot.takeTestScreenshot(driver, methodName());
+                lastScreenshotPath = screenshot.takeTestScreenshot(driver, methodName());
             } catch (Exception e) {
-                e.fillInStackTrace();
+                e.printStackTrace();
             } finally {
                 try {
                     driver.quit();
                     System.out.println("Demoblaze - Browser is closed successfully ...");
                 } catch (Exception e) {
                     System.out.println("Demoblaze - Browser could not be closed : " + e.getMessage());
+                } finally {
+                    driver = null;
                 }
             }
         }
