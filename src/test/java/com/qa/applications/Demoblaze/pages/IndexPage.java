@@ -23,4 +23,8 @@ public class IndexPage extends BasePage {
     public boolean LogoutLinkIsDisplayed() {
         return isDisplay(LOGOUT_LINK, "Log out Link");
     }
+
+    public void clickLogoutLink() {
+        click(LOGOUT_LINK);
+    }
 }

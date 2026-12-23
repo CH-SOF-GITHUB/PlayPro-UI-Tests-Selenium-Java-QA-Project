@@ -65,4 +65,12 @@ public class NavbarComponent extends BasePage {
     public String getBodyModalStyleAttribute() {
         return attribute(BODY_MODAL, "style");
     }
+
+    public boolean logInLinkIsDisplayed() {
+        return isDisplay(LOGIN_LINK, "Log in Link in NavBar");
+    }
+
+    public boolean signUpLinkIsDisplayed() {
+        return isDisplay(SIGNUP_LINK, "Sign up Link in NavBar");
+    }
 }
