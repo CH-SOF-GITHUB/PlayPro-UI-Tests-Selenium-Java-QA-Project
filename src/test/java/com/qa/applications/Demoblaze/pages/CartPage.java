@@ -24,6 +24,11 @@ public class CartPage extends BasePage {
     private static final By cartProductTitle = By.cssSelector("td:nth-child(2)");
     private static final By cartTotalAmount = By.cssSelector("#totalp");
 
+    private static final By placeOrderBtn = By.xpath("//button[text()='Place Order']");
+    private static final By orderModal = By.id("orderModal");
+    private static final By orderModalCoseBtn = By.cssSelector("#orderModal .modal-footer button.btn-secondary");
+    private static final By orderModalPurchaseBtn = By.xpath("//button[text='Purchase']");
+
     public CartPage(WebDriver driver) {
         super(driver);
     }
@@ -100,4 +105,21 @@ public class CartPage extends BasePage {
     public String getCartTotalAmount() {
         return text(cartTotalAmount);
     }
+
+    public void clickPlaceOrderBtn() {
+        click(placeOrderBtn);
+    }
+
+    public String getAttributeOrderModal() {
+        return attribute(orderModal, "style");
+    }
+
+    public void clickOrderModalCloseBtn() {
+        click(orderModalCoseBtn);
+    }
+
+    public void clickOrderModalPurchaseBtn() {
+        click(orderModalPurchaseBtn);
+    }
+
 }

@@ -15,7 +15,7 @@ import org.junit.runners.Suite;
         //HomeCategoriesTests.class,
         //ParmLoginTests.class
         //AddNewProductTests.class
-        LogoutTests.class,
+        //LogoutTests.class,
         CartTests.class
 })
 public class SmokeTestSuite {

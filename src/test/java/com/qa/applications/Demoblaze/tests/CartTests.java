@@ -1,5 +1,4 @@
 package com.qa.applications.Demoblaze.tests;
-
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.base.TestInfo;
 import com.qa.applications.Demoblaze.pages.CartPage;
@@ -7,7 +6,6 @@ import com.qa.applications.Demoblaze.pages.DetailsCardPage;
 import com.qa.applications.Demoblaze.pages.IndexPage;
 import com.qa.applications.Demoblaze.pages.components.LogInComponent;
 import com.qa.applications.Demoblaze.pages.components.NavbarComponent;
-import com.sun.jna.platform.win32.WinBase;
 import org.junit.Before;
 import org.junit.Test;
 import org.testng.Assert;
@@ -184,4 +182,67 @@ public class CartTests extends BaseTest {
         }
         Assert.assertEquals(cartPage.getCartTotalAmount(), String.valueOf(expectedTotal));
     }
+
+    @Test
+    public void openPlaceOrderInCart() throws InterruptedException {
+        // Log in to system
+        navbarComponent.openLoginModal();
+        System.out.println("Log-In Modal is opened successfully");
+        logInComponent.enterLogInModelUsername("chaker");
+        logInComponent.enterLogInModalPwd("Admin123!");
+        logInComponent.clickSignInModalBtn();
+        System.out.println("User is logged in successfully");
+
+        Thread.sleep(3000);
+
+        navbarComponent.openCart();
+
+        Thread.sleep(1000);
+
+        // Click on Place Order button
+        cartPage.clickPlaceOrderBtn();
+
+        Thread.sleep(1000);
+
+        String actualStyleOrderModal = cartPage.getAttributeOrderModal();
+        String expectedStyleOrderModal = "display: block;";
+        Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
+    }
+
+    @Test
+    public void closePlaceOrderInCart() throws InterruptedException {
+        // Log in to system
+        navbarComponent.openLoginModal();
+        System.out.println("Log-In Modal is opened successfully");
+        logInComponent.enterLogInModelUsername("chaker");
+        logInComponent.enterLogInModalPwd("Admin123!");
+        logInComponent.clickSignInModalBtn();
+        System.out.println("User is logged in successfully");
+
+        Thread.sleep(3000);
+
+        navbarComponent.openCart();
+
+        Thread.sleep(1000);
+
+        // Click on Place Order button
+        cartPage.clickPlaceOrderBtn();
+
+        Thread.sleep(1000);
+
+        String actualStyleOrderModal = cartPage.getAttributeOrderModal();
+        String expectedStyleOrderModal = "display: block;";
+        Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
+
+        // Close the modal
+        Thread.sleep(1000);
+        cartPage.clickOrderModalCloseBtn();
+
+        Thread.sleep(1000);
+        actualStyleOrderModal = cartPage.getAttributeOrderModal();
+        expectedStyleOrderModal = "display: none;";
+        Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
+    }
+
+
 }
