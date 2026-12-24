@@ -1,7 +1,10 @@
 package com.qa.applications.Demoblaze.base;
 
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.Collections;
 import java.util.List;
 
@@ -99,6 +102,33 @@ public class BasePage {
         try {
             driver.switchTo().alert().accept();
         } catch (NoAlertPresentException e) {
+            e.fillInStackTrace();
+        }
+    }
+
+    /**
+     * Attend l'ouverture de l'alerte JS (ex. "Product added." apres un ajout au panier).
+     */
+    public String waitForAlertText() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.alertIsPresent());
+        return getAlertText();
+    }
+
+    public void forwardPage() {
+        try {
+            driver.navigate().forward();
+            System.out.println("Pressing the browser’s forward button ! ");
+        } catch (Exception e) {
+            e.fillInStackTrace();
+        }
+    }
+
+    public void backPage() {
+        try {
+            driver.navigate().back();
+            System.out.println("Pressing the browser’s back button ! ");
+        } catch (Exception e) {
             e.fillInStackTrace();
         }
     }

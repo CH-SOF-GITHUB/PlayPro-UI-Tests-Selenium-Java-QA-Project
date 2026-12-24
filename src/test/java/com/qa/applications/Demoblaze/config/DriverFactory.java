@@ -4,6 +4,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -23,9 +24,11 @@ public class DriverFactory {
     public static WebDriver createChromeDriver() {
         try {
             WebDriverManager.chromedriver().setup();
-            WebDriver driver = new ChromeDriver();
+            ChromeOptions chromeOptions = new ChromeOptions();
+            chromeOptions.addArguments("--incognito");
+            WebDriver driver = new ChromeDriver(chromeOptions);
             driver.manage().window().maximize();
-            System.out.println("Demoblaze - Chrome Web Driver is created successfully...");
+            System.out.println("Demoblaze - Chrome Web Driver (Incognito) is created successfully...");
             return driver;
         } catch (WebDriverException e) {
             e.fillInStackTrace();

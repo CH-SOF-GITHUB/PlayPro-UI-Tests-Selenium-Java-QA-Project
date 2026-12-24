@@ -3,11 +3,15 @@ package com.qa.applications.Demoblaze.pages;
 import com.qa.applications.Demoblaze.base.BasePage;
 import com.qa.applications.Demoblaze.pages.components.CardComponent;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class IndexPage extends BasePage {
 
@@ -33,6 +37,57 @@ public class IndexPage extends BasePage {
             allCards.add(new CardComponent(driver, cardElement));
         }
         return allCards;
+    }
+
+    /**
+     * Attend que la grille produits soit (re)chargee apres une navigation.
+     * Indispensable : les WebElement des CardComponent precedents deviennent stale.
+     */
+    public void waitForCardsCount(int expectedCount) {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.numberOfElementsToBe(cards, expectedCount));
+    }
+
+    /**
+     * Attend la fin du reload apres connexion (lien "Welcome chaker" visible).
+     */
+    /*public void waitForLoggedInUser() {
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOfElementLocated(WELCOME_USERNAME));
+    }*/
+
+    /**
+     * Relit les cards a chaque appel : evite toute reference stale apres un back().
+     */
+    public CardComponent getCardByTitle(String title) {
+        for (CardComponent card : getAllCards()) {
+            String cardTitle = card.getCardProdTitle();
+            if (cardTitle != null && title.equals(cardTitle.trim())) {
+                return card;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Clique sur la carte du titre donne en relisant le DOM si un element devient stale.
+     * Retourne false si le titre est introuvable apres les tentatives.
+     */
+    public boolean clickCardByTitle(String title) {
+        for (int attempt = 0; attempt < 5; attempt++) {
+            waitForCardsCount(9);
+            CardComponent card = getCardByTitle(title);
+            if (card == null) {
+                return false;
+            }
+            try {
+                card.clickCardProd();
+                return true;
+            } catch (StaleElementReferenceException e) {
+                System.out.println("Carte `" + title + "` stale, relecture (essai " + (attempt + 1) + ")");
+            }
+        }
+        return false;
     }
 
     // Méthodes de classes page object

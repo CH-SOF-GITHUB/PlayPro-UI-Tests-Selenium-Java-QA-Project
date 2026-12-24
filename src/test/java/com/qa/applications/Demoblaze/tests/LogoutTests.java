@@ -32,8 +32,6 @@ public class LogoutTests extends BaseTest {
      * Les Méthodes de tests
      */
     @TestInfo(
-            application = "Demoblaze",
-            testType = "Fonctionnel",
             description = "Vérifie la déconnexion depuis la navbar",
             steps = "1. Se connecter | 2. Cliquer Log out | 3. Vérifier les liens Log in / Sign up"
     )
@@ -67,6 +65,10 @@ public class LogoutTests extends BaseTest {
     }
 
     @Test
+    @TestInfo(
+            description = "Vérifie que la déconnexion redirige vers l'URL de l'index",
+            steps = "1. Se connecter | 2. Vérifier Logout et Welcome chaker | 3. Cliquer Log out | 4. Vérifier les liens Log in / Sign up | 5. Vérifier que l'URL courante est https://www.demoblaze.com/index.html"
+    )
     public void logoutAndNavigateToCorrectURL() throws InterruptedException {
         // Log in to system
         navbarComponent.openLoginModal();
