@@ -2,15 +2,19 @@ package com.qa.applications.Demoblaze.suites;
 // Suite JUnit 4 (@RunWith(Suite.class)) pour lancer les tests critiques
 
 
-import com.qa.applications.Demoblaze.tests.HomeCategoriesTests;
-import com.qa.applications.Demoblaze.tests.HomeTests;
+import com.qa.applications.Demoblaze.tests.*;
 import org.junit.runner.RunWith;
 import org.junit.runners.Suite;
 
 @RunWith(CustomSuiteRunner.class)
 @Suite.SuiteClasses({
-        HomeTests.class,
-        HomeCategoriesTests.class
+        //LogoutTests.class,
+        //ErrorLoginTests.class,
+        //LoginTests.class,
+        //HomeTests.class,
+        //HomeCategoriesTests.class,
+        //ParmLoginTests.class
+        AddNewProductTests.class
 })
 public class SmokeTestSuite {
 

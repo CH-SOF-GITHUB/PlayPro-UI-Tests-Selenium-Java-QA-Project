@@ -76,7 +76,18 @@ public class BaseTest {
             System.out.println("//\\Test `" + description.getMethodName() + "` is finished...//\\\n");
             super.finished(description);
             long duration = System.currentTimeMillis() - testStartTime;
+
+            TestInfo info = description.getAnnotation(TestInfo.class);
+            String application = info != null ? info.application() : "Demoblaze";
+            String testType = info != null ? info.testType() : "Fonctionnel";
+            String testDescription = info != null ? info.description() : "";
+            String testSteps = info != null ? info.steps() : "";
+
             ExcelReportManager.addResult(
+                    application,
+                    testType,
+                    testDescription,
+                    testSteps,
                     description.getTestClass().getSimpleName(),
                     description.getMethodName(),
                     status,

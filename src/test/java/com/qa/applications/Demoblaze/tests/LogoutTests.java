@@ -1,6 +1,7 @@
 package com.qa.applications.Demoblaze.tests;
 
 import com.qa.applications.Demoblaze.base.BaseTest;
+import com.qa.applications.Demoblaze.base.TestInfo;
 import com.qa.applications.Demoblaze.pages.IndexPage;
 import com.qa.applications.Demoblaze.pages.components.LogInComponent;
 import com.qa.applications.Demoblaze.pages.components.NavbarComponent;
@@ -30,6 +31,12 @@ public class LogoutTests extends BaseTest {
     /**
      * Les Méthodes de tests
      */
+    @TestInfo(
+            application = "Demoblaze",
+            testType = "Fonctionnel",
+            description = "Vérifie la déconnexion depuis la navbar",
+            steps = "1. Se connecter | 2. Cliquer Log out | 3. Vérifier les liens Log in / Sign up"
+    )
     @Test
     public void simpleLogoutFromSystem() throws InterruptedException {
         // Log in to system
