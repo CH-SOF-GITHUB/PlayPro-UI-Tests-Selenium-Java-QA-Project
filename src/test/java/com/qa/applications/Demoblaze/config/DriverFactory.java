@@ -26,8 +26,20 @@ public class DriverFactory {
             WebDriverManager.chromedriver().setup();
             ChromeOptions chromeOptions = new ChromeOptions();
             chromeOptions.addArguments("--incognito");
+
+            // Active le mode headless si -Dheadless=true est passé en ligne de commande
+            if ("true".equalsIgnoreCase(System.getProperty("headless"))) {
+                chromeOptions.addArguments("--headless=new");
+                chromeOptions.addArguments("--window-size=1920,1080");
+                chromeOptions.addArguments("--disable-gpu");
+                chromeOptions.addArguments("--no-sandbox");
+                chromeOptions.addArguments("--disable-dev-shm-usage");
+            }
+
             WebDriver driver = new ChromeDriver(chromeOptions);
-            driver.manage().window().maximize();
+            if (!"true".equalsIgnoreCase(System.getProperty("headless"))) {
+                driver.manage().window().maximize();
+            }
             System.out.println("Demoblaze - Chrome Web Driver (Incognito) is created successfully...");
             return driver;
         } catch (WebDriverException e) {
