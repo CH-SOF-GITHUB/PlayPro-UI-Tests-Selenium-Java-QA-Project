@@ -1,7 +1,9 @@
 package com.qa.applications.Demoblaze.pages;
 
 import com.qa.applications.Demoblaze.base.BasePage;
+import org.junit.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,6 +11,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.*;
+
+import static org.apache.commons.lang3.ThreadUtils.sleepQuietly;
 
 public class CartPage extends BasePage {
 
@@ -65,40 +69,6 @@ public class CartPage extends BasePage {
         }
     }
 
-    /*public void waitForCartItemsCount(int expectedCount) {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.numberOfElementsToBe(cartProductSuccess, expectedCount));
-    }*/
-
-   /* public void waitForCartItemsCountAtLeast(int expectedCount) {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.numberOfElementsToBeMoreThan(cartProductSuccess, expectedCount - 1));
-    }*/
-
-    /**
-     * Attend que les produits attendus soient affiches et que le chargement asynchrone
-     * du panier soit termine (nombre de lignes et total stables sur deux sondages).
-     */
-    /*public void waitForCartLoaded(String... expectedTitles) {
-        final int[] lastRows = {-1};
-        final String[] lastTotal = {null};
-        new WebDriverWait(driver, Duration.ofSeconds(20))
-                .pollingEvery(Duration.ofMillis(300))
-                .until(d -> {
-                    List<String> titles = getCartProductTitles();
-                    if (!titles.containsAll(Arrays.asList(expectedTitles))) {
-                        return false;
-                    }
-                    int rows = titles.size();
-                    String total = text(cartTotalAmount);
-                    if (rows != lastRows[0] || !Objects.equals(total, lastTotal[0])) {
-                        lastRows[0] = rows;
-                        lastTotal[0] = total;
-                        return false;
-                    }
-                    return true;
-                });
-    }*/
     public List<String> getCartProductTitles() {
         List<String> titles = new ArrayList<>();
         for (WebElement row : allProductsInCart()) {
@@ -182,33 +152,64 @@ public class CartPage extends BasePage {
         }
         return fields;
     }
-    /*private String sweetAlertField(String label) {
-        String details = text(sweetAlertDetails);
-        for (String line : details.split("\\R")) {
-            if (line.startsWith(label + ":")) {
-                return line.substring(label.length() + 1).trim();
+
+    /**
+     * Attend le chargement de base de la page Cart (URL cart.html, tableau et lien "Welcome" visibles).
+     * À utiliser lorsque le panier est vide ou sans attente spécifique d'articles.
+     */
+    public void waitUntilCartPageLoad() throws InterruptedException {
+        long timeoutMs = 3_000L;
+        long deadline = System.currentTimeMillis() + timeoutMs;
+
+        while (System.currentTimeMillis() < deadline) {
+            try {
+                String url = driver.getCurrentUrl();
+                boolean urlOk = url != null && url.contains("cart.html");
+                boolean placeOrderVisible = !driver.findElements(By.cssSelector("button[data-target='#orderModal']")).isEmpty()
+                        && driver.findElement(By.cssSelector("button[data-target='#orderModal']")).isDisplayed();
+
+                if (urlOk && placeOrderVisible) {
+                    return;
+                }
+            } catch (StaleElementReferenceException | NoSuchElementException ignored) {
+                // DOM en cours de mise à jour
+            }
+            Thread.sleep(250);
+        }
+
+        throw new IllegalStateException(
+                "Cart page is not loaded properly after " + (timeoutMs / 1000) + " seconds"
+        );
+    }
+
+    /**
+     * Surcharge : attend le chargement de la page Cart ET l'affichage du nombre d'articles attendus.
+     */
+    public void waitUntilCartPageLoad(int expectedItemsCount) throws InterruptedException {
+        waitUntilCartPageLoad();
+
+        if (expectedItemsCount <= 0) {
+            return;
+        }
+
+        for (int i = 0; i < 20; i++) { // 20 x 500 ms = 10 s maximum
+            try {
+                int currentItems = driver.findElements(By.cssSelector("#tbodyid tr.success")).size();
+                if (currentItems >= expectedItemsCount) {
+                    System.out.println("Demoblaze - " + currentItems + " cart item(s) loaded successfully...");
+                    return;
+                }
+            } catch (StaleElementReferenceException ignored) {
+                // Le tableau AJAX est en cours de mise à jour : on réessaie
+            }
+
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting for cart items", e);
             }
         }
-        throw new NoSuchElementException("Field '" + label + "' not found in: " + details);
-    }*/
-
-    /*public String getSweetAlertIdOrder() {
-        return sweetAlertField("Id");
+        throw new IllegalStateException("Expected " + expectedItemsCount + " items in cart, but they did not load after 10 seconds");
     }
-
-    public String getSweetAlertAmountOrder() {
-        return sweetAlertField("Amount");
-    }      // ex. 790 USD
-
-    public String getSweetAlertCardNumberOrder() {
-        return sweetAlertField("Card Number");
-    }
-
-    public String getSweetAlertNameOrder() {
-        return sweetAlertField("Name");
-    }
-
-    public String getSweetAlertDateOrder() {
-        return sweetAlertField("Date");
-    }*/
 }

@@ -64,7 +64,7 @@ public class BaseTest {
         @Override
         protected void starting(Description description) {
             super.starting(description);
-            System.out.println("//\\Test `" + description.getMethodName() + "` is executed...//\\");
+            System.out.println("--------- Test `" + description.getMethodName() + "` is executed... ---------");
 
             testStartTime = System.currentTimeMillis();
             errorMessage = null;
@@ -73,7 +73,7 @@ public class BaseTest {
 
         @Override
         protected void finished(Description description) {
-            System.out.println("//\\Test `" + description.getMethodName() + "` is finished...//\\\n");
+            System.out.println("--------- Test `" + description.getMethodName() + "` is finished... ---------\n");
             super.finished(description);
             long duration = System.currentTimeMillis() - testStartTime;
 

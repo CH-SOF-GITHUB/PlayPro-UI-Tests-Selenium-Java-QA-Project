@@ -48,9 +48,8 @@ public class LogoutTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Log out from the system
         indexPage.LogoutLinkIsDisplayed();
@@ -81,9 +80,8 @@ public class LogoutTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Log out from the system
         indexPage.LogoutLinkIsDisplayed();

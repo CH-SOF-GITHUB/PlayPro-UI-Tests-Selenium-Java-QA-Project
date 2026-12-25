@@ -1,11 +1,7 @@
 package com.qa.applications.Demoblaze.pages;
-
 import com.qa.applications.Demoblaze.base.BasePage;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
 
 public class DetailsCardPage extends BasePage {
 
@@ -39,8 +35,5 @@ public class DetailsCardPage extends BasePage {
         return isDisplay(detailsAddToCartBtn, "Details - Add to cart button");
     }
 
-    public void waitForAddToCartBtn() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.elementToBeClickable(detailsAddToCartBtn));
-    }
+
 }

@@ -1,5 +1,4 @@
 package com.qa.applications.Demoblaze.tests;
-
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.pages.HomePage;
 import com.qa.applications.Demoblaze.pages.IndexPage;
@@ -34,7 +33,7 @@ public class ErrorLoginTests extends BaseTest {
      * Les Méthodes de tests
      */
     @Test
-    public void loginWithEmptyPassword() throws InterruptedException {
+    public void loginWithEmptyPassword() {
         navbarComponent.openLoginModal();
 
         System.out.println("Log-In Modal is opened successfully");
@@ -45,7 +44,7 @@ public class ErrorLoginTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
-        Thread.sleep(5000);
+        logInComponent.waitUntilAlertIsPresent();
 
         boolean loginFormErrorMsg = logInComponent.getAlertText().equals("Please fill out Username and Password.");
         Assert.assertTrue(loginFormErrorMsg);
@@ -56,7 +55,7 @@ public class ErrorLoginTests extends BaseTest {
     }
 
     @Test
-    public void loginWithEmptyUsername() throws InterruptedException {
+    public void loginWithEmptyUsername() {
         navbarComponent.openLoginModal();
 
         System.out.println("Log-In Modal is opened successfully");
@@ -67,7 +66,7 @@ public class ErrorLoginTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
-        Thread.sleep(5000);
+        logInComponent.waitUntilAlertIsPresent();
 
         boolean loginAlertErrorMsg = logInComponent.getAlertText().equals("Please fill out Username and Password.");
         Assert.assertTrue(loginAlertErrorMsg);

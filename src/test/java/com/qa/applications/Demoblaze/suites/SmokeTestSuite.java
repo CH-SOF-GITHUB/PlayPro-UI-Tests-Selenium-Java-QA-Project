@@ -8,14 +8,13 @@ import org.junit.runners.Suite;
 
 @RunWith(CustomSuiteRunner.class)
 @Suite.SuiteClasses({
-        //LogoutTests.class,
-        //ErrorLoginTests.class,
-        //LoginTests.class,
-        //HomeTests.class,
-        //HomeCategoriesTests.class,
-        //ParmLoginTests.class
-        //AddNewProductTests.class
-        //LogoutTests.class,
+        LogoutTests.class,
+        ErrorLoginTests.class,
+        LoginTests.class,
+        HomeTests.class,
+        HomeCategoriesTests.class,
+        ParmLoginTests.class,
+        AddNewProductTests.class,
         CartTests.class,
         ParmCartTests.class
 })

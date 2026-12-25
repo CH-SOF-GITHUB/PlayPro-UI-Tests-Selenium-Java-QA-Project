@@ -10,6 +10,8 @@ import org.openqa.selenium.WebElement;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
+
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -51,10 +53,26 @@ public class IndexPage extends BasePage {
     /**
      * Attend la fin du reload apres connexion (lien "Welcome chaker" visible).
      */
-    /*public void waitForLoggedInUser() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(WELCOME_USERNAME));
-    }*/
+    public void waitUntilLoggedIn() {
+        for (int i = 0; i < 20; i++) {                          // 20 x 500 ms = 10 s maximum
+            try {
+                String text = driver.findElement(By.id("nameofuser")).getText();
+                if (text != null && text.contains("Welcome")) {
+                    System.out.println("Demoblaze - Index page is loaded successfully...");
+                    return;
+                }
+            } catch (StaleElementReferenceException | NoSuchElementException ignored) {
+                // la barre est en cours de rechargement : on reessaie
+            }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+        throw new IllegalStateException("User is not logged in after 10 seconds");
+    }
 
     /**
      * Relit les cards a chaque appel : evite toute reference stale apres un back().

@@ -50,9 +50,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on The Samsung Galaxy S6 Card
         List<CardComponent> allCards = indexPage.getAllCards();
@@ -87,9 +86,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on The Samsung Galaxy S6 Card
         List<CardComponent> allCards = indexPage.getAllCards();
@@ -129,9 +127,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on The Samsung Galaxy S6 Card
         List<CardComponent> allCards = indexPage.getAllCards();
@@ -172,9 +169,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on The Samsung Galaxy S6 Card
         List<CardComponent> allCards = indexPage.getAllCards();
@@ -214,9 +210,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on The Samsung Galaxy S6 Card
         List<CardComponent> allCards = indexPage.getAllCards();
@@ -255,9 +250,8 @@ public class AddNewProductTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-
-        Thread.sleep(3000);
 
         // Click on 'The Samsung Galaxy S6' Card
         List<CardComponent> allCards = indexPage.getAllCards();

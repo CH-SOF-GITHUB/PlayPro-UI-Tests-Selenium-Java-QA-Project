@@ -97,13 +97,14 @@ public class ParmCartTests extends BaseTest {
         logInComponent.enterLogInModalPwd("Admin123!");
         Thread.sleep(1000);
         logInComponent.clickSignInModalBtn();
+        indexPage.waitUntilLoggedIn();
+
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-        // Sleep Time to load the page //
-        Thread.sleep(3000);
+
         // Open the cart page
         navbarComponent.openCart();
-        // Sleep Time to load the page //
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad();
 
         // Click on Place Order button //
         cartPage.clickPlaceOrderBtn();

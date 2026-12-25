@@ -1,6 +1,7 @@
 package com.qa.applications.Demoblaze.tests;
 
 import com.qa.applications.Demoblaze.base.BaseTest;
+import com.qa.applications.Demoblaze.pages.CartPage;
 import com.qa.applications.Demoblaze.pages.HomePage;
 import com.qa.applications.Demoblaze.pages.components.*;
 import org.json.simple.JSONArray;
@@ -21,6 +22,7 @@ public class HomeTests extends BaseTest {
     private SignUpComponent signUpComponent;
     private CarouselComponent carouselComponent;
     private HomePage homePage;
+    private CartPage cartPage;
 
     /**
      * Donnees produit lues depuis demoblaze_products.json.
@@ -40,6 +42,7 @@ public class HomeTests extends BaseTest {
         signUpComponent = new SignUpComponent(driver);
         carouselComponent = new CarouselComponent(driver);
         homePage = new HomePage(driver);
+        cartPage = new CartPage(driver);
     }
 
     @Test
@@ -57,8 +60,10 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageContactModalIsOpened() {
+    public void homePageContactModalIsOpened() throws InterruptedException {
         navbarComponent.openContact();
+
+        Thread.sleep(2000);
 
         String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
         String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();
@@ -74,8 +79,10 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageAboutUsModalIsOpened() {
+    public void homePageAboutUsModalIsOpened() throws InterruptedException {
         navbarComponent.openAboutUs();
+
+        Thread.sleep(2000);
 
         String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
         String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();
@@ -91,12 +98,12 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageCartPageIsOpened() {
+    public void homePageCartPageIsOpened() throws InterruptedException {
         navbarComponent.openCart();
+        cartPage.waitUntilCartPageLoad();
 
         String actualTitle = driver.getTitle();
         String expectedTitle = "STORE";
-        ;
 
         String actualUrl = driver.getCurrentUrl();
         String expectedUrl = "https://www.demoblaze.com/cart.html";
@@ -106,8 +113,10 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageLogInModalIsOpened() {
+    public void homePageLogInModalIsOpened() throws InterruptedException {
         navbarComponent.openLoginModal();
+
+        Thread.sleep(2000);
 
         String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
         String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();
@@ -122,8 +131,10 @@ public class HomeTests extends BaseTest {
     }
 
     @Test
-    public void homePageSignUpModalIsOpened() {
+    public void homePageSignUpModalIsOpened() throws InterruptedException {
         navbarComponent.openSignUpModal();
+
+        Thread.sleep(2000);
 
         String actualBodyClassAttribute = navbarComponent.getBodyModalClassAttribute();
         String actualBodyStyleAttribute = navbarComponent.getBodyModalStyleAttribute();

@@ -34,8 +34,10 @@ public class LoginTests extends BaseTest {
      * Les Méthodes de tests
      */
     @Test
-    public void openLoginFormToConnect() {
+    public void openLoginFormToConnect() throws InterruptedException {
         navbarComponent.openLoginModal();
+
+        Thread.sleep(2000);
 
         boolean isOpen = logInComponent.getLogInModalAttribute().equals("display: block;");
         Assert.assertTrue(isOpen);
@@ -80,7 +82,8 @@ public class LoginTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
-        Thread.sleep(5000);
+        indexPage.waitUntilLoggedIn();
+        System.out.println("User is logged in successfully");
 
         String expectedUrl = "https://www.demoblaze.com/";
         String actualUrl = driver.getCurrentUrl();

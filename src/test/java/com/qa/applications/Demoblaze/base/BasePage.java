@@ -79,6 +79,9 @@ public class BasePage {
         }
     }
 
+    /**
+     * Alert Methods
+     **/
     protected boolean alertIsPresent() {
         try {
             driver.switchTo().alert();
@@ -115,6 +118,30 @@ public class BasePage {
         return getAlertText();
     }
 
+    /**
+     * Attend jusqu'à 10 secondes qu'une alerte JavaScript soit présente à l'écran.
+     */
+    public Alert waitUntilAlertIsPresent() {
+        for (int i = 0; i < 20; i++) { // 20 x 500 ms = 10 s maximum
+            try {
+                return driver.switchTo().alert();
+            } catch (NoAlertPresentException e) {
+                // L'alerte n'est pas encore apparue : on réessaie
+            }
+
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new IllegalStateException("Interrupted while waiting for alert", e);
+            }
+        }
+        throw new IllegalStateException("No alert present after 10 seconds");
+    }
+
+    /**
+     * browser methods
+     **/
     public void forwardPage() {
         try {
             driver.navigate().forward();

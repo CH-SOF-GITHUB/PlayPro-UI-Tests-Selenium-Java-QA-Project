@@ -1,5 +1,4 @@
 package com.qa.applications.Demoblaze.tests;
-
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.base.TestInfo;
 import com.qa.applications.Demoblaze.pages.CartPage;
@@ -48,9 +47,10 @@ public class CartTests extends BaseTest {
             description = "Vérifie l'accès à la page panier depuis la navbar",
             steps = "1. Cliquer sur Cart dans la navbar | 2. Vérifier que l'URL courante est https://www.demoblaze.com/cart.html"
     )
-    public void openCartPage() {
+    public void openCartPage() throws InterruptedException {
         navbarComponent.openCart();
 
+        cartPage.waitUntilCartPageLoad();
         String actualUrl = "https://www.demoblaze.com/cart.html";
         String expectedUrl = driver.getCurrentUrl();
         Assert.assertEquals(expectedUrl, actualUrl);
@@ -73,11 +73,11 @@ public class CartTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
-
         navbarComponent.openCart();
+        cartPage.waitUntilCartPageLoad();
 
         String actualUrl = "https://www.demoblaze.com/cart.html";
         String expectedUrl = driver.getCurrentUrl();
@@ -101,13 +101,11 @@ public class CartTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
-
         navbarComponent.openCart();
-
-        Thread.sleep(3000);
+        cartPage.waitUntilCartPageLoad();
 
         // Verify the Header body of Table cart data
         String expectedTableTitle = cartPage.getCartTableTitle();
@@ -131,9 +129,9 @@ public class CartTests extends BaseTest {
         logInComponent.enterLogInModelUsername("chaker");
         logInComponent.enterLogInModalPwd("Admin123!");
         logInComponent.clickSignInModalBtn();
-        System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
+        indexPage.waitUntilLoggedIn();
+        System.out.println("User is logged in successfully");
 
         String[] productTitles = {"Samsung galaxy s6", "Nokia lumia 1520", "Nexus 6"};
 
@@ -142,19 +140,19 @@ public class CartTests extends BaseTest {
             Assert.assertTrue(indexPage.clickCardByTitle(productTitle), "Produit introuvable : " + productTitle);
 
             detailsCardPage.clickOnAddToCartBtn();
-
-            Thread.sleep(1000);
+            // UPDATE
+            detailsCardPage.waitUntilAlertIsPresent();
             Assert.assertEquals(detailsCardPage.getAlertText(), "Product added.");
-            Thread.sleep(1000);
             detailsCardPage.acceptAlert();
 
             // Retour deterministe a la grille via le lien Home (plutot que navigate().back()).
+            Thread.sleep(1000);
             indexPage.backPage();
             indexPage.backPage();
         }
 
         navbarComponent.openCart();
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad(3);
 
         List<String> actualTitles = cartPage.getCartProductTitles();
         List<String> actualPrices = cartPage.getCartProductPrices();
@@ -196,13 +194,12 @@ public class CartTests extends BaseTest {
         logInComponent.enterLogInModelUsername("chaker");
         logInComponent.enterLogInModalPwd("Admin123!");
         logInComponent.clickSignInModalBtn();
+
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
-
         navbarComponent.openCart();
-
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad();
 
         // Click on Place Order button
         cartPage.clickPlaceOrderBtn();
@@ -226,13 +223,12 @@ public class CartTests extends BaseTest {
         logInComponent.enterLogInModelUsername("chaker");
         logInComponent.enterLogInModalPwd("Admin123!");
         logInComponent.clickSignInModalBtn();
+
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
-
         navbarComponent.openCart();
-
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad();
 
         // Click on Place Order button
         cartPage.clickPlaceOrderBtn();
@@ -265,13 +261,12 @@ public class CartTests extends BaseTest {
         logInComponent.enterLogInModelUsername("chaker");
         logInComponent.enterLogInModalPwd("Admin123!");
         logInComponent.clickSignInModalBtn();
+
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
 
-        Thread.sleep(3000);
-
         navbarComponent.openCart();
-
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad();
 
         // Click on Place Order button //
         cartPage.clickPlaceOrderBtn();
@@ -310,13 +305,13 @@ public class CartTests extends BaseTest {
         logInComponent.enterLogInModelUsername("chaker");
         logInComponent.enterLogInModalPwd("Admin123!");
         logInComponent.clickSignInModalBtn();
+
+        indexPage.waitUntilLoggedIn();
         System.out.println("User is logged in successfully");
-        // Sleep Time to load the page
-        Thread.sleep(3000);
+
         // Open the cart page
         navbarComponent.openCart();
-        // Sleep Time to load the page
-        Thread.sleep(1000);
+        cartPage.waitUntilCartPageLoad();
 
         // Click on Place Order button //
         cartPage.clickPlaceOrderBtn();

@@ -70,7 +70,8 @@ public class ParmLoginTests extends BaseTest {
 
         logInComponent.clickSignInModalBtn();
 
-        Thread.sleep(5000);
+        indexPage.waitUntilLoggedIn();
+        System.out.println("User is logged in successfully");
 
         String expectedUrl = "https://www.demoblaze.com/";
         String actualUrl = driver.getCurrentUrl();
