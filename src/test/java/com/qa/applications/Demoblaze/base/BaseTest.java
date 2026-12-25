@@ -122,6 +122,10 @@ public class BaseTest {
         return config.loadJsonFile5();
     }
 
+    protected JSONObject loadJsonFile6() {
+        return config.loadJsonPlaceOrders();
+    }
+
     /**
      * Regle JUnit 4 récupère url properties
      */

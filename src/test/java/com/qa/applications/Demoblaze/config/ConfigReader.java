@@ -90,7 +90,7 @@ public class ConfigReader {
             wrapper.put("products", products);
             return wrapper;
         } catch (IOException | ParseException e) {
-            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+            throw new IllegalStateException("Impossible de lire demoblaze_phones.json", e);
         }
     }
 
@@ -103,7 +103,7 @@ public class ConfigReader {
             wrapper.put("products", products);
             return wrapper;
         } catch (IOException | ParseException e) {
-            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+            throw new IllegalStateException("Impossible de lire demoblaze_laptops.json", e);
         }
     }
 
@@ -115,7 +115,7 @@ public class ConfigReader {
             wrapper.put("products", products);
             return wrapper;
         } catch (IOException | ParseException e) {
-            throw new IllegalStateException("Impossible de lire demoblaze_products_next.json", e);
+            throw new IllegalStateException("Impossible de lire demoblaze_monitors.json", e);
         }
     }
 
@@ -125,5 +125,17 @@ public class ConfigReader {
             throw new IllegalStateException(("Propriete 'index.url' absente de " + CONFIG_FILE));
         }
         return url;
+    }
+
+    public JSONObject loadJsonPlaceOrders() {
+        JSONParser parser = new JSONParser();
+        try (Reader reader = new FileReader("src/test/java/com/qa/applications/Demoblaze/tests/demoblaze_place_order.json")) {
+            JSONArray products = (JSONArray) parser.parse(reader);
+            JSONObject wrapper = new JSONObject();
+            wrapper.put("place_orders", products);
+            return wrapper;
+        } catch (IOException | ParseException e) {
+            throw new IllegalStateException("Impossible de lire demoblaze_place_order.json", e);
+        }
     }
 }

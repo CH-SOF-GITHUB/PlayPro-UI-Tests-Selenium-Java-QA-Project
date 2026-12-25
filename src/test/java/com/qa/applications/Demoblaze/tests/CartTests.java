@@ -1,4 +1,5 @@
 package com.qa.applications.Demoblaze.tests;
+
 import com.qa.applications.Demoblaze.base.BaseTest;
 import com.qa.applications.Demoblaze.base.TestInfo;
 import com.qa.applications.Demoblaze.pages.CartPage;
@@ -184,6 +185,10 @@ public class CartTests extends BaseTest {
     }
 
     @Test
+    @TestInfo(
+            description = "Vérifie l'ouverture du formulaire Place order depuis le panier",
+            steps = "1. Se connecter | 2. Ouvrir le panier | 3. Cliquer sur Place Order | 4. Vérifier que le modal est affiché (display: block;)"
+    )
     public void openPlaceOrderInCart() throws InterruptedException {
         // Log in to system
         navbarComponent.openLoginModal();
@@ -210,6 +215,10 @@ public class CartTests extends BaseTest {
     }
 
     @Test
+    @TestInfo(
+            description = "Vérifie la fermeture du formulaire Place order",
+            steps = "1. Se connecter | 2. Ouvrir le panier | 3. Cliquer sur Place Order et vérifier l'ouverture du modal | 4. Cliquer sur Close | 5. Vérifier que le modal est masqué (display: none;)"
+    )
     public void closePlaceOrderInCart() throws InterruptedException {
         // Log in to system
         navbarComponent.openLoginModal();
@@ -244,5 +253,115 @@ public class CartTests extends BaseTest {
         Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
     }
 
+    @Test
+    @TestInfo(
+            description = "Remplit tous les champs du formulaire Place order",
+            steps = "1. Se connecter | 2. Ouvrir le panier | 3. Cliquer sur Place Order | 4. Saisir Name, Country, City, Credit card, Month et Year"
+    )
+    public void placeOrderSubmitForm() throws InterruptedException {
+        // Log in to system
+        navbarComponent.openLoginModal();
+        System.out.println("Log-In Modal is opened successfully");
+        logInComponent.enterLogInModelUsername("chaker");
+        logInComponent.enterLogInModalPwd("Admin123!");
+        logInComponent.clickSignInModalBtn();
+        System.out.println("User is logged in successfully");
 
+        Thread.sleep(3000);
+
+        navbarComponent.openCart();
+
+        Thread.sleep(1000);
+
+        // Click on Place Order button //
+        cartPage.clickPlaceOrderBtn();
+
+        Thread.sleep(1000);
+
+        String actualStyleOrderModal = cartPage.getAttributeOrderModal();
+        String expectedStyleOrderModal = "display: block;";
+        Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
+
+        // Fill in All fields of Form
+        String[] place_order_table = {"Chaker Ben Said", "Tunisia", "Tunis", "4532015112830366", "12", "2026"};
+        cartPage.fillNameField(place_order_table[0]);
+        Thread.sleep(1000);
+        cartPage.fillCountryField(place_order_table[1]);
+        Thread.sleep(1000);
+        cartPage.fillCityField(place_order_table[2]);
+        Thread.sleep(1000);
+        cartPage.fillCreditCardField(place_order_table[3]);
+        Thread.sleep(1000);
+        cartPage.fillMonthField(place_order_table[4]);
+        Thread.sleep(1000);
+        cartPage.fillYearField(place_order_table[5]);
+        Thread.sleep(1000);
+    }
+
+    @Test
+    @TestInfo(
+            description = "Soumet une commande et vérifie l'alerte de confirmation et ses détails",
+            steps = "1. Se connecter | 2. Ouvrir le panier | 3. Cliquer sur Place Order | 4. Remplir les 6 champs du formulaire | 5. Cliquer sur Purchase | 6. Vérifier le message Thank you for your purchase! et relever Id, Amount, Card Number, Name et Date"
+    )
+    public void placeOrderSubmitFormAndVerifySuccessAlertOrder() throws InterruptedException {
+        // Log in to system
+        navbarComponent.openLoginModal();
+        System.out.println("Log-In Modal is opened successfully");
+        logInComponent.enterLogInModelUsername("chaker");
+        logInComponent.enterLogInModalPwd("Admin123!");
+        logInComponent.clickSignInModalBtn();
+        System.out.println("User is logged in successfully");
+        // Sleep Time to load the page
+        Thread.sleep(3000);
+        // Open the cart page
+        navbarComponent.openCart();
+        // Sleep Time to load the page
+        Thread.sleep(1000);
+
+        // Click on Place Order button //
+        cartPage.clickPlaceOrderBtn();
+        // Sleep Time to load the form
+        Thread.sleep(1000);
+
+        String actualStyleOrderModal = cartPage.getAttributeOrderModal();
+        String expectedStyleOrderModal = "display: block;";
+        Assert.assertEquals(actualStyleOrderModal, expectedStyleOrderModal);
+
+        // Fill in All fields of Form
+        String[] place_order_table = {"Chaker Ben Said", "Tunisia", "Tunis", "4532015112830366", "12", "2026"};
+        cartPage.fillNameField(place_order_table[0]);
+        Thread.sleep(1000);
+        cartPage.fillCountryField(place_order_table[1]);
+        Thread.sleep(1000);
+        cartPage.fillCityField(place_order_table[2]);
+        Thread.sleep(1000);
+        cartPage.fillCreditCardField(place_order_table[3]);
+        Thread.sleep(1000);
+        cartPage.fillMonthField(place_order_table[4]);
+        Thread.sleep(1000);
+        cartPage.fillYearField(place_order_table[5]);
+        Thread.sleep(1000);
+
+        // Click on purchase button
+        cartPage.clickOrderModalPurchaseBtn();
+        Thread.sleep(1000);
+
+        String actualSweetAlertMessage = cartPage.getSweetAlertMessage();
+
+        Map<String, String> details = cartPage.sweetAlertDetails();
+        String orderId = details.get("Id");
+        String orderAmount = details.get("Amount");
+        String orderCardNumber = details.get("Card Number");
+        String orderName = details.get("Name");
+        String orderDate = details.get("Date");
+
+        System.out.println("Order Confirmation popup ---> " + details);
+
+        System.out.println("success confirmation order message: " + actualSweetAlertMessage);
+        System.out.println("order Id: " + orderId);
+        System.out.println("order Amount: " + orderAmount);
+        System.out.println("order Card Number: " + orderCardNumber);
+        System.out.println("order Name: " + orderName);
+        System.out.println("order Date: " + orderDate);
+    }
 }

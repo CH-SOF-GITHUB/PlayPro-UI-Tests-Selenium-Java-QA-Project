@@ -46,7 +46,7 @@ public class BasePage {
             return element.getText();
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
-            return e.getMessage();
+            return null;
         }
     }
 
@@ -58,7 +58,7 @@ public class BasePage {
             return value;
         } catch (NoSuchElementException e) {
             e.fillInStackTrace();
-            return e.getMessage();
+            return null;
         }
     }
 
