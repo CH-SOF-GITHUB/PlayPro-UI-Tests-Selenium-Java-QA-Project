@@ -40,7 +40,7 @@ public class CartTests extends BaseTest {
 
 
     /**
-     * Les Méthodes de tests
+     * Les Méthodes de tests de la module du panier
      */
     @Test
     @TestInfo(
