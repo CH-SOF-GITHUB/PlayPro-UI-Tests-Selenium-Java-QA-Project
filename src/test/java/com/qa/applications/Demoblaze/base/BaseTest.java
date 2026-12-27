@@ -138,7 +138,7 @@ public class BaseTest {
         driver = DriverFactory.createChromeDriver();
         Assert.assertNotNull(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(config.getImplicitWaitSeconds()));
-        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(10));
+        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
         driver.get(config.getBaseUrl());
         System.out.println("Demoblaze - Browser is initialized successfully ...");
     }

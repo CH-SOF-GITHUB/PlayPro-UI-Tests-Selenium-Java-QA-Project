@@ -43,7 +43,9 @@ public class DriverFactory {
             System.out.println("Demoblaze - Chrome Web Driver (Incognito) is created successfully...");
             return driver;
         } catch (WebDriverException e) {
-            e.fillInStackTrace();
+            // changer e.fillInStackTrace() n'affiche rien, donc si Chrome ne démarre pas dans
+            // Jenkins, vous n'aurez aucune cause dans le log.
+            System.out.println("Demoblaze - Chrome Web Driver could not be created : " + e.getMessage());
             return null;
         }
     }
