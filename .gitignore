@@ -1,3 +1,5 @@
+src/test/java/cypressFramework/**/*.png
+
 # Playwright
 node_modules/
 /test-results/
@@ -66,3 +68,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Ignorer les captures d'échec Cypress ###
+cypress/screenshots/
+**/*.cy.js/*.png
