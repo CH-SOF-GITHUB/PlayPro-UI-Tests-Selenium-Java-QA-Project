@@ -9,10 +9,29 @@ node_modules/
 # Ignorer les secrets
 src/test/resources/.env
 
+# Generated build / test artifacts
 target/
 !.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+
+# Generated test outputs: results, captures, reports (never commit these)
+test-output/
+test-results/
+test-reports/
+captures/
+captures_of_tests/
+reports/
+rapports/
+global_reports/
+allure-report/
+allure-results/
+playwright-report/
+playwright-awesome-report/
+blob-report/
+Screenshots/
+screenshots/
+Demoblaze_Test_Report_*.xlsx
+~$*
+hs_err_pid*.log
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
