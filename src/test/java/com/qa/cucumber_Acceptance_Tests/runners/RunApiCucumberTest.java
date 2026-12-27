@@ -1,4 +1,4 @@
-package com.qa.Cucumber_Acceptance_Tests.runners;
+package com.qa.cucumber_Acceptance_Tests.runners;
 
 import org.junit.platform.suite.api.ConfigurationParameter;
 import org.junit.platform.suite.api.IncludeEngines;

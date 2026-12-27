@@ -1,5 +1,5 @@
 package com.qa.applications_of_tests.PlayPro.BackOfficeV3.ParallelTests;
-import com.qa.Cloud.LTConfigParallelTest;
+import com.qa.cloud.LTConfigParallelTest;
 import org.qa.constants.Priority;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

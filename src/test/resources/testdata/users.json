@@ -1,0 +1,12 @@
+{
+  "users": [
+    {
+      "username": "demoblaze_qa",
+      "password": "Test@123"
+    },
+    {
+      "username": "demoblaze_qa_pro",
+      "password": "Test@456"
+    }
+  ]
+}

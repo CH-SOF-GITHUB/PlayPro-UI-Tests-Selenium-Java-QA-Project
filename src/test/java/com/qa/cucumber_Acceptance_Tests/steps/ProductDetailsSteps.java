@@ -1,8 +1,8 @@
-package com.qa.Cucumber_Acceptance_Tests.steps;
+package com.qa.cucumber_Acceptance_Tests.steps;
 
-import com.qa.Cucumber_Acceptance_Tests.context.BrowserSession;
-import com.qa.Cucumber_Acceptance_Tests.pages.InventoryPage;
-import com.qa.Cucumber_Acceptance_Tests.pages.ProductDetailsPage;
+import com.qa.cucumber_Acceptance_Tests.context.BrowserSession;
+import com.qa.cucumber_Acceptance_Tests.pages.InventoryPage;
+import com.qa.cucumber_Acceptance_Tests.pages.ProductDetailsPage;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;

@@ -248,3 +248,56 @@ Common Cypress Errors and Troubleshooting:
                                      +---------------------------+      +----------------------+
 
 ==> Principe clé : Pas un "meilleur" framework unique — le choix dépend du besoin et du contexte.
+
+
+### PLATEFORMES D'ENTRAINEMENT QA & E2E
+                                                         |
+                             +---------------------------+---------------------------+
+                             |                                                       |
+                             v                                                       v
+         +----------------------------------------+      +----------------------------------------+
+         |  1. ALTERNATIVES E-COMMERCE & METIER   |      |  2. DEFIS TECHNIQUES UI & COMPOSANTS   |
+         |     (Parcours proches de Swag Labs)    |      |     (Iframes, Drag & Drop, Shadow DOM) |
+         +----------------------------------------+      +----------------------------------------+ 
+                           |                                                   |
+               +-------+-------+-------+                               +-------+-------+
+               |               |       |                               |       |       |
+               v               |       v                               v       |       v
+          +---------------+    |  +---------------+               +---------+  |  +-----------+
+          | Automation    |    |  | Demoblaze     |               | The     |  |  | OrangeHRM |
+          | Exercise      |    |  |               |               | Internet|  |  | Demo      |
+          | - E2E complet |    |  | - Popups/Alert|               | - Iframe|  |  | - ERP/RH  |
+          | - API REST    |    |  | - Modales     |               | - Upload|  |  | - Roles   |
+          +---------------+    |  +---------------+               +---------+  |  +-----------+
+                               |                                               |
+                               v                                               v
+                       +-----------------+                            +-----------------+
+                       | ParaBank        |                            | DemoQA          |
+                       | - Banque E2E    |                            | - Formulaires   |
+                       | - REST / SOAP   |                            | - Widgets/Tables|
+                       +-----------------+                            +-----------------+
+                               |
+               +---------------+---------------+
+               |               |               |
+               v               v               v
+        +-------------+ +-------------+ +-------------+
+        | OpenCart    | | Magento /   | | Practice    |
+        | Demo        | | Luma Demo   | | Software    |
+        | - Taxes     | | - Variantes | | Testing     |
+        | - Commandes | | - Pagination| | - Angular   |
+        +-------------+ +-------------+ +-------------+
+
++-----------------------------------+-----------------------------------+------------------------------------------+
+| Plateforme                        | Catégorie                         | Points forts pour l'automatisation       |
++-----------------------------------+-----------------------------------+------------------------------------------+
+| Automation Exercise               | E-commerce complet + API          | Login, catalogue, paiement, facture, API |
+| ParaBank (Parasoft)               | Application Bancaire              | Transactions complexes, REST & SOAP      |
+| OpenCart Demo (Naveen)            | Boutique réaliste                 | Calcul des taxes, comparaison, adresses  |
+| Demoblaze                         | E-commerce léger (type Swag Labs) | Alertes JS, modales de login/commande    |
+| Magento / Luma Demo               | E-commerce avancé                 | Variantes (tailles/couleurs), pagination |
+| Practice Software Testing         | App moderne (Angular/API)         | Filtres avancés, profils prédéfinis, PDF |
++-----------------------------------+-----------------------------------+------------------------------------------+
+| The Internet (Herokuapp)          | Composants techniques isolés      | Iframes, Drag & Drop, Shadow DOM, Upload |
+| DemoQA                            | Widgets & Formulaires             | Calendriers, auto-complétion, tables     |
+| OrangeHRM Demo                    | ERP / Application RH              | Gestion des rôles, workflows d'approb.   |
++-----------------------------------+-----------------------------------+------------------------------------------+

@@ -1,7 +1,7 @@
 package com.qa.applications_of_tests.PlayPro.BackOfficeV3.Login;
 
 
-import com.qa.Cloud.LTConfig;
+import com.qa.cloud.LTConfig;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.openqa.selenium.remote.RemoteWebDriver;

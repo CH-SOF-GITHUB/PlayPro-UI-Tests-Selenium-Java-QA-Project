@@ -1,4 +1,4 @@
-package com.qa.Cucumber_Acceptance_Tests.context;
+package com.qa.cucumber_Acceptance_Tests.context;
 
 import org.openqa.selenium.WebDriver;
 

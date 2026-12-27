@@ -1,6 +1,5 @@
-package com.qa.Cucumber_Acceptance_Tests.steps.api;
+package com.qa.cucumber_Acceptance_Tests.steps.api;
 
-import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -9,8 +8,6 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.testng.Assert;
-
-import java.util.Map;
 
 public class JsonPlaceholderApiSteps {
 

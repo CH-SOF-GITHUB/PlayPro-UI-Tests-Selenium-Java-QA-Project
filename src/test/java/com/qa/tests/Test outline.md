@@ -71,6 +71,22 @@ Run method	 mvn test -Dtest=UserServiceTest#createUser_succeeds
 Run tagged	 @Tag("slow") + mvn test -Dgroups="slow"
 Disable	     @Disabled("Reason")
 Conditional	 @EnabledOnOs(OS.LINUX)
-Timeout	     @Timeout(value = 5, unit = TimeUnit.SECONDS)
+Timeout	     @Timeout(value = 5, unit = TimeUnit. SECONDS)
 Repeated	 @RepeatedTest(5)
 Order	     @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+
+
+### JUnit 4 - CLI + Logs + Reports:
+Format / Outil: Surefire Reports
+Type de fichier: XML & HTML basique (target/surefire-reports)
+Avantages clés: Généré nativement par Maven sans aucune dépendance supplémentaire ; 
+                idéal pour les pipelines CI/CD (CircleCI, Jenkins, GitHub Actions).
+Intégration avec JUnit 4: Automatique lors d'un mvn test
+- mvn -version
+- mvn test -Pjunit4 -Dtest=HomeCategoriesTests
+- mvn surefire-report:report -Pjunit4 -Dtest=SmokeTestSuite
+- mvn test -Pjunit4 -Dtest=SmokeTestSuite -Dheadless=true
+- Où ouvrir votre rapport HTML ?
+  1. Dans l'arborescence de gauche d'IntelliJ IDEA, dépliez le dossier target/reports (juste au-dessus de surefire-reports).
+  2. Faites un clic droit sur surefire.html > Open In > Browser > Chrome (ou Default).
+   (Astuce : si vous exécutez mvn surefire-report:report-only après un mvn test, il régénère uniquement ce fichier HTML sans relancer les navigateurs Selenium).

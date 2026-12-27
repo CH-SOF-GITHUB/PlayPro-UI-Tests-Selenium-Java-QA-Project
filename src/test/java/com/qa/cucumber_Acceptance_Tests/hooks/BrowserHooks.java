@@ -1,7 +1,6 @@
-package com.qa.Cucumber_Acceptance_Tests.hooks;
+package com.qa.cucumber_Acceptance_Tests.hooks;
 
-import com.codeborne.selenide.commands.TakeScreenshot;
-import com.qa.Cucumber_Acceptance_Tests.context.BrowserSession;
+import com.qa.cucumber_Acceptance_Tests.context.BrowserSession;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;

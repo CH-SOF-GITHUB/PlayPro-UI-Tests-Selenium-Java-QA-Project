@@ -1,4 +1,4 @@
-package com.qa.Cucumber_Acceptance_Tests.pages;
+package com.qa.cucumber_Acceptance_Tests.pages;
 
 import java.time.Duration;
 

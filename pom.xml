@@ -20,10 +20,6 @@
         <!-- 1. Align Java versions to match your JDK 17 execution environment -->
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <!-- Define the version of Allure you want to use via the allure.version property -->
-        <allure.version>2.29.0</allure.version>
-        <!-- Define the version of AspectJ for the functionality of @Step and @Attachment annotations -->
-        <aspectj.version>1.9.22</aspectj.version>
         <surefire.version>3.3.0</surefire.version>
         <surefire.provider>surefire-testng</surefire.provider>
         <!-- override the AssertJ version -->
@@ -45,14 +41,6 @@
                 <artifactId>jackson-core</artifactId>
                 <version>2.21.3</version>
             </dependency>
-            <!-- Use BOM Allure to dependency management to ensure correct versions of all the dependencies are used -->
-            <dependency>
-                <groupId>io.qameta.allure</groupId>
-                <artifactId>allure-bom</artifactId>
-                <version>${allure.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
         </dependencies>
     </dependencyManagement>
     <dependencies>
@@ -71,8 +59,9 @@
             <version>20260522</version>
             <scope>compile</scope>
         </dependency>
-        <!-- Apache POI - Java API To Access Microsoft Format Files-->
-        <!-- Source: https://mvnrepository.com/artifact/org.apache.poi/poi & poi-ooxml -->
+        <!-- ========================================== -->
+        <!-- Apache POI - Java API To Access Microsoft Format Files -->
+        <!-- ========================================== -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
@@ -375,37 +364,6 @@
             <artifactId>jcommander</artifactId>
             <version>1.81</version> <!-- Vérifiez la dernière version -->
         </dependency>
-        <!-- Add necessary Allure dependencies to dependencies section -->
-        <!-- java.lang.ClassNotFoundException: io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm => 2.21.0-->
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-cucumber7-jvm</artifactId>
-            <version>2.21.0</version> <!-- Vérifiez la version compatible -->
-        </dependency>
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-testng</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-java-commons</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <!-- 3. Explicitly include aspectjweaver so Maven resolves it to your local repository -->
-        <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjweaver</artifactId>
-            <version>${aspectj.version}</version>
-            <scope>runtime</scope>
-        </dependency>
-        <!-- ÉTAPE CRUCIALE : Ajout ici pour forcer le téléchargement par l'IDE -->
-        <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjtools</artifactId>
-            <version>${aspectj.version}</version>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
     <profiles>
         <profile>
@@ -456,7 +414,7 @@
     </profiles>
     <build>
         <pluginManagement><!-- lock down plugins versions to avoid using Maven
-			defaults (may be moved to parent pom) -->
+			defaults (maybe moved to parent pom) -->
             <plugins>
                 <plugin>
                     <artifactId>maven-clean-plugin</artifactId>

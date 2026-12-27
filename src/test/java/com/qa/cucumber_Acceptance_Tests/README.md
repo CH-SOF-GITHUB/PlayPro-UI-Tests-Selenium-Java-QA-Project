@@ -14,7 +14,7 @@ This scaffold separates acceptance specifications from the Java automation glue:
 
 Write scenarios in business language around observable behavior. Use explicit waits for specific conditions, avoid implicit waits and `Thread.sleep()`, and keep Selenium interactions inside page objects/components.
 
-This project keeps its executable `.feature` files in `src/test/java/com/qa/Cucumber_Acceptance_Tests/features`; do not move them to `src/test/resources`. Keep Java classes in the corresponding `steps/`, `pages/`, `hooks/`, and other scaffold folders, using valid Java package names such as `com.qa.Cucumber_Acceptance_Tests.steps`.
+This project keeps its executable `.feature` files in `cucumber_Acceptance_Tests`; do not move them to `src/test/resources`. Keep Java classes in the corresponding `steps/`, `pages/`, `hooks/`, and other scaffold folders, using valid Java package names such as `cucumber_Acceptance_Tests`.
 
 ## Architecture (ASCII)
 
@@ -72,5 +72,5 @@ This project keeps its executable `.feature` files in `src/test/java/com/qa/Cucu
 Run the acceptance suite with:
 
 ```shell
-mvn -Pjunit5 test -Dtest=com.qa.Cucumber_Acceptance_Tests.runners.RunCucumberTest
+mvn -Pjunit5 test -Dtest=com.qa.cucumber_Acceptance_Tests.runners.RunCucumberTest
 ```

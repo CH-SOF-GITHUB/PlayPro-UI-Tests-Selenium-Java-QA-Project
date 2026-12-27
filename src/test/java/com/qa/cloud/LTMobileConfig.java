@@ -1,4 +1,4 @@
-package com.qa.Cloud;
+package com.qa.cloud;
 
 import org.openqa.selenium.MutableCapabilities;
 import org.openqa.selenium.SessionNotCreatedException;

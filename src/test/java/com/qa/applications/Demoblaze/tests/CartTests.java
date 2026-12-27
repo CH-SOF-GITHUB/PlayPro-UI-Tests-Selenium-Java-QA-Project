@@ -18,7 +18,7 @@ import java.util.Map;
 public class CartTests extends BaseTest {
 
     /**
-     * Instances of pages objects
+     * Instances of pages objects of demoblaze application
      */
     LogInComponent logInComponent;
     IndexPage indexPage;
