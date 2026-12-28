@@ -1,10 +1,13 @@
 package com.qa.applications.SweetShop.tests;
 
 import com.qa.applications.SweetShop.base.BaseTest;
+import com.qa.applications.SweetShop.categories.Type_Test_Smoke;
+import com.qa.applications.SweetShop.categories.Type_Test_UI;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.experimental.categories.Category;
 import org.sweetshop.pages.LoginPage;
-import org.testng.Assert;
 
 public class LoginTests_1 extends BaseTest {
 
@@ -19,6 +22,7 @@ public class LoginTests_1 extends BaseTest {
 
     // Methods of Testing
     @Test
+    @Category(Type_Test_Smoke.class)
     public void openLoginPage() {
         loginPage.clickOnLoginLink();
 
@@ -27,5 +31,19 @@ public class LoginTests_1 extends BaseTest {
 
         boolean isLoginTitle = loginPage.isExactTitle("Sweet Shop");
         Assert.assertTrue(isLoginTitle);
+    }
+
+    @Test
+    @Category(Type_Test_UI.class)
+    public void verifyLoginPageHeaderAndDescription() {
+        loginPage.clickOnLoginLink();
+
+        String actualLoginHeader = loginPage.getLoginHeader();
+        String expectedLoginHeader = "Login";
+        Assert.assertEquals(expectedLoginHeader, actualLoginHeader);
+
+        String actualLoginDesc = loginPage.getLoginDescription();
+        String expectedLoginDesc = "Please enter your email address and password in order to login to your account.";
+        Assert.assertEquals(expectedLoginDesc, actualLoginDesc);
     }
 }
