@@ -16,6 +16,12 @@ import org.sweetshop.utils.ScreenShotUtil;
 public class TestLifeCycleWatcher extends TestWatcher {
 
     @Override
+    protected void starting(Description description) {
+        super.starting(description);
+        System.out.println("--------- Test Starting : " + description.getMethodName() + " ---------");
+    }
+
+    @Override
     protected void failed(Throwable e, Description description) {
         WebDriver driver = DriverFactory.getDriver();
         if (driver != null) {
@@ -38,5 +44,6 @@ public class TestLifeCycleWatcher extends TestWatcher {
     protected void finished(Description description) {
         // Toujours exécuté (succès, échec ou assumption) : libère le navigateur et le ThreadLocal.
         DriverFactory.removeDriver();
+        System.out.println("--------- Test Finished : " + description.getMethodName() + " ---------");
     }
 }

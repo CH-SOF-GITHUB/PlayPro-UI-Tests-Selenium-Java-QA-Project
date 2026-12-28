@@ -46,4 +46,16 @@ public class LoginTests_1 extends BaseTest {
         String expectedLoginDesc = "Please enter your email address and password in order to login to your account.";
         Assert.assertEquals(expectedLoginDesc, actualLoginDesc);
     }
+
+    @Test
+    @Category(Type_Test_UI.class)
+    public void verifyEmailAddressAndPasswordPresent() {
+        loginPage.clickOnLoginLink();
+
+        boolean emailAddressFieldIsPresent = loginPage.emailAddressIsDisplayed();
+        Assert.assertTrue(emailAddressFieldIsPresent);
+
+        boolean pwdFieldIsPresent = loginPage.passwordIsDisplayed();
+        Assert.assertTrue(pwdFieldIsPresent);
+    }
 }
