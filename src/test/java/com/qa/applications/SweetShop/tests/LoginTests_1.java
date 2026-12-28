@@ -25,7 +25,7 @@ public class LoginTests_1 extends BaseTest {
         boolean isLoginUrl = loginPage.isExactUrl("https://sweetshop.vivrichards.co.uk/login");
         Assert.assertTrue(isLoginUrl);
 
-        boolean isLoginTitle = loginPage.isExactTitle("Sweet Shopp");
+        boolean isLoginTitle = loginPage.isExactTitle("Sweet Shop");
         Assert.assertTrue(isLoginTitle);
     }
 }

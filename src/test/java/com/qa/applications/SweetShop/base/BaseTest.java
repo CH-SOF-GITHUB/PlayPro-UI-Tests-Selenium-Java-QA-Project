@@ -1,6 +1,9 @@
 package com.qa.applications.SweetShop.base;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.time.Duration;
+import java.util.logging.LogManager;
 
 import com.qa.applications.SweetShop.listeners.TestLifeCycleWatcher;
 import org.junit.Before;
@@ -30,6 +33,10 @@ public class BaseTest {
 
     @Before
     public void setUp() {
+        // Active logging.properties (JUL) avant la création du WebDriver pour masquer
+        // les WARNING Selenium CdpVersionFinder dans la console.
+        configureLogging();
+
         // Charge la configuration du projet.
         configReader = new ConfigReader();
 
@@ -46,6 +53,19 @@ public class BaseTest {
         if (baseURL != null && !baseURL.isBlank()) {
             driver.get(baseURL);
             System.out.println("--------- SweetShop - Home Page is opened successfully ---------");
+        }
+    }
+
+    /** Charge le fichier unique src/main/resources/logging.properties dans java.util.logging. */
+    private static void configureLogging() {
+        try (InputStream input = BaseTest.class.getClassLoader().getResourceAsStream("logging.properties")) {
+            if (input != null) {
+                LogManager.getLogManager().readConfiguration(input);
+            } else {
+                System.err.println("logging.properties introuvable dans le classpath");
+            }
+        } catch (IOException e) {
+            System.err.println("Impossible de charger logging.properties : " + e.getMessage());
         }
     }
 
