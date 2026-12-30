@@ -1,6 +1,7 @@
 package com.qa.applications.SweetShop.tests;
 
 import com.qa.applications.SweetShop.base.BaseTest;
+import com.qa.applications.SweetShop.categories.Type_Test_Functional;
 import com.qa.applications.SweetShop.categories.Type_Test_Smoke;
 import com.qa.applications.SweetShop.categories.Type_Test_UI;
 import org.junit.Assert;
@@ -34,7 +35,7 @@ public class LoginTests_1 extends BaseTest {
     }
 
     @Test
-    @Category(Type_Test_UI.class)
+    @Category({Type_Test_UI.class, Type_Test_Functional.class})
     public void verifyLoginPageHeaderAndDescription() {
         loginPage.clickOnLoginLink();
 
@@ -48,7 +49,7 @@ public class LoginTests_1 extends BaseTest {
     }
 
     @Test
-    @Category(Type_Test_UI.class)
+    @Category({Type_Test_UI.class, Type_Test_Functional.class})
     public void verifyEmailAddressAndPasswordPresent() {
         loginPage.clickOnLoginLink();
 
@@ -57,5 +58,14 @@ public class LoginTests_1 extends BaseTest {
 
         boolean pwdFieldIsPresent = loginPage.passwordIsDisplayed();
         Assert.assertTrue(pwdFieldIsPresent);
+    }
+
+    @Test
+    @Category({Type_Test_UI.class, Type_Test_Functional.class})
+    public void verifyLinksOfHeaderPresent() {
+        loginPage.clickOnLoginLink();
+
+        boolean allLinksInHeaderPresent = loginPage.SweetsLinkInHeaderDisplayed() && loginPage.AboutLinkInHeaderDisplayed() && loginPage.LoginLinkInHeaderDisplayed() && loginPage.BasketLinkInHeaderDisplayed();
+        Assert.assertTrue(allLinksInHeaderPresent);
     }
 }

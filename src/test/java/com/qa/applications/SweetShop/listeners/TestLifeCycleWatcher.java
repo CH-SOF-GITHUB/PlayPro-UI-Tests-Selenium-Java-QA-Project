@@ -35,9 +35,25 @@ public class TestLifeCycleWatcher extends TestWatcher {
         System.out.println("--------- Test Failed : " + description.getMethodName() + " ---------");
     }
 
+    @Override
+    protected void succeeded(Description description) {
+        super.succeeded(description);
+        WebDriver driver = DriverFactory.getDriver();
+        if (driver != null) {
+            try {
+                ScreenShotUtil.captureScreenShotSuccess(description.getMethodName());
+                System.out.println("--------- Capture d'écran enregistrée pour : " + description.getMethodName() + " ---------");
+            } catch (IOException ex) {
+                System.err.println("Impossible d'enregistrer la capture d'écran : " + ex.getMessage());
+            }
+        }
+        System.out.println("--------- Test Passed : " + description.getMethodName() + " ---------");
+    }
+
     /**
      * src/test/java/com/qa/applications/SweetShop/listeners/ScreenShotOnFailure.java : la capture est faite dans failed() pendant que le driver est encore vivant, et la fermeture du navigateur (DriverFactory.removeDriver() → driver.quit()) est déplacée dans finished() (toujours appelé par JUnit, en succès comme en échec, après failed()).
      * src/test/java/com/qa/applications/SweetShop/base/BaseTest.java : suppression de @After tearDown() (sinon il ferme le driver trop tôt)
+     *
      * @param description
      */
     @Override
